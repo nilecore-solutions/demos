@@ -65,17 +65,22 @@ demos/
     favicon.ico / favicon.svg / apple-touch-icon.png / site.webmanifest / …
 
   styles/                         ← shared CSS
-    base.css                      ← design tokens, typography, spacing, dark mode
-    gallery.css                   ← gallery page styles
+    base.css                      ← design tokens, typography, dark mode, RTL, drawer, reveal
+    site.css                      ← NileCore page chrome (nav, hero, sections, CTA, footer)
+    gallery.css                   ← gallery demo cards
 
   scripts/                        ← shared JS
     theme.js                      ← light/dark toggle (localStorage + OS preference)
+    i18n.js                       ← English / Arabic switcher with RTL (shared by every page)
+    drawer.js                     ← mobile side drawer (hamburger menu)
+    site.js                       ← nav scroll state, scroll reveal, count-up
     redirect.js                   ← reads data-redirect on <html> and navigates (no meta refresh)
     demos.js                      ← shared DEMOS data array (gallery + coming-soon)
     gallery.js                    ← renders demo cards into #js-demos-grid
+    gallery-ar.js                 ← gallery Arabic dictionary
 
   coming-soon/                    ← shared placeholder for unbuilt demos
-    index.html / styles.css / app.js
+    index.html / styles.css / app.js / i18n-ar.js
 
   business-website/               ← Demo 06 ✅ Live — Nour Dental Studio (fictional clinic, EN / AR)
     index.html                    ← Home
@@ -85,10 +90,9 @@ demos/
     contact.html                  ← Contact (form + map)
     styles.css                    ← all demo styles (extends base.css)
     app.js                        ← nav scroll, slider, FAQ, form validation, animations
-    i18n.js                       ← English / Arabic switcher (RTL, ?lang=ar, saved choice)
     i18n-ar.js                    ← Arabic dictionary
 
-  analytics-dashboard/            ← Demo 01 (redirect stub)
+  analytics-dashboard/            ← Demo 01 (in progress — page shell)
   ecommerce-store/                ← Demo 02 (redirect stub)
   seo-dashboard/                  ← Demo 03 (redirect stub)
   whatsapp-business/              ← Demo 04 (redirect stub)

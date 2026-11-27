@@ -1,0 +1,33 @@
+/* Coming-soon page — Arabic dictionary (generated from one source with the English markup).
+   English lives in the HTML; this file only holds Arabic. Read by scripts/i18n.js. */
+const NC_AR = {
+  "js.hours": "مدة التنفيذ:",
+  "js.titleSuffix": "قريبًا · NileCore Solutions",
+  "meta.title": "قريبًا — نماذج NileCore Solutions",
+  "meta.desc": "هذا النموذج من NileCore Solutions قيد التنفيذ. استكشف النماذج المتاحة الآن.",
+  "nav.aria": "التنقل الرئيسي",
+  "nav.all": "كل النماذج",
+  "nav.site": "موقعنا",
+  "cta.wa": "راسلنا واتساب",
+  "nav.open": "فتح القائمة",
+  "nav.menu": "القائمة",
+  "nav.close": "إغلاق القائمة",
+  "drawer.lang": "اللغة",
+  "drawer.theme": "المظهر",
+  "cs.badge": "قريبًا",
+  "cs.title": "هذا النموذج<br /><em>قيد التنفيذ</em>",
+  "cs.desc": "هذا النموذج التفاعلي قيد التنفيذ. عُد قريبًا &mdash; أو استكشف النماذج المتاحة الآن.",
+  "cs.planned": "مخطط له",
+  "cs.theme": "وضع فاتح وداكن",
+  "cs.lang": "عربي وإنجليزي",
+  "cs.wa": "اسأل عن هذه الخدمة",
+  "cs.browse": "تصفّح كل النماذج",
+  "st.eyebrow": "حالة النماذج",
+  "st.title": "المتاح الآن وما هو قادم",
+  "cta.eyebrow": "ابدأ مشروعك",
+  "cta.title": "تريد موقعًا مثل هذا لنشاطك؟",
+  "cta.sub": "كل نموذج هنا عمل حقيقي ننفذه لعملائنا. أخبرنا بما تحتاجه واحصل على عرض سعر مكتوب بالجنيه خلال يوم.",
+  "cta.email": "راسلنا بالبريد",
+  "footer.aria": "روابط التذييل",
+  "footer.wa": "واتساب"
+};

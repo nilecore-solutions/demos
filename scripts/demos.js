@@ -1,5 +1,7 @@
 /* NileCore Demos — Shared demo data
-   Loaded before gallery.js and coming-soon/app.js so both can use DEMOS. */
+   Loaded before gallery.js and coming-soon/app.js so both can use DEMOS.
+   Each entry has an "ar" block with the Arabic text (price only when it is
+   words, not an EGP amount). */
 
 const DEMOS = [
   {
@@ -13,6 +15,7 @@ const DEMOS = [
     tags: ["HTML", "CSS", "JS"],
     accent: "#00AAEE",
     live: true,
+    ar: {"name": "موقع شركة", "desc": "موقع كامل من 5 صفحات لعيادة أسنان خيالية في القاهرة — تبديل بين الإنجليزية والعربية، أسعار معلنة، حجز عبر واتساب، شرائح آراء العملاء، ونموذج حجز مع التحقق. النموذج الأقرب لكل عميل.", "service": "باقة الأعمال · 5 صفحات", "hours": "12–16 ساعة"},
   },
   {
     slug: "analytics-dashboard",
@@ -25,6 +28,7 @@ const DEMOS = [
     tags: ["HTML", "CSS", "SVG"],
     accent: "#00AAEE",
     live: false,
+    ar: {"name": "لوحة التحليلات", "desc": "لوحة تحليلات بأسلوب GA4 — بطاقات المؤشرات، عدد الزوار المباشر، مخطط مصادر الزيارات، جدول أهم الصفحات، وتوزيع جغرافي.", "service": "مضمّنة في باقتي الأعمال والاحترافية", "hours": "6–8 ساعات", "price": "عرض سعر مخصص"},
   },
   {
     slug: "ecommerce-store",
@@ -37,6 +41,7 @@ const DEMOS = [
     tags: ["HTML", "CSS", "JS"],
     accent: "#E8A020",
     live: false,
+    ar: {"name": "متجر إلكتروني", "desc": "واجهة متجر لبوتيك مصري خيالي — شبكة منتجات مع فلاتر، إضافة إلى السلة، درج سلة منزلق، أسعار بالجنيه، ودفع عبر Paymob وفوري والدفع عند الاستلام، مع تبديل للعربية.", "service": "إضافة المتجر الإلكتروني · 20 منتجًا", "hours": "10–14 ساعة"},
   },
   {
     slug: "seo-dashboard",
@@ -49,6 +54,7 @@ const DEMOS = [
     tags: ["HTML", "CSS", "SVG"],
     accent: "#A855F7",
     live: false,
+    ar: {"name": "لوحة تحسين محركات البحث", "desc": "لوحة تقارير SEO — حلقة صحة الموقع، ترتيب الكلمات المفتاحية مع أسهم الاتجاه، مؤشرات Core Web Vitals، ومعاينة نتيجة بحث جوجل.", "service": "إضافة أبحاث الكلمات المفتاحية", "hours": "8–10 ساعات"},
   },
   {
     slug: "whatsapp-business",
@@ -61,6 +67,7 @@ const DEMOS = [
     tags: ["HTML", "CSS"],
     accent: "#25D366",
     live: false,
+    ar: {"name": "واتساب للأعمال", "desc": "نموذج هاتف يعرض ملف واتساب للأعمال ومحادثة بالرد الآلي وقائمة الإعداد — يوضح الخدمة فورًا.", "service": "إعداد واتساب للأعمال", "hours": "4–6 ساعات"},
   },
   {
     slug: "google-business-profile",
@@ -73,6 +80,7 @@ const DEMOS = [
     tags: ["HTML", "CSS"],
     accent: "#4285F4",
     live: false,
+    ar: {"name": "ملف النشاط التجاري على جوجل", "desc": "معاينة واقعية لنشاط على خرائط جوجل — بطاقة النشاط، التقييم بالنجوم، أزرار الإجراءات، شبكة الصور، ونتيجة بحث جوجل.", "service": "إعداد ملف النشاط التجاري على جوجل", "hours": "4–5 ساعات"},
   },
   {
     slug: "web-app-dashboard",
@@ -85,6 +93,7 @@ const DEMOS = [
     tags: ["HTML", "CSS", "JS"],
     accent: "#00AAEE",
     live: false,
+    ar: {"name": "لوحة تطبيق ويب", "desc": "بوابة لإدارة العملاء والمشاريع بمستوى المؤسسات — شريط جانبي ثابت، بطاقات مؤشرات، مخطط الإيرادات، جدول طلبات بحالات ملونة، وسجل نشاط مباشر.", "service": "تطبيق ويب مخصص", "hours": "16–20 ساعة", "price": "يُسعَّر لكل مشروع"},
   },
   {
     slug: "api-documentation",
@@ -97,5 +106,6 @@ const DEMOS = [
     tags: ["HTML", "CSS", "JS"],
     accent: "#A855F7",
     live: false,
+    ar: {"name": "توثيق واجهة برمجية", "desc": "صفحة توثيق API — قائمة النقاط، لوحات تفاصيل قابلة للتوسيع، JSON مُلوّن، تبويبات لغات البرمجة، ومعاينة لزر التجربة.", "service": "تطوير واجهات REST البرمجية", "hours": "5–7 ساعات", "price": "يُسعَّر لكل مشروع"},
   },
 ];

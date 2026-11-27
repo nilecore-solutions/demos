@@ -389,28 +389,6 @@ html {
   background: var(--text);
 }
 
-/* Mobile menu — hidden on desktop; slide-in on mobile */
-.biz-mobile-menu {
-  display: none;
-}
-
-.biz-mobile-link {
-  padding: var(--space-3) var(--space-4);
-  color: rgba(255, 255, 255, 0.75);
-  font-weight: 500;
-  font-size: var(--text-base);
-  border-radius: var(--radius-md);
-  transition:
-    color var(--transition-fast),
-    background var(--transition-fast);
-}
-
-.biz-mobile-link:hover {
-  color: #fff;
-  background: var(--biz-navy-mid);
-  text-decoration: none;
-}
-
 /* Active section highlight */
 .biz-nav:not([data-scrolled="true"]) .biz-nav-link.is-active {
   color: var(--biz-gold);
@@ -422,7 +400,7 @@ html {
   background: var(--biz-gold-dim);
 }
 
-.biz-mobile-link.is-active {
+.biz-drawer-link.is-active {
   color: var(--biz-gold);
 }
 
@@ -470,7 +448,7 @@ html {
 }
 
 .biz-hero-title {
-  font-size: clamp(1.875rem, 6vw, 4rem);
+  font-size: clamp(1.75rem, 1.1rem + 4.5vw, 4rem);
   font-weight: 800;
   color: #fff;
   letter-spacing: -0.04em;
@@ -1436,10 +1414,6 @@ html {
   color: var(--biz-gold-dark);
   background: var(--biz-gold-dim);
 }
-.biz-mobile-link[aria-current="page"] {
-  color: var(--biz-gold);
-}
-
 /* ── Page hero (inner pages) ─────────────────────────────── */
 .biz-page-hero {
   background: var(--biz-navy);
@@ -2595,35 +2569,16 @@ html {
   }
 }
 
-/* Collapse the nav earlier: 5 links + language + theme + WhatsApp need ~1100px */
+/* Small screens (nav no longer fits): the bar keeps only the N mark and the
+   hamburger; links, WhatsApp, language and theme move into the side drawer */
 @media (max-width: 1100px) {
-  .biz-nav-links {
-    display: none;
-  }
-  .biz-nav-end .biz-btn {
+  .biz-nav-links,
+  .biz-nav-end > :not(.biz-hamburger),
+  .biz-nav .biz-logo-text {
     display: none;
   }
   .biz-hamburger {
     display: flex;
-  }
-
-  .biz-mobile-menu {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-    padding: 0 var(--space-5);
-    background: var(--biz-navy);
-    border-top: 1px solid var(--biz-navy-border);
-    overflow: hidden;
-    max-height: 0;
-    transition:
-      max-height var(--transition-base),
-      padding var(--transition-base);
-  }
-
-  .biz-mobile-menu[aria-hidden="false"] {
-    max-height: 480px;
-    padding: var(--space-4) var(--space-5) var(--space-5);
   }
 }
 
@@ -3117,4 +3072,50 @@ html[lang="ar"] body {
   .biz-wa-float {
     transition: none;
   }
+}
+
+/* ── Mobile side drawer (client-branded) ─────────────────── */
+.biz-drawer {
+  background: var(--biz-navy);
+  color: #fff;
+}
+
+.biz-drawer .nc-drawer-close {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.biz-drawer-link {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: var(--text-base);
+}
+
+.biz-drawer-link:hover,
+.biz-drawer-link[aria-current="page"] {
+  color: #fff;
+  background: var(--biz-navy-mid);
+}
+
+.biz-drawer-link[aria-current="page"] {
+  box-shadow: inset 3px 0 0 var(--biz-gold);
+}
+
+[dir="rtl"] .biz-drawer-link[aria-current="page"] {
+  box-shadow: inset -3px 0 0 var(--biz-gold);
+}
+
+.biz-drawer-wa {
+  justify-content: center;
+}
+
+.biz-drawer .nc-drawer-settings {
+  border-top-color: var(--biz-navy-border);
+}
+
+.biz-drawer .nc-drawer-setting {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.biz-drawer .theme-toggle {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
 }

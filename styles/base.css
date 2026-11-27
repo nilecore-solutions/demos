@@ -69,12 +69,13 @@
   --text-xs: 0.75rem; /* 12px */
   --text-sm: 0.875rem; /* 14px */
   --text-base: 1rem; /* 16px */
-  --text-lg: 1.125rem; /* 18px */
-  --text-xl: 1.25rem; /* 20px */
-  --text-2xl: 1.5rem; /* 24px */
-  --text-3xl: 1.875rem; /* 30px */
-  --text-4xl: 2.25rem; /* 36px */
-  --text-5xl: 3rem; /* 48px */
+  /* lg and up scale with the screen: clamp(phone, fluid, desktop) */
+  --text-lg: clamp(1rem, 0.95rem + 0.3vw, 1.125rem); /* 16 → 18px */
+  --text-xl: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem); /* 17 → 20px */
+  --text-2xl: clamp(1.1875rem, 1.05rem + 0.7vw, 1.5rem); /* 19 → 24px */
+  --text-3xl: clamp(1.375rem, 1.15rem + 1.1vw, 1.875rem); /* 22 → 30px */
+  --text-4xl: clamp(1.5rem, 1.2rem + 1.6vw, 2.25rem); /* 24 → 36px */
+  --text-5xl: clamp(1.75rem, 1.3rem + 2.4vw, 3rem); /* 28 → 48px */
 
   /* Spacing Scale
    ---------------------------------------------------------- */
@@ -292,6 +293,318 @@ select {
 
 .theme-toggle svg {
   flex-shrink: 0;
+}
+
+/* Language toggle + Arabic / RTL (shared)
+   Add data-lang-toggle to a <button class="lang-toggle"> and
+   scripts/i18n.js handles the rest. English is always the default.
+   ---------------------------------------------------------- */
+.lang-toggle {
+  min-width: 64px;
+  height: 36px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-arabic);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.lang-toggle[lang="en"] {
+  font-family: var(--font-body);
+}
+
+.lang-toggle:hover {
+  border-color: var(--primary);
+  background: var(--primary-dim);
+}
+
+.lang-toggle:active {
+  transform: scale(0.95);
+}
+
+.lang-toggle:focus-visible,
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Arabic typography — Cairo for text; numbers, banner and Latin brand
+   names keep their own fonts via [lang="en"] / [dir="ltr"] islands */
+html[lang="ar"] body,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4,
+html[lang="ar"] button,
+html[lang="ar"] input,
+html[lang="ar"] select,
+html[lang="ar"] textarea {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+html[lang="ar"] body {
+  line-height: 1.8;
+}
+
+html[lang="ar"] .demo-banner,
+html[lang="ar"] [lang="en"] {
+  font-family: var(--font-body);
+}
+
+html[lang="ar"] [data-count],
+html[lang="ar"] .font-mono {
+  font-family: var(--font-heading);
+}
+
+/* Directional icons (arrows, chevrons) point the reading way */
+[dir="rtl"] .nc-flip {
+  transform: scaleX(-1);
+}
+
+/* Scroll Reveal (shared) — add data-reveal; scripts/site.js applies it
+   ---------------------------------------------------------- */
+.nc-animate {
+  opacity: 0;
+  transform: translateY(22px) scale(0.98);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nc-animate.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nc-animate {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Mobile Drawer (shared by every page)
+   On small screens the top bar keeps only the icon logo and the
+   hamburger; navigation, language and theme controls live in this
+   side drawer. Opened/closed by scripts/drawer.js.
+   ---------------------------------------------------------- */
+.nc-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  flex-shrink: 0;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.nc-burger span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.nc-burger:hover {
+  border-color: var(--primary);
+  background: var(--primary-dim);
+}
+
+.nc-burger:focus-visible,
+.nc-drawer-close:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.nc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1090;
+  background: rgba(7, 9, 15, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-base);
+}
+
+html.nc-drawer-open .nc-backdrop {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+html.nc-drawer-open body {
+  overflow: hidden;
+}
+
+.nc-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  inset-inline-end: 0;
+  z-index: 1100;
+  width: min(320px, 86vw);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-5);
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-xl);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform var(--transition-slow),
+    visibility 0s linear 0.4s;
+}
+
+[dir="rtl"] .nc-drawer {
+  transform: translateX(-100%);
+}
+
+.nc-drawer.is-open {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--transition-slow);
+}
+
+.nc-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.nc-drawer-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: inherit;
+}
+
+.nc-drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.nc-drawer-link {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  color: inherit;
+  font-weight: 500;
+  transition: background var(--transition-fast);
+}
+
+.nc-drawer-link:hover {
+  color: inherit;
+  background: var(--primary-dim);
+}
+
+.nc-drawer-settings {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+
+.nc-drawer-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nc-drawer,
+  .nc-drawer.is-open,
+  .nc-backdrop {
+    transition: none;
+  }
+}
+
+/* Responsive Guard (shared by every page)
+   1. Nothing may scroll sideways: overflow-x is clipped at the page level
+      (clip, not hidden, so sticky headers keep working) — this also covers
+      the off-canvas drawers on real phones.
+   2. Long words (emails, URLs) break instead of widening the page.
+   3. Grid children may shrink below their content width.
+   4. On phones, buttons shrink and may wrap to two lines.
+   The html prefix on the button rules lets them win over each page's
+   own button styles, which load after base.css.
+   ---------------------------------------------------------- */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  overflow-wrap: break-word;
+}
+
+:where([class*="-grid"], [class*="-row"], [class*="-results"]) > * {
+  min-width: 0;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+@media (max-width: 480px) {
+  html :is(.nc-btn, .biz-btn, .ga-export, .card-cta) {
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  html :is(.nc-btn, .biz-btn) {
+    padding: var(--space-3) var(--space-5);
+    font-size: var(--text-sm);
+  }
+
+  html :is(.nc-btn-lg, .biz-btn-lg) {
+    padding: var(--space-3) var(--space-5);
+    font-size: var(--text-sm);
+    line-height: 1.35;
+  }
+
+  html :is(.nc-btn-sm, .biz-btn-sm, .card-cta, .ga-export) {
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-xs);
+  }
 }
 
 /* Utility Classes

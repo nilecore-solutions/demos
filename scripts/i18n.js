@@ -1,19 +1,23 @@
-/* Business Website — English / Arabic switcher
+/* NileCore Demos — English / Arabic switcher (shared by every page)
    Demonstrates: a dependency-free bilingual site with full RTL mirroring.
 
    - English is always the default (lang="en", dir="ltr" in the HTML).
    - Arabic loads ONLY from ?lang=ar, a choice the visitor saved earlier,
-     or a click on the toggle — never from the browser language.
-   - English text lives in the markup; Arabic comes from BIZ_AR (i18n-ar.js).
-     Originals are cached on first switch so going back is lossless.
-   - Fires "biz:langchange" so direction-aware widgets (slider) can re-layout. */
+     or a click on a [data-lang-toggle] button — never from the browser language.
+   - English text lives in the markup; Arabic comes from the page's dictionary
+     (globalThis.NC_AR, loaded just before this file). Originals are cached on
+     first switch so going back is lossless.
+   - Markup hooks: data-i18n="key" (innerHTML) and
+     data-i18n-attr="attr:key|attr2:key2" (attributes).
+   - Fires "nc:langchange" so direction-aware widgets can re-layout and
+     JS-rendered content can re-render. */
 
 (function () {
   "use strict";
 
-  const KEY = "nilecore-biz-lang";
+  const KEY = "nilecore-lang";
   const root = document.documentElement;
-  const dict = typeof BIZ_AR === "object" ? BIZ_AR : {};
+  const dict = typeof NC_AR === "object" ? NC_AR : {};
   const original = new WeakMap();
   let current = "en";
 
@@ -39,7 +43,13 @@
     return readSaved() === "ar" ? "ar" : "en";
   }
 
-  /* Parse "attr:key|attr2:key2" */
+  /* Attribute values in the dictionary may contain entities (&hellip;) */
+  const decoder = document.createElement("textarea");
+  function decode(html) {
+    decoder.innerHTML = html;
+    return decoder.value;
+  }
+
   function attrPairs(el) {
     return (el.getAttribute("data-i18n-attr") || "")
       .split("|")
@@ -60,39 +70,23 @@
     return saved;
   }
 
-  function apply(lang) {
-    const toAr = lang === "ar";
+  function translate(scope) {
+    const toAr = current === "ar";
 
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    scope.querySelectorAll("[data-i18n]").forEach(function (el) {
       const saved = remember(el);
       const key = el.getAttribute("data-i18n");
-      if (toAr && dict[key] !== undefined) {
-        el.innerHTML = dict[key];
-      } else {
-        el.innerHTML = saved.html;
-      }
+      el.innerHTML = toAr && dict[key] !== undefined ? dict[key] : saved.html;
     });
 
-    document.querySelectorAll("[data-i18n-attr]").forEach(function (el) {
+    scope.querySelectorAll("[data-i18n-attr]").forEach(function (el) {
       const saved = remember(el);
       attrPairs(el).forEach(function (p) {
-        const value = toAr && dict[p[1]] !== undefined ? decode(dict[p[1]]) : saved.attrs[p[0]];
+        const value =
+          toAr && dict[p[1]] !== undefined ? decode(dict[p[1]]) : saved.attrs[p[0]];
         if (value !== null && value !== undefined) el.setAttribute(p[0], value);
       });
     });
-
-    root.lang = toAr ? "ar" : "en";
-    root.dir = toAr ? "rtl" : "ltr";
-    current = lang;
-    renderToggles();
-    document.dispatchEvent(new CustomEvent("biz:langchange", { detail: { lang: lang } }));
-  }
-
-  /* Attribute values in the dictionary may contain entities (&hellip;) */
-  const decoder = document.createElement("textarea");
-  function decode(html) {
-    decoder.innerHTML = html;
-    return decoder.value;
   }
 
   function renderToggles() {
@@ -109,13 +103,28 @@
     });
   }
 
-  /* Small helper for app.js strings that are built in JS */
-  globalThis.bizI18n = {
+  function apply(lang) {
+    current = lang;
+    translate(document);
+    root.lang = lang === "ar" ? "ar" : "en";
+    root.dir = lang === "ar" ? "rtl" : "ltr";
+    renderToggles();
+    document.dispatchEvent(new CustomEvent("nc:langchange", { detail: { lang: lang } }));
+  }
+
+  /* Helper for strings built in JS, and for content rendered after load */
+  globalThis.ncI18n = {
     lang: function () {
       return current;
     },
     t: function (key, fallback) {
       return current === "ar" && dict[key] !== undefined ? decode(dict[key]) : fallback;
+    },
+    html: function (key, fallback) {
+      return current === "ar" && dict[key] !== undefined ? dict[key] : fallback;
+    },
+    translate: function (scope) {
+      translate(scope || document);
     },
   };
 
@@ -127,8 +136,7 @@
     });
   });
 
-  const start = initialLang();
-  if (start === "ar") {
+  if (initialLang() === "ar") {
     apply("ar");
   } else {
     renderToggles();

@@ -1,7 +1,8 @@
 /* Business Website — Nour Dental Studio (fictional demo client)
-   Handles: nav scroll state, mobile menu, direction-aware testimonial slider,
+   Handles: nav scroll state, direction-aware testimonial slider,
    scroll-spy, stats count-up, scroll reveal, timeline hover, FAQ accordion,
-   and the booking form (inline validation + simulated success). */
+   and the booking form (inline validation + simulated success).
+   The mobile side drawer is handled by ../scripts/drawer.js. */
 
 (function () {
   "use strict";
@@ -11,7 +12,7 @@
     globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function tr(key, fallback) {
-    return globalThis.bizI18n ? globalThis.bizI18n.t(key, fallback) : fallback;
+    return globalThis.ncI18n ? globalThis.ncI18n.t(key, fallback) : fallback;
   }
 
   function isRtl() {
@@ -35,25 +36,6 @@
 
     globalThis.addEventListener("scroll", updateNavScroll, { passive: true });
     updateNavScroll();
-  }
-
-  /* ── Mobile menu ───────────────────────────────────────── */
-  const hamburger = document.getElementById("js-hamburger");
-  const mobileMenu = document.getElementById("js-mobile-menu");
-
-  if (hamburger && mobileMenu) {
-    hamburger.addEventListener("click", function () {
-      const isOpen = hamburger.getAttribute("aria-expanded") === "true";
-      hamburger.setAttribute("aria-expanded", String(!isOpen));
-      mobileMenu.setAttribute("aria-hidden", String(isOpen));
-    });
-
-    mobileMenu.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        hamburger.setAttribute("aria-expanded", "false");
-        mobileMenu.setAttribute("aria-hidden", "true");
-      });
-    });
   }
 
   /* ── Testimonials slider (mirrors in RTL) ──────────────── */
@@ -146,13 +128,13 @@
     };
 
     globalThis.addEventListener("resize", teRelayout, { passive: true });
-    document.addEventListener("biz:langchange", teRelayout);
+    document.addEventListener("nc:langchange", teRelayout);
 
     teRelayout();
   }
 
   /* ── Scroll-spy (active nav link for same-page sections) ─ */
-  const spyLinks = document.querySelectorAll(".biz-nav-link, .biz-mobile-link");
+  const spyLinks = document.querySelectorAll(".biz-nav-link, .biz-drawer-link");
   const spySections = document.querySelectorAll("main > section[id]");
 
   if (spyLinks.length && spySections.length && "IntersectionObserver" in globalThis) {

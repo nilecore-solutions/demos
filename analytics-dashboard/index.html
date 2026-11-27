@@ -1,10 +1,279 @@
-<!DOCTYPE html>
-<html lang="en" data-redirect="../coming-soon/index.html?demo=analytics-dashboard">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coming Soon — NileCore Solutions</title>
-  <script src="../scripts/redirect.js"></script>
-</head>
-<body></body>
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="meta.title">Overview — yourclient.net Analytics · NileCore Demo</title>
+    <meta
+      name="description"
+      data-i18n-attr="content:meta.desc"
+      content="Demo analytics dashboard for a fictional Cairo dental clinic, built by NileCore Solutions."
+    />
+
+    <!-- Favicons (brand ICO package) -->
+    <link rel="icon" href="../brand/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="../brand/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../brand/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../brand/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../brand/apple-touch-icon.png" />
+    <link rel="manifest" href="../brand/site.webmanifest" />
+    <meta name="theme-color" content="#081D2B" />
+
+    <!-- Shared tokens + Google Fonts (Space Grotesk, DM Sans, JetBrains Mono, Cairo) -->
+    <link rel="stylesheet" href="../styles/base.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ── Standard NileCore demo banner ─────────────────────── -->
+    <div class="demo-banner" lang="en" dir="ltr">
+      Demo by NileCore Solutions &middot; Senior-Led &middot; Worldwide Delivery &middot;
+      <a href="https://nilecore.net" target="_blank" rel="noopener noreferrer">nilecore.net</a>
+      <span class="demo-banner-sep" aria-hidden="true">|</span>
+      <a href="../index.html">&#8592; All demos</a>
+    </div>
+
+    <!-- ── Small screens: top bar = icon logo (start) + hamburger (end) only ── -->
+    <div class="ga-mobilebar">
+      <a href="../index.html" class="ga-mobilebar-logo" lang="en" aria-label="NileCore Solutions — demo gallery">
+        <img src="../brand/icon-white.svg" alt="" width="30" height="30" />
+      </a>
+      <button class="nc-burger ga-burger" type="button" data-drawer-open aria-controls="ga-sidebar" aria-expanded="false" data-i18n-attr="aria-label:nav.open" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nc-backdrop" data-drawer-close></div>
+
+    <div class="ga-app">
+      <!-- ── Sidebar: logo + grouped, collapsible navigation ──── -->
+      <!-- On small screens this sidebar is the slide-in drawer -->
+      <aside class="ga-sidebar" id="ga-sidebar" data-i18n-attr="aria-label:nav.sidebar" aria-label="Dashboard sidebar">
+        <div class="ga-sidebar-head">
+          <a href="../index.html" class="ga-logo" lang="en" aria-label="NileCore Solutions — demo gallery">
+            <img class="ga-logo-icon" src="../brand/icon-white.svg" alt="" width="30" height="30" />
+            <img class="ga-logo-wordmark" src="../brand/logo-white.svg" alt="" width="120" height="27" />
+          </a>
+          <button class="nc-drawer-close ga-drawer-close" type="button" data-drawer-close data-i18n-attr="aria-label:nav.close" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg></button>
+        </div>
+
+        <nav class="ga-nav" data-i18n-attr="aria-label:nav.aria" aria-label="Reports navigation">
+          <!-- Reports -->
+          <div class="ga-nav-group">
+            <button class="ga-nav-group-btn" type="button" aria-expanded="true" aria-controls="nav-reports">
+              <span data-i18n="nav.reports">Reports</span>
+              <svg class="ga-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+            </button>
+            <ul class="ga-nav-list" id="nav-reports">
+              <li>
+                <a href="#overview" class="ga-nav-link is-active" aria-current="page">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /></svg>
+                  <span data-i18n="nav.overview">Overview</span>
+                </a>
+              </li>
+              <li>
+                <a href="#realtime" class="ga-nav-link">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg>
+                  <span data-i18n="nav.realtime">Realtime</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Audience -->
+          <div class="ga-nav-group">
+            <button class="ga-nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-audience">
+              <span data-i18n="nav.audience">Audience</span>
+              <svg class="ga-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+            </button>
+            <ul class="ga-nav-list" id="nav-audience" hidden>
+              <li><a class="ga-nav-link is-soon" aria-disabled="true" data-i18n="nav.countries">Countries</a></li>
+              <li><a class="ga-nav-link is-soon" aria-disabled="true" data-i18n="nav.devices">Devices</a></li>
+            </ul>
+          </div>
+
+          <!-- Acquisition -->
+          <div class="ga-nav-group">
+            <button class="ga-nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-acquisition">
+              <span data-i18n="nav.acquisition">Acquisition</span>
+              <svg class="ga-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+            </button>
+            <ul class="ga-nav-list" id="nav-acquisition" hidden>
+              <li><a class="ga-nav-link is-soon" aria-disabled="true" data-i18n="nav.sources">Traffic sources</a></li>
+            </ul>
+          </div>
+
+          <!-- Engagement -->
+          <div class="ga-nav-group">
+            <button class="ga-nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-engagement">
+              <span data-i18n="nav.engagement">Engagement</span>
+              <svg class="ga-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+            </button>
+            <ul class="ga-nav-list" id="nav-engagement" hidden>
+              <li><a class="ga-nav-link is-soon" aria-disabled="true" data-i18n="nav.pages">Pages</a></li>
+            </ul>
+          </div>
+
+          <!-- Conversions -->
+          <div class="ga-nav-group">
+            <button class="ga-nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-conversions">
+              <span data-i18n="nav.conversions">Conversions</span>
+              <svg class="ga-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+            </button>
+            <ul class="ga-nav-list" id="nav-conversions" hidden>
+              <li><a class="ga-nav-link is-soon" aria-disabled="true" data-i18n="nav.goals">Goals</a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <!-- Small screens only: controls moved out of the top bar -->
+        <div class="ga-sidebar-settings">
+          <button class="ga-export" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+            <span data-i18n="top.export">Export report</span>
+          </button>
+          <p class="ga-sidebar-settings-title" data-i18n="top.range">Date range</p>
+          <div class="ga-range" role="group" data-i18n-attr="aria-label:top.range" aria-label="Date range">
+            <button class="ga-range-btn" type="button" data-range="7" aria-pressed="false" data-i18n="top.r7">Last 7 days</button>
+            <button class="ga-range-btn" type="button" data-range="30" aria-pressed="true" data-i18n="top.r30">Last 30 days</button>
+          </div>
+          <div class="ga-sidebar-setting">
+            <span data-i18n="drawer.lang">Language</span>
+            <button class="lang-toggle" type="button" data-lang-toggle lang="ar" aria-label="عرض الموقع بالعربية">عربي</button>
+          </div>
+          <div class="ga-sidebar-setting">
+            <span data-i18n="drawer.theme">Theme</span>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle light/dark mode"></button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="ga-main">
+        <!-- ── Sticky top bar: title, site, date range, language, theme, main action ── -->
+        <header class="ga-topbar">
+          <div class="ga-topbar-title">
+            <h1 class="ga-page-title" data-i18n="nav.overview">Overview</h1>
+            <p class="ga-site">
+              <span class="ga-site-name" lang="en" dir="ltr">yourclient.net</span>
+              <span class="ga-site-label" data-i18n="top.label">Dental clinic</span>
+            </p>
+          </div>
+
+          <div class="ga-topbar-actions">
+            <!-- Date range: visual only, no data is reloaded -->
+            <div class="ga-range" role="group" data-i18n-attr="aria-label:top.range" aria-label="Date range">
+              <button class="ga-range-btn" type="button" data-range="7" aria-pressed="false" data-i18n="top.r7">Last 7 days</button>
+              <button class="ga-range-btn" type="button" data-range="30" aria-pressed="true" data-i18n="top.r30">Last 30 days</button>
+            </div>
+
+            <button class="lang-toggle" type="button" data-lang-toggle lang="ar" aria-label="عرض الموقع بالعربية">عربي</button>
+            <!-- Sun/moon toggle — icon and label rendered by ../scripts/theme.js -->
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle light/dark mode"></button>
+
+            <!-- Main action (visual only in this demo) -->
+            <button class="ga-export" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+              <span data-i18n="top.export">Export report</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- ── Placeholder grid: each slot is filled in a later step ── -->
+        <main class="ga-grid" id="overview" data-reveal-group>
+          <!-- KPI row (4 slots) -->
+          <!-- ── KPI cards: values, deltas and count-up come from app.js (KPI_DATA) ── -->
+          <section class="ga-kpis" data-reveal-group data-i18n-attr="aria-label:slot.kpis" aria-label="Key metrics">
+            <article class="ga-kpi ga-kpi-users" data-kpi="users" data-reveal>
+              <header class="ga-kpi-head">
+                <span class="ga-kpi-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg></span>
+                <h2 class="ga-kpi-label" data-i18n="kpi.users">Users</h2>
+              </header>
+              <p class="ga-kpi-value" dir="ltr" data-kpi-value>&mdash;</p>
+              <p class="ga-kpi-foot">
+                <span class="ga-kpi-delta" data-kpi-delta></span>
+                <span class="ga-kpi-compare" data-kpi-compare></span>
+              </p>
+            </article>
+            <article class="ga-kpi ga-kpi-sessions" data-kpi="sessions" data-reveal>
+              <header class="ga-kpi-head">
+                <span class="ga-kpi-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg></span>
+                <h2 class="ga-kpi-label" data-i18n="kpi.sessions">Sessions</h2>
+              </header>
+              <p class="ga-kpi-value" dir="ltr" data-kpi-value>&mdash;</p>
+              <p class="ga-kpi-foot">
+                <span class="ga-kpi-delta" data-kpi-delta></span>
+                <span class="ga-kpi-compare" data-kpi-compare></span>
+              </p>
+            </article>
+            <article class="ga-kpi ga-kpi-bounce" data-kpi="bounce" data-reveal>
+              <header class="ga-kpi-head">
+                <span class="ga-kpi-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4" /><path d="M20 20v-7a4 4 0 0 0-4-4H4" /></svg></span>
+                <h2 class="ga-kpi-label" data-i18n="kpi.bounce">Bounce rate</h2>
+              </header>
+              <p class="ga-kpi-value" dir="ltr" data-kpi-value>&mdash;</p>
+              <p class="ga-kpi-foot">
+                <span class="ga-kpi-delta" data-kpi-delta></span>
+                <span class="ga-kpi-compare" data-kpi-compare></span>
+              </p>
+            </article>
+            <article class="ga-kpi ga-kpi-duration" data-kpi="duration" data-reveal>
+              <header class="ga-kpi-head">
+                <span class="ga-kpi-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg></span>
+                <h2 class="ga-kpi-label" data-i18n="kpi.duration">Avg. session</h2>
+              </header>
+              <p class="ga-kpi-value" dir="ltr" data-kpi-value>&mdash;</p>
+              <p class="ga-kpi-foot">
+                <span class="ga-kpi-delta" data-kpi-delta></span>
+                <span class="ga-kpi-compare" data-kpi-compare></span>
+              </p>
+            </article>
+          </section>
+
+          <!-- Wide chart + donut -->
+          <!-- ── Sessions over time: SVG line chart drawn by app.js (step 3) ── -->
+          <section class="ga-panel ga-chart-panel" id="sessions" data-reveal data-i18n-attr="aria-label:chart.title" aria-label="Sessions over time">
+            <header class="ga-panel-head">
+              <div>
+                <h2 class="ga-panel-title" data-i18n="chart.title">Sessions over time</h2>
+                <p class="ga-panel-sub" data-chart-sub></p>
+              </div>
+              <ul class="ga-legend">
+                <li class="ga-legend-item ga-legend-current"><span class="ga-legend-swatch" aria-hidden="true"></span><span data-i18n="chart.current">This period</span></li>
+                <li class="ga-legend-item ga-legend-previous"><span class="ga-legend-swatch" aria-hidden="true"></span><span data-i18n="chart.previous">Previous period</span></li>
+              </ul>
+            </header>
+            <div class="ga-chart" data-chart dir="ltr" tabindex="0" role="img" data-i18n-attr="aria-roledescription:chart.role" aria-roledescription="line chart">
+              <div class="ga-chart-tooltip" data-chart-tooltip hidden></div>
+            </div>
+            <p class="ga-chart-hint" data-i18n="chart.hint">Hover, tap or use the arrow keys to see each day.</p>
+          </section>
+          <section class="ga-slot ga-slot-donut" data-reveal data-i18n-attr="aria-label:slot.donut" aria-label="Donut chart placeholder">
+            <span class="ga-slot-label" data-i18n="slot.donut">Donut slot</span>
+          </section>
+
+          <!-- Two tables + realtime -->
+          <section class="ga-slot ga-slot-table" data-reveal data-i18n-attr="aria-label:slot.table1" aria-label="Table placeholder 1">
+            <span class="ga-slot-label"><span data-i18n="slot.table">Table slot</span> <span dir="ltr">1</span></span>
+          </section>
+          <section class="ga-slot ga-slot-table" data-reveal data-i18n-attr="aria-label:slot.table2" aria-label="Table placeholder 2">
+            <span class="ga-slot-label"><span data-i18n="slot.table">Table slot</span> <span dir="ltr">2</span></span>
+          </section>
+          <section class="ga-slot ga-slot-realtime" id="realtime" data-reveal data-i18n-attr="aria-label:slot.realtime" aria-label="Realtime placeholder">
+            <span class="ga-slot-label" data-i18n="slot.realtime">Realtime slot</span>
+          </section>
+        </main>
+
+        <!-- ── Footer credit ──────────────────────────────────────── -->
+        <footer class="ga-footer">
+          <span><span data-i18n="footer.built">Built by</span> <a href="https://nilecore.net" target="_blank" rel="noopener noreferrer" lang="en">NileCore Solutions</a></span>
+          <span lang="en" dir="ltr">&copy; 2026 NileCore Software Solutions</span>
+        </footer>
+      </div>
+    </div>
+
+    <script src="../scripts/theme.js" defer></script>
+    <script src="../scripts/drawer.js" defer></script>
+    <script src="../scripts/site.js" defer></script>
+    <script src="i18n-ar.js" defer></script>
+    <script src="../scripts/i18n.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
 </html>

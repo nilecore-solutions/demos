@@ -21,74 +21,101 @@ const ICONS = {
 
 (function () {
   const grid = document.getElementById("js-demos-grid");
+  if (!grid) return;
 
-  DEMOS.forEach(function (demo) {
-    const href = demo.live
-      ? demo.slug + "/index.html"
-      : "coming-soon/index.html?demo=" + demo.slug;
+  function t(key, fallback) {
+    return globalThis.ncI18n ? globalThis.ncI18n.t(key, fallback) : fallback;
+  }
 
-    const card = document.createElement("li");
-    card.className = "demo-card " + (demo.live ? "is-live" : "is-coming");
-    card.style.setProperty("--card-accent", demo.accent);
+  function isAr() {
+    return globalThis.ncI18n && globalThis.ncI18n.lang() === "ar";
+  }
 
-    card.innerHTML =
-      '<div class="card-accent-bar"></div>' +
-      '<div class="card-body">' +
-      '<div class="card-top">' +
-      '<div class="card-icon">' +
-      (ICONS[demo.slug] || "") +
-      "</div>" +
-      '<div class="card-badges">' +
-      '<span class="badge-num">#' +
-      demo.num +
-      "</span>" +
-      (demo.live
-        ? '<span class="badge-live">Live</span>'
-        : '<span class="badge-soon">Coming soon</span>') +
-      "</div>" +
-      "</div>" +
-      '<div class="card-content">' +
-      '<h2 class="card-name">' +
-      demo.name +
-      "</h2>" +
-      '<p class="card-desc">' +
-      demo.desc +
-      "</p>" +
-      '<div class="card-tags">' +
-      demo.tags
-        .map(function (t) {
-          return '<span class="tag">' + t + "</span>";
-        })
-        .join("") +
-      "</div>" +
-      "</div>" +
-      '<div class="card-footer">' +
-      '<div class="card-price">' +
-      '<span class="price-amount">' +
-      demo.price +
-      "</span>" +
-      '<span class="price-label">' +
-      demo.service +
-      "</span>" +
-      "</div>" +
-      '<a href="' +
-      href +
-      '" class="card-cta ' +
-      (demo.live ? "cta-live" : "cta-soon") +
-      '">' +
-      (demo.live
-        ? 'View Demo <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>'
-        : "Coming Soon") +
-      "</a>" +
-      "</div>" +
-      "</div>";
+  /* Picks the Arabic field when Arabic is active */
+  function field(demo, name) {
+    return isAr() && demo.ar && demo.ar[name] ? demo.ar[name] : demo[name];
+  }
 
-    card.addEventListener("click", function (e) {
-      if (!e.target.closest("a")) {
-        globalThis.location.href = href;
-      }
+  const ARROW =
+    '<svg class="nc-flip" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+
+  function render() {
+    grid.innerHTML = "";
+
+    DEMOS.forEach(function (demo) {
+      const href = demo.live
+        ? demo.slug + "/index.html"
+        : "coming-soon/index.html?demo=" + demo.slug;
+
+      const card = document.createElement("li");
+      card.className = "demo-card " + (demo.live ? "is-live" : "is-coming");
+      card.setAttribute("data-reveal", "");
+      card.style.setProperty("--card-accent", demo.accent);
+
+      card.innerHTML =
+        '<div class="card-accent-bar"></div>' +
+        '<div class="card-body">' +
+        '<div class="card-top">' +
+        '<div class="card-icon">' +
+        (ICONS[demo.slug] || "") +
+        "</div>" +
+        '<div class="card-badges">' +
+        '<span class="badge-num" dir="ltr">#' +
+        demo.num +
+        "</span>" +
+        (demo.live
+          ? '<span class="badge-live">' + t("card.live", "Live") + "</span>"
+          : '<span class="badge-soon">' + t("card.soon", "Coming soon") + "</span>") +
+        "</div>" +
+        "</div>" +
+        '<div class="card-content">' +
+        '<h3 class="card-name">' +
+        field(demo, "name") +
+        "</h3>" +
+        '<p class="card-desc">' +
+        field(demo, "desc") +
+        "</p>" +
+        '<div class="card-tags" dir="ltr">' +
+        demo.tags
+          .map(function (tag) {
+            return '<span class="tag">' + tag + "</span>";
+          })
+          .join("") +
+        "</div>" +
+        "</div>" +
+        '<div class="card-footer">' +
+        '<div class="card-price">' +
+        '<span class="price-amount"' +
+        (isAr() && demo.ar && demo.ar.price ? "" : ' dir="ltr"') +
+        ">" +
+        field(demo, "price") +
+        "</span>" +
+        '<span class="price-label">' +
+        field(demo, "service") +
+        "</span>" +
+        "</div>" +
+        '<a href="' +
+        href +
+        '" class="card-cta ' +
+        (demo.live ? "cta-live" : "cta-soon") +
+        '">' +
+        (demo.live ? t("card.view", "View Demo") + " " + ARROW : t("card.soonBtn", "Coming Soon")) +
+        "</a>" +
+        "</div>" +
+        "</div>";
+
+      card.addEventListener("click", function (e) {
+        if (!e.target.closest("a")) {
+          globalThis.location.href = href;
+        }
+      });
+
+      grid.appendChild(card);
     });
 
-    grid.appendChild(card);
-  });
+    if (globalThis.ncSite) globalThis.ncSite.reveal(grid);
+  }
+
+  render();
+  document.addEventListener("nc:langchange", render);
 })();

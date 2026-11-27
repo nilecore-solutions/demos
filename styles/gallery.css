@@ -1,154 +1,5 @@
-/* Gallery page styles — depends on base.css */
-
-body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-/* ── Header ── */
-.site-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--space-4) var(--space-8);
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.header-nav {
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-}
-
-.nav-link {
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--text-muted);
-  transition: color var(--transition-fast);
-}
-
-.nav-link:hover {
-  color: var(--text);
-  text-decoration: none;
-}
-
-/* ── Hero ── */
-.hero {
-  padding: var(--space-20) var(--space-8) var(--space-16);
-  text-align: center;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
-}
-
-.hero-inner {
-  max-width: 680px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-6);
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-4);
-  background: var(--primary-dim);
-  border: 1px solid rgba(0, 170, 238, 0.25);
-  border-radius: var(--radius-full);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--nile-electric);
-}
-
-.hero-title {
-  font-size: clamp(var(--text-4xl), 7vw, 3.75rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.04em;
-  color: var(--text);
-}
-
-.hero-title em {
-  font-style: normal;
-  color: var(--nile-electric);
-}
-
-.hero-sub {
-  font-size: var(--text-lg);
-  color: var(--text-muted);
-  line-height: 1.7;
-  max-width: 540px;
-}
-
-.hero-stats {
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-  flex-wrap: wrap;
-  justify-content: center;
-  padding-top: var(--space-2);
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-
-.stat-num {
-  font-family: var(--font-heading);
-  font-size: var(--text-2xl);
-  font-weight: 800;
-  color: var(--text);
-  letter-spacing: -0.02em;
-}
-
-.stat-label {
-  font-size: var(--text-xs);
-  font-weight: 500;
-  color: var(--text-subtle);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.stat-divider {
-  width: 1px;
-  height: 32px;
-  background: var(--border);
-  border: none;
-  margin: 0;
-}
-
-/* ── Gallery ── */
-.gallery {
-  flex: 1;
-  padding: var(--space-12) var(--space-8);
-  background: var(--bg-alt);
-}
-
-.gallery-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.gallery-heading {
-  font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-subtle);
-  margin-bottom: var(--space-8);
-}
+/* Gallery page — demo cards. Page chrome (nav, hero, sections, CTA strip,
+   footer, drawer, motion) comes from site.css, matching Demo 06. */
 
 .demos-grid {
   display: grid;
@@ -168,14 +19,15 @@ body {
   border-radius: var(--radius-xl);
   overflow: hidden;
   transition:
-    transform var(--transition-base),
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
     box-shadow var(--transition-base),
-    border-color var(--transition-base);
+    border-color var(--transition-base),
+    opacity var(--transition-base);
 }
 
 .demo-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-lg);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-xl);
 }
 
 .demo-card.is-live {
@@ -373,7 +225,7 @@ body {
 
 .card-cta.cta-live:hover {
   filter: brightness(1.1);
-  transform: translateX(2px);
+  color: #fff;
   text-decoration: none;
 }
 
@@ -389,44 +241,35 @@ body {
   text-decoration: none;
 }
 
-/* ── Footer ── */
-.site-footer {
-  border-top: 1px solid var(--border);
-  padding: var(--space-6) var(--space-8);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  background: var(--surface);
+/* Card motion — icon springs and the CTA arrow nudges toward the reading direction */
+.card-icon {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.footer-brand {
-  font-family: var(--font-heading);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  color: var(--text-muted);
+.demo-card:hover .card-icon {
+  transform: scale(1.15) rotate(-6deg);
 }
 
-.footer-brand span {
-  color: var(--nile-electric);
+.card-cta svg {
+  transition: transform var(--transition-fast);
 }
 
-.footer-links {
-  display: flex;
-  align-items: center;
-  gap: var(--space-5);
+.demo-card:hover .card-cta.cta-live svg {
+  transform: translateX(3px);
 }
 
-.footer-links a {
-  font-size: var(--text-xs);
-  color: var(--text-subtle);
-  transition: color var(--transition-fast);
+[dir="rtl"] .demo-card:hover .card-cta.cta-live svg {
+  transform: scaleX(-1) translateX(3px);
 }
 
-.footer-links a:hover {
-  color: var(--primary);
-  text-decoration: none;
+/* Reveal and hover both use transform; let reveal finish first */
+.demo-card.nc-animate.is-visible:hover {
+  transform: translateY(-6px);
+}
+
+html[lang="ar"] .card-name,
+html[lang="ar"] .price-amount {
+  font-family: var(--font-arabic);
 }
 
 /* ── Responsive ── */
@@ -437,30 +280,15 @@ body {
 }
 
 @media (max-width: 640px) {
-  .site-header {
-    padding: var(--space-4);
-  }
-  .hero {
-    padding: var(--space-12) var(--space-4) var(--space-10);
-  }
-  .gallery {
-    padding: var(--space-8) var(--space-4);
-  }
   .demos-grid {
     grid-template-columns: 1fr;
   }
-  .site-footer {
-    padding: var(--space-5) var(--space-4);
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .stat-divider {
-    display: none;
-  }
-  .hero-stats {
-    gap: var(--space-4);
-  }
-  .nav-link {
-    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-card,
+  .card-icon,
+  .card-cta svg {
+    transition: none;
   }
 }

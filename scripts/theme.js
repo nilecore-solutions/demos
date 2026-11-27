@@ -48,24 +48,29 @@
     btn.innerHTML = isDark ? iconSun() : iconMoon();
   }
 
+  /* A page may have several toggles (top bar + mobile drawer) */
   function init() {
-    const btn = document.querySelector("[data-theme-toggle]");
-    if (!btn) return;
+    const buttons = document.querySelectorAll("[data-theme-toggle]");
+    if (!buttons.length) return;
 
-    renderIcon(btn);
+    const renderAll = function () {
+      buttons.forEach(renderIcon);
+    };
 
-    btn.addEventListener("click", function () {
-      const next =
-        root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      setTheme(next);
-      save(next);
-      renderIcon(btn);
+    renderAll();
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const next =
+          root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        setTheme(next);
+        save(next);
+        renderAll();
+      });
     });
 
-    /* Bilingual demos announce language switches; keep the label in sync */
-    document.addEventListener("biz:langchange", function () {
-      renderIcon(btn);
-    });
+    /* Bilingual demos announce language switches; keep the labels in sync */
+    document.addEventListener("nc:langchange", renderAll);
   }
 
   if (document.readyState === "loading") {

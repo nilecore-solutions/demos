@@ -1,7 +1,8 @@
 /* Business Website — Arabic dictionary (generated from one source with the
    English markup so the two languages never drift). English lives in the HTML;
-   this file only holds Arabic. Keys match data-i18n / data-i18n-attr. */
-const BIZ_AR = {
+   this file only holds Arabic. Keys match data-i18n / data-i18n-attr.
+   Read by ../scripts/i18n.js. */
+const NC_AR = {
   "stars.aria": "5 من 5 نجوم",
   "meta.home.title": "عيادة نور لطب الأسنان — طب أسنان لطيف في المعادي",
   "meta.home.desc": "طب أسنان للعائلة في المعادي بأسعار معلنة ومواعيد مسائية وحجز عبر واتساب. الكشف من 650 جنيهًا.",
@@ -73,6 +74,9 @@ const BIZ_AR = {
   "cta.wa.short": "احجز عبر واتساب",
   "nav.menu": "فتح قائمة التنقل",
   "nav.mobile": "قائمة الجوال",
+  "nav.close": "إغلاق القائمة",
+  "drawer.lang": "اللغة",
+  "drawer.theme": "المظهر",
   "hero.eyebrow": "المعادي، القاهرة &middot; منذ 2014",
   "hero.title": "طب أسنان لطيف.<br /><em>وأسعار أمينة.</em>",
   "hero.sub": "رعاية أسنان للعائلة في المعادي بأسعار معلنة بالكامل، وخطة مكتوبة قبل أي علاج، ومواعيد حتى العاشرة مساءً. راسلنا على واتساب ونرد خلال 15 دقيقة.",

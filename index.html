@@ -1,36 +1,20 @@
-﻿<!doctype html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Interactive demos showcasing NileCore Solutions' web development services — explore live examples of business websites, dashboards, e-commerce stores, and more."
-    />
-    <title>NileCore Solutions — Demo Gallery</title>
-
-    <link rel="icon" type="image/x-icon" href="brand/favicon.ico" />
+    <title data-i18n="meta.title">NileCore Solutions — Demo Gallery</title>
+    <meta name="description" data-i18n-attr="content:meta.desc" content="Interactive demos of NileCore Solutions' web development services — business websites, dashboards, e-commerce stores and more." />
+    <link rel="icon" href="brand/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="brand/favicon.svg" />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="brand/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="brand/favicon-16x16.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="brand/apple-touch-icon.png"
-    />
+    <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="brand/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="brand/apple-touch-icon.png" />
     <link rel="manifest" href="brand/site.webmanifest" />
+    <meta name="theme-color" content="#081D2B" />
 
     <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/site.css" />
     <link rel="stylesheet" href="styles/gallery.css" />
   </head>
   <body>
@@ -182,134 +166,160 @@
       </defs>
     </svg>
 
-    <header class="site-header">
-      <a
-        href="index.html"
-        class="logo-link"
-        aria-label="NileCore Solutions — Demo Gallery"
-      >
-        <svg
-          class="logo-icon"
-          aria-hidden="true"
-          focusable="false"
-          viewBox="0 0 296 296"
-        >
-          <use href="#nc-icon" />
-        </svg>
-        <svg
-          class="logo-wordmark"
-          aria-hidden="true"
-          focusable="false"
-          viewBox="0 0 512 114"
-        >
-          <use href="#nc-wordmark" />
-        </svg>
-      </a>
+    <!-- ── STICKY NAV (dark on the hero, light surface after it) ── -->
+    <div class="nc-sticky">
+      <header class="nc-nav" data-scrolled="false">
+        <div class="nc-nav-inner">
+          <a href="index.html" class="logo-link" lang="en" aria-label="NileCore Solutions — Demo Gallery">
+            <svg class="logo-icon" aria-hidden="true" focusable="false" viewBox="0 0 296 296"><use href="#nc-icon" /></svg>
+            <svg class="logo-wordmark" aria-hidden="true" focusable="false" viewBox="0 0 512 114"><use href="#nc-wordmark" /></svg>
+          </a>
 
-      <nav class="header-nav" aria-label="Site navigation">
-        <a
-          href="https://nilecore.net"
-          class="nav-link"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Our Website</a
-        >
-        <a
-          href="https://nilecore.net/contact"
-          class="nav-link"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Contact Us</a
-        >
-        <button
-          class="theme-toggle"
-          data-theme-toggle
-          aria-label="Toggle light/dark mode"
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="5" />
-            <line x1="12" y1="1" x2="12" y2="3" />
-            <line x1="12" y1="21" x2="12" y2="23" />
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-            <line x1="1" y1="12" x2="3" y2="12" />
-            <line x1="21" y1="12" x2="23" y2="12" />
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-          </svg>
-        </button>
-      </nav>
-    </header>
+          <nav class="nc-nav-links" data-i18n-attr="aria-label:nav.aria" aria-label="Main navigation">
+          <a href="#demos" class="nc-nav-link" data-i18n="nav.demos">Demos</a>
+          <a href="https://nilecore.net" class="nc-nav-link" target="_blank" rel="noopener noreferrer" data-i18n="nav.site">Our Website</a>
+          <a href="#contact" class="nc-nav-link" data-i18n="nav.contact">Contact</a>
+          </nav>
 
-    <section class="hero">
-      <div class="hero-inner">
-        <span class="hero-badge">Interactive Demos</span>
-
-        <h1 class="hero-title">See our work<br /><em>before you commit</em></h1>
-
-        <p class="hero-sub">
-          Every demo is a fully interactive, pixel-perfect preview of what
-          NileCore builds. Click through, toggle themes, and see the quality for
-          yourself.
-        </p>
-
-        <div class="hero-stats">
-          <div class="stat">
-            <span class="stat-num" id="js-stat-total">8</span>
-            <span class="stat-label">Demos</span>
-          </div>
-          <hr class="stat-divider" />
-          <div class="stat">
-            <span class="stat-num">100%</span>
-            <span class="stat-label">Vanilla</span>
-          </div>
-          <hr class="stat-divider" />
-          <div class="stat">
-            <span class="stat-num">EN · ع</span>
-            <span class="stat-label">Bilingual</span>
+          <div class="nc-nav-end">
+            <button class="lang-toggle" type="button" data-lang-toggle lang="ar" aria-label="عرض الموقع بالعربية">عربي</button>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle light/dark mode"></button>
+            <a href="https://wa.me/201124999867" class="nc-btn nc-btn-whatsapp nc-btn-sm" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.23 8.24z"/></svg>
+              <span data-i18n="cta.wa">WhatsApp us</span>
+            </a>
+            <!-- Small screens: hamburger opens the side drawer -->
+            <button class="nc-burger" type="button" data-drawer-open aria-controls="site-drawer" aria-expanded="false" data-i18n-attr="aria-label:nav.open" aria-label="Open menu">
+              <span></span><span></span><span></span>
+            </button>
           </div>
         </div>
-      </div>
-    </section>
+      </header>
+    </div>
 
-    <main class="gallery">
-      <div class="gallery-inner">
-        <p class="gallery-heading" id="js-gallery-label">All demos</p>
-        <ul
-          class="demos-grid"
-          id="js-demos-grid"
-          aria-labelledby="js-gallery-label"
-        ></ul>
+    <!-- ── MOBILE SIDE DRAWER: nav, WhatsApp, language and theme ── -->
+    <div class="nc-backdrop" data-drawer-close></div>
+    <aside class="nc-drawer nc-drawer-brand" id="site-drawer" data-i18n-attr="aria-label:nav.menu" aria-label="Menu">
+      <div class="nc-drawer-head">
+        <a href="index.html" class="logo-link" lang="en" aria-label="NileCore Solutions — Demo Gallery">
+          <svg class="logo-icon" aria-hidden="true" focusable="false" viewBox="0 0 296 296"><use href="#nc-icon" /></svg>
+        </a>
+        <button class="nc-drawer-close" type="button" data-drawer-close data-i18n-attr="aria-label:nav.close" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
+      <nav class="nc-drawer-nav">
+          <a href="#demos" class="nc-drawer-link" data-i18n="nav.demos">Demos</a>
+          <a href="https://nilecore.net" class="nc-drawer-link" target="_blank" rel="noopener noreferrer" data-i18n="nav.site">Our Website</a>
+          <a href="#contact" class="nc-drawer-link" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <a href="https://wa.me/201124999867" class="nc-btn nc-btn-whatsapp" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.23 8.24z"/></svg>
+        <span data-i18n="cta.wa">WhatsApp us</span>
+      </a>
+      <div class="nc-drawer-settings">
+        <div class="nc-drawer-setting">
+          <span data-i18n="drawer.lang">Language</span>
+          <button class="lang-toggle" type="button" data-lang-toggle lang="ar" aria-label="عرض الموقع بالعربية">عربي</button>
+        </div>
+        <div class="nc-drawer-setting">
+          <span data-i18n="drawer.theme">Theme</span>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle light/dark mode"></button>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <!-- ── HERO ──────────────────────────────────────────── -->
+      <section class="nc-hero" id="top">
+        <div class="nc-hero-inner">
+          <span class="nc-eyebrow" data-i18n="hero.eyebrow">Interactive Demos &middot; Senior-Led</span>
+          <h1 class="nc-hero-title" data-i18n="hero.title">See our work<br /><em>before you commit</em></h1>
+          <p class="nc-hero-sub" data-i18n="hero.sub">Every demo is a fully interactive preview of what NileCore builds. Click through, switch language and theme, and judge the quality for yourself.</p>
+          <div class="nc-hero-actions">
+            <a href="#demos" class="nc-btn nc-btn-primary nc-btn-lg">
+              <span data-i18n="hero.cta1">Browse the demos</span>
+              <svg class="nc-flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="https://wa.me/201124999867" class="nc-btn nc-btn-ghost-light nc-btn-lg" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.23 8.24z"/></svg>
+              <span data-i18n="cta.wa">WhatsApp us</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Stats bar (count-up) -->
+        <div class="nc-hero-stats">
+          <div class="nc-hero-stats-inner">
+            <div class="nc-stat">
+              <span class="nc-stat-num" id="js-stat-total" dir="ltr" data-count="8">8</span>
+              <span class="nc-stat-lbl" data-i18n="stat.demos">Demos</span>
+            </div>
+            <div class="nc-stat">
+              <span class="nc-stat-num" dir="ltr" data-count="100" data-suffix="%">100%</span>
+              <span class="nc-stat-lbl" data-i18n="stat.vanilla">Vanilla code</span>
+            </div>
+            <div class="nc-stat">
+              <span class="nc-stat-num" dir="ltr">EN &middot; ع</span>
+              <span class="nc-stat-lbl" data-i18n="stat.lang">Bilingual</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── DEMOS GRID (cards rendered by scripts/gallery.js) ── -->
+      <section class="nc-section nc-section-alt gallery" id="demos">
+        <div class="nc-inner">
+          <header class="nc-section-hd" data-reveal>
+            <span class="nc-eyebrow" data-i18n="demos.eyebrow">All Demos</span>
+            <h2 class="nc-section-title" data-i18n="demos.title">Eight services. Eight live previews.</h2>
+            <p class="nc-section-sub" data-i18n="demos.sub" id="js-gallery-label">Each card shows the service, its published price and the build effort. New demos replace their &ldquo;Coming soon&rdquo; card as soon as they are ready.</p>
+          </header>
+          <ul class="demos-grid" id="js-demos-grid" data-reveal-group aria-labelledby="js-gallery-label"></ul>
+        </div>
+      </section>
+
+      <!-- ── CTA STRIP ─────────────────────────────────────── -->
+      <section class="nc-cta-strip" id="contact">
+        <div class="nc-inner">
+          <div class="nc-cta-strip-inner" data-reveal>
+            <div>
+              <span class="nc-eyebrow" data-i18n="cta.eyebrow">Start a Project</span>
+              <h2 class="nc-section-title" data-i18n="cta.title">Want one like this for your business?</h2>
+              <p class="nc-section-sub" data-i18n="cta.sub">Every demo is a real deliverable we build for clients. Tell us what you need and get a written quote in EGP within a day.</p>
+            </div>
+            <div class="nc-cta-actions">
+              <a href="https://wa.me/201124999867" class="nc-btn nc-btn-whatsapp nc-btn-lg" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.23 8.24z"/></svg>
+                <span data-i18n="cta.wa">WhatsApp us</span>
+              </a>
+              <a href="mailto:hello@nilecore.net" class="nc-btn nc-btn-ghost-light nc-btn-lg" data-i18n="cta.email">Email us</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer class="site-footer">
-      <span class="footer-brand"
-        >&copy; 2026 Nile<span>Core</span> Software Solutions</span
-      >
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="https://nilecore.net" target="_blank" rel="noopener noreferrer"
-          >nilecore.net</a
-        >
-        <a href="mailto:hello@nilecore.net">hello@nilecore.net</a>
-        <a href="https://wa.me/201124999867" target="_blank" rel="noopener noreferrer"
-          >WhatsApp +20 112 4999867</a
-        >
-      </nav>
+    <!-- ── FOOTER ────────────────────────────────────────────── -->
+    <footer class="nc-footer">
+      <div class="nc-footer-inner">
+        <a href="index.html" class="logo-link" lang="en" aria-label="NileCore Solutions — Demo Gallery">
+            <svg class="logo-icon" aria-hidden="true" focusable="false" viewBox="0 0 296 296"><use href="#nc-icon" /></svg>
+            <svg class="logo-wordmark" aria-hidden="true" focusable="false" viewBox="0 0 512 114"><use href="#nc-wordmark" /></svg>
+          </a>
+        <nav class="nc-footer-links" data-i18n-attr="aria-label:footer.aria" aria-label="Footer navigation">
+          <a href="https://nilecore.net" target="_blank" rel="noopener noreferrer" lang="en">nilecore.net</a>
+          <a href="mailto:hello@nilecore.net" dir="ltr">hello@nilecore.net</a>
+          <a href="https://wa.me/201124999867" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.wa">WhatsApp</span> <span dir="ltr">+20 112 4999867</span></a>
+        </nav>
+        <p class="nc-footer-copy" lang="en" dir="ltr">&copy; 2026 NileCore Software Solutions</p>
+      </div>
     </footer>
 
     <script src="scripts/theme.js" defer></script>
+    <script src="scripts/drawer.js" defer></script>
+    <script src="scripts/site.js" defer></script>
     <script src="scripts/demos.js" defer></script>
+    <script src="scripts/gallery-ar.js" defer></script>
+    <script src="scripts/i18n.js" defer></script>
     <script src="scripts/gallery.js" defer></script>
   </body>
 </html>
