@@ -1,16 +1,54 @@
 /* NileCore Demos — Theme Toggle
-   Include before </body>: <script src="styles/theme.js"></script>
-   Add data-theme-toggle to the toggle button in each demo's HTML. */
+   Include before </body>: <script src="../scripts/theme.js" defer></script>
+   Add data-theme-toggle to the toggle button in each demo's HTML.
+   Saved choice wins; otherwise the OS prefers-color-scheme setting is used. */
 
 (function () {
   const KEY = "nilecore-theme";
   const root = document.documentElement;
 
-  // Apply theme immediately (before paint) to avoid flash
-  const saved = localStorage.getItem(KEY);
-  setTheme(saved || "dark");
+  function readSaved() {
+    try {
+      return localStorage.getItem(KEY);
+    } catch (e) {
+      return null;
+    }
+  }
 
-  document.addEventListener("DOMContentLoaded", function () {
+  function save(theme) {
+    try {
+      localStorage.setItem(KEY, theme);
+    } catch (e) {
+      /* storage unavailable (private mode, file:// restrictions) — keep in-memory only */
+    }
+  }
+
+  function preferred() {
+    const mq = globalThis.matchMedia
+      ? globalThis.matchMedia("(prefers-color-scheme: dark)")
+      : null;
+    return mq && mq.matches ? "dark" : "light";
+  }
+
+  function setTheme(theme) {
+    root.setAttribute("data-theme", theme);
+  }
+
+  setTheme(readSaved() || preferred());
+
+  const LABELS = {
+    en: { toLight: "Switch to light mode", toDark: "Switch to dark mode" },
+    ar: { toLight: "التبديل إلى الوضع الفاتح", toDark: "التبديل إلى الوضع الداكن" },
+  };
+
+  function renderIcon(btn) {
+    const isDark = root.getAttribute("data-theme") === "dark";
+    const labels = LABELS[root.lang] || LABELS.en;
+    btn.setAttribute("aria-label", isDark ? labels.toLight : labels.toDark);
+    btn.innerHTML = isDark ? iconSun() : iconMoon();
+  }
+
+  function init() {
     const btn = document.querySelector("[data-theme-toggle]");
     if (!btn) return;
 
@@ -20,22 +58,20 @@
       const next =
         root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       setTheme(next);
-      localStorage.setItem(KEY, next);
+      save(next);
       renderIcon(btn);
     });
-  });
 
-  function setTheme(theme) {
-    root.setAttribute("data-theme", theme);
+    /* Bilingual demos announce language switches; keep the label in sync */
+    document.addEventListener("biz:langchange", function () {
+      renderIcon(btn);
+    });
   }
 
-  function renderIcon(btn) {
-    const isDark = root.getAttribute("data-theme") === "dark";
-    btn.setAttribute(
-      "aria-label",
-      isDark ? "Switch to light mode" : "Switch to dark mode",
-    );
-    btn.innerHTML = isDark ? iconSun() : iconMoon();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
   }
 
   function iconSun() {

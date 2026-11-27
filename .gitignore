@@ -29,6 +29,9 @@ Thumbs.db
 # Docs folder
 Docs/
 
+#AI Agents
+AGENTS.md 
+
 # Editor directories
 .markdownlint.json
 .vscode/

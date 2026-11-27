@@ -1,4 +1,4 @@
-/* DEMOS array is provided by ../styles/demos.js, loaded before this file. */
+/* DEMOS array is provided by ../scripts/demos.js, loaded before this file. */
 
 (function () {
   const params = new URLSearchParams(globalThis.location.search);

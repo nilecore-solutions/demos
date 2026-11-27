@@ -1,64 +1,77 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" dir="ltr" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contact — Pinnacle Corporate Services</title>
-    <meta
-      name="description"
-      content="Book a free 30-minute consultation with Pinnacle Corporate Services. Office in Business Bay, Dubai. Call, email, or message on WhatsApp."
-    />
-    <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml" />
+    <title data-i18n="meta.contact.title">Book a Visit — Nour Dental Studio, Maadi</title>
+    <meta name="description" data-i18n-attr="content:meta.contact.desc" content="Book a dental appointment in Maadi by WhatsApp, phone or online form. Open Saturday to Thursday until 10pm." />
+    <link rel="icon" href="../brand/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="../brand/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../brand/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../brand/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../brand/apple-touch-icon.png" />
+    <link rel="manifest" href="../brand/site.webmanifest" />
+    <meta name="theme-color" content="#081D2B" />
     <link rel="stylesheet" href="../styles/base.css" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <!-- ── STICKY WRAPPER ─────────────────────────────────── -->
+    <!-- ── STICKY WRAPPER (demo banner + nav move together) ── -->
     <div class="biz-sticky-header">
-      <div class="demo-banner">
-        NileCore Solutions demo &mdash; Business Website package &middot;
-        <a href="../index.html">&#8592; Back to gallery</a>
+      <div class="demo-banner" lang="en" dir="ltr">
+        Demo by NileCore Solutions &middot; Senior-Led &middot; Worldwide Delivery &middot;
+        <a href="https://nilecore.net" target="_blank" rel="noopener noreferrer">nilecore.net</a>
+        <span class="demo-banner-sep" aria-hidden="true">|</span>
+        <a href="../index.html">&#8592; All demos</a>
       </div>
 
+      <!-- ── NAVIGATION ── -->
       <header class="biz-nav" id="js-nav" data-scrolled="false">
         <div class="biz-nav-inner">
-          <a href="index.html" class="biz-logo" aria-label="Pinnacle Corporate Services — home">
-            <div class="biz-logo-mark" aria-hidden="true">P</div>
+          <a href="index.html" class="biz-logo" data-i18n-attr="aria-label:logo.aria" aria-label="Nour Dental Studio — home">
+            <div class="biz-logo-mark" aria-hidden="true">N</div>
             <div class="biz-logo-text">
-              <span class="biz-logo-name">Pinnacle</span>
-              <span class="biz-logo-sub">Corporate Services</span>
+              <span class="biz-logo-name" data-i18n="logo.name">Nour</span>
+              <span class="biz-logo-sub" data-i18n="logo.sub">Dental Studio</span>
             </div>
           </a>
 
-          <nav class="biz-nav-links" aria-label="Main navigation">
-            <a href="index.html" class="biz-nav-link">Home</a>
-            <a href="services.html" class="biz-nav-link">Services</a>
-            <a href="about.html" class="biz-nav-link">About</a>
-            <a href="case-studies.html" class="biz-nav-link">Case Studies</a>
-            <a href="contact.html" class="biz-nav-link" aria-current="page">Contact</a>
+          <nav class="biz-nav-links" data-i18n-attr="aria-label:nav.aria" aria-label="Main navigation">
+            <a href="index.html" class="biz-nav-link" data-i18n="nav.home">Home</a>
+            <a href="services.html" class="biz-nav-link" data-i18n="nav.services">Treatments &amp; Prices</a>
+            <a href="about.html" class="biz-nav-link" data-i18n="nav.about">About</a>
+            <a href="case-studies.html" class="biz-nav-link" data-i18n="nav.stories">Patient Stories</a>
+            <a href="#" class="biz-nav-link" aria-current="page" data-i18n="nav.contact">Contact</a>
           </nav>
 
           <div class="biz-nav-end">
-            <button class="theme-toggle" data-theme-toggle aria-label="Toggle light/dark mode">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-              </svg>
+            <button class="biz-lang-toggle" type="button" data-lang-toggle lang="ar" aria-label="عرض الموقع بالعربية">عربي</button>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle light/dark mode">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>
             </button>
-            <a href="contact.html" class="biz-btn biz-btn-primary biz-btn-sm" aria-current="page">Get in Touch</a>
-            <button class="biz-hamburger" id="js-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="js-mobile-menu">
-              <span></span><span></span><span></span>
+            <a href="https://wa.me/201005550182" class="biz-btn biz-btn-whatsapp biz-btn-sm biz-nav-wa" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.23 8.24z"/></svg>
+              <span data-i18n="cta.wa.short">Book on WhatsApp</span>
+            </a>
+            <button class="biz-hamburger" type="button" id="js-hamburger" data-i18n-attr="aria-label:nav.menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="js-mobile-menu">
+              <span></span>
+              <span></span>
+              <span></span>
             </button>
           </div>
         </div>
 
-        <nav class="biz-mobile-menu" id="js-mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
-          <a href="index.html" class="biz-mobile-link">Home</a>
-          <a href="services.html" class="biz-mobile-link">Services</a>
-          <a href="about.html" class="biz-mobile-link">About</a>
-          <a href="case-studies.html" class="biz-mobile-link">Case Studies</a>
-          <a href="contact.html" class="biz-mobile-link" aria-current="page">Contact</a>
-          <a href="contact.html" class="biz-btn biz-btn-primary">Get in Touch</a>
+        <!-- Mobile menu (inside header so it's part of the sticky unit) -->
+        <nav class="biz-mobile-menu" id="js-mobile-menu" data-i18n-attr="aria-label:nav.mobile" aria-label="Mobile navigation" aria-hidden="true">
+            <a href="index.html" class="biz-mobile-link" data-i18n="nav.home">Home</a>
+            <a href="services.html" class="biz-mobile-link" data-i18n="nav.services">Treatments &amp; Prices</a>
+            <a href="about.html" class="biz-mobile-link" data-i18n="nav.about">About</a>
+            <a href="case-studies.html" class="biz-mobile-link" data-i18n="nav.stories">Patient Stories</a>
+            <a href="#" class="biz-mobile-link" aria-current="page" data-i18n="nav.contact">Contact</a>
+          <a href="https://wa.me/201005550182" class="biz-btn biz-btn-whatsapp" target="_blank" rel="noopener noreferrer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.23 8.24z"/></svg>
+            <span data-i18n="cta.wa.short">Book on WhatsApp</span>
+          </a>
         </nav>
       </header>
     </div>
@@ -67,156 +80,125 @@
       <!-- ── PAGE HERO ────────────────────────────────────── -->
       <div class="biz-page-hero">
         <div class="biz-page-hero-inner">
-          <span class="biz-eyebrow">Book a Free Consultation</span>
-          <h1 class="biz-page-hero-title">Let&rsquo;s Talk Business</h1>
-          <p class="biz-page-hero-sub">Thirty minutes, no sales pressure. A consultant will walk you through your options and give you an honest assessment &mdash; before you spend a dirham.</p>
+          <span class="biz-eyebrow" data-i18n="contact.hero.eyebrow">Book a Visit</span>
+          <h1 class="biz-page-hero-title" data-i18n="contact.hero.title">Let&rsquo;s get you booked in.</h1>
+          <p class="biz-page-hero-sub" data-i18n="contact.hero.sub">WhatsApp is fastest &mdash; we reply within 15 minutes during opening hours. Prefer a form? Fill it in below and we will call you back.</p>
         </div>
       </div>
 
-      <!-- ── CONTACT PAGE ──────────────────────────────────── -->
+      <!-- ── CONTACT ───────────────────────────────────────── -->
       <section class="biz-contact-page" id="contact">
         <div class="biz-inner">
           <div class="biz-contact-page-inner">
-
-            <!-- Contact info column -->
+            <!-- Contact info panel -->
             <div class="biz-contact-info">
-              <span class="biz-eyebrow">Contact Details</span>
-              <h2 class="biz-section-title">Get in touch</h2>
-              <p class="biz-section-sub">We typically respond within 2 business hours. For urgent matters, message us directly on WhatsApp.</p>
-
+              <span class="biz-eyebrow" data-i18n="ct.eyebrow">Contact Details</span>
+              <h2 class="biz-section-title" data-i18n="ct.title">Visit, call or message</h2>
+              <p class="biz-section-sub" data-i18n="ct.sub">Emergency? Send a WhatsApp with a photo and we will find you a slot the same evening.</p>
+              <a href="https://wa.me/201005550182" class="biz-btn biz-btn-whatsapp biz-btn-lg biz-contact-wa" target="_blank" rel="noopener noreferrer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.23 8.24z"/></svg>
+                <span data-i18n="ct.wa">Book on WhatsApp &mdash; fastest</span>
+              </a>
               <ul class="biz-contact-details">
                 <li>
-                  <div class="biz-cd-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" />
-                    </svg>
-                  </div>
+                  <div class="biz-cd-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
                   <div>
-                    <div class="biz-cd-label">Office</div>
-                    <div class="biz-cd-val">Executive Tower B, Business Bay<br />Dubai, UAE</div>
+                    <div class="biz-cd-label" data-i18n="ct.addr">Clinic</div>
+                    <div class="biz-cd-val" data-i18n="ct.addr.v">14 Road 9, 2nd floor, Maadi<br />Cairo, Egypt &mdash; 3 min walk from Maadi metro</div>
                   </div>
                 </li>
                 <li>
-                  <div class="biz-cd-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.4 2 2 0 0 1 3.6 2.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-                    </svg>
-                  </div>
+                  <div class="biz-cd-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
                   <div>
-                    <div class="biz-cd-label">Phone</div>
-                    <div class="biz-cd-val"><a href="tel:+97144xxxxxxx">+971 4 xxx xxxx</a></div>
+                    <div class="biz-cd-label" data-i18n="ct.phone">Phone &amp; WhatsApp</div>
+                    <div class="biz-cd-val"><a href="tel:+201005550182" dir="ltr">+20 100 555 0182</a></div>
                   </div>
                 </li>
                 <li>
-                  <div class="biz-cd-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" />
-                    </svg>
-                  </div>
+                  <div class="biz-cd-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
                   <div>
-                    <div class="biz-cd-label">Email</div>
-                    <div class="biz-cd-val"><a href="mailto:hello@pinnacle-corp.ae">hello@pinnacle-corp.ae</a></div>
+                    <div class="biz-cd-label" data-i18n="ct.email">Email</div>
+                    <div class="biz-cd-val"><a href="mailto:hello@nourdental.example" dir="ltr">hello@nourdental.example</a></div>
                   </div>
                 </li>
                 <li>
-                  <div class="biz-cd-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
-                    </svg>
-                  </div>
+                  <div class="biz-cd-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
                   <div>
-                    <div class="biz-cd-label">Business Hours</div>
-                    <div class="biz-cd-val">Monday &ndash; Friday<br />9:00 AM &ndash; 6:00 PM GST</div>
+                    <div class="biz-cd-label" data-i18n="ct.hours">Opening Hours</div>
+                    <div class="biz-cd-val" data-i18n="ct.hours.v">Saturday &ndash; Thursday, 11:00 AM &ndash; 10:00 PM<br />Friday: closed (WhatsApp for emergencies)</div>
                   </div>
                 </li>
               </ul>
-
-              <a href="https://wa.me/" class="biz-btn biz-btn-whatsapp" target="_blank" rel="noopener noreferrer">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-                Message on WhatsApp
-              </a>
             </div>
 
-            <!-- Contact form column -->
+            <!-- Booking form card -->
             <div class="biz-contact-form-wrap">
               <form class="biz-contact-form" id="js-contact-form" novalidate>
-                <h3 class="biz-form-title">Book a Free Consultation</h3>
-
+                <h3 class="biz-form-title" data-i18n="form.title">Request an Appointment</h3>
                 <div class="biz-form-row">
                   <div class="biz-form-group">
-                    <label for="full-name">Full Name <span aria-hidden="true">*</span></label>
-                    <input type="text" id="full-name" name="fullName" placeholder="Ahmed Al Mansoori" required autocomplete="name" />
-                    <span class="biz-field-error" id="err-name">Please enter your full name.</span>
+                    <label for="full-name"><span data-i18n="form.name">Full name</span> <span aria-hidden="true">*</span></label>
+                    <input type="text" id="full-name" name="fullName" data-i18n-attr="placeholder:form.name.ph" placeholder="e.g. Mona Adel" required autocomplete="name" aria-describedby="err-name" />
+                    <span class="biz-field-error" data-i18n="form.name.err" id="err-name">Please enter your name.</span>
                   </div>
                   <div class="biz-form-group">
-                    <label for="email">Email <span aria-hidden="true">*</span></label>
-                    <input type="email" id="email" name="email" placeholder="ahmed@company.ae" required autocomplete="email" />
-                    <span class="biz-field-error" id="err-email">Please enter a valid email address.</span>
+                    <label for="phone"><span data-i18n="form.phone">Mobile number</span> <span aria-hidden="true">*</span></label>
+                    <input type="tel" id="phone" name="phone" placeholder="01x xxxx xxxx" dir="ltr" required autocomplete="tel" inputmode="tel" aria-describedby="err-phone" />
+                    <span class="biz-field-error" data-i18n="form.phone.err" id="err-phone">Please enter an Egyptian mobile number, e.g. 010 1234 5678.</span>
                   </div>
                 </div>
-
                 <div class="biz-form-row">
                   <div class="biz-form-group">
-                    <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone" name="phone" placeholder="+971 5x xxx xxxx" autocomplete="tel" />
+                    <label for="service" data-i18n="form.svc">Treatment</label>
+                    <select id="service" name="service">
+                      <option value="" selected data-i18n="form.svc.ph">Not sure yet&hellip;</option>
+                      <option value="checkup" data-i18n="svc.checkup.name">Check-up &amp; Cleaning</option>
+                      <option value="whitening" data-i18n="svc.whitening.name">Teeth Whitening</option>
+                      <option value="orthodontics" data-i18n="svc.orthodontics.name">Braces &amp; Clear Aligners</option>
+                      <option value="implants" data-i18n="svc.implants.name">Dental Implants</option>
+                      <option value="root-canal" data-i18n="svc.root-canal.name">Root Canal Treatment</option>
+                      <option value="kids" data-i18n="svc.kids.name">Kids' Dentistry</option>
+                    </select>
                   </div>
                   <div class="biz-form-group">
-                    <label for="company">Company Name</label>
-                    <input type="text" id="company" name="company" placeholder="Your Company LLC" autocomplete="organization" />
+                    <label for="time" data-i18n="form.time">Preferred time</label>
+                    <select id="time" name="time">
+                      <option value="morning" data-i18n="form.time.m">Morning (11 AM &ndash; 2 PM)</option>
+                      <option value="afternoon" data-i18n="form.time.a">Afternoon (2 &ndash; 6 PM)</option>
+                      <option value="evening" selected data-i18n="form.time.e">Evening (6 &ndash; 10 PM)</option>
+                    </select>
                   </div>
                 </div>
-
                 <div class="biz-form-group">
-                  <label for="service">Service of Interest</label>
-                  <select id="service" name="service">
-                    <option value="">Select a service&hellip;</option>
-                    <option>Company Formation (Mainland)</option>
-                    <option>Company Formation (Free Zone)</option>
-                    <option>Company Formation (Offshore)</option>
-                    <option>PRO &amp; Visa Services</option>
-                    <option>Business Strategy</option>
-                    <option>Financial &amp; Tax Advisory</option>
-                    <option>Market Entry Consulting</option>
-                    <option>HR &amp; Talent Solutions</option>
-                    <option>Not sure — need advice</option>
-                  </select>
+                  <label for="message" data-i18n="form.msg">Anything we should know?</label>
+                  <textarea id="message" name="message" rows="4" data-i18n-attr="placeholder:form.msg.ph" placeholder="e.g. pain in a lower tooth since yesterday, or a nervous patient&hellip;"></textarea>
                 </div>
-
-                <div class="biz-form-group">
-                  <label for="message">How Can We Help?</label>
-                  <textarea id="message" name="message" rows="4" placeholder="Tell us briefly about your situation and what you need&hellip;"></textarea>
-                </div>
-
-                <button type="submit" class="biz-btn biz-btn-primary biz-btn-lg biz-form-submit" id="js-submit-btn">
-                  Send Enquiry
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+                <button type="submit" class="biz-btn biz-btn-primary biz-btn-lg biz-form-submit" id="js-submit-btn" data-i18n-attr="data-sending:form.sending" data-sending="Sending&hellip;">
+                  <span data-i18n="form.submit">Request Appointment</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="biz-flip"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                 </button>
-                <p class="biz-form-note">We typically reply within 2 business hours.</p>
+                <p class="biz-form-note" data-i18n="form.note">We call or WhatsApp you back within 15 minutes during opening hours.</p>
               </form>
-
               <div class="biz-form-success" id="js-form-success" aria-live="polite" hidden>
-                <div class="biz-success-icon">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                </div>
-                <h3>Message Sent!</h3>
-                <p>Thank you &mdash; a consultant will reach out within 2 business hours.</p>
+                <div class="biz-success-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <h3 data-i18n="form.ok.t">Request received!</h3>
+                <p data-i18n="form.ok.d">Thank you &mdash; we will confirm your appointment on WhatsApp within 15 minutes.</p>
               </div>
             </div>
-
           </div>
         </div>
       </section>
 
-      <!-- ── MAP ──────────────────────────────────────────────── -->
-      <section class="biz-map-section" id="location" aria-label="Office location">
+      <!-- ── MAP ───────────────────────────────────────────── -->
+      <section class="biz-map-section" id="location" data-i18n-attr="aria-label:map.aria" aria-label="Clinic location">
         <div class="biz-inner">
           <div class="biz-map-placeholder">
             <iframe
-              src="https://www.openstreetmap.org/export/embed.html?bbox=55.252%2C25.163%2C55.300%2C25.203&layer=mapnik&marker=25.183%2C55.276"
-              title="Pinnacle Corporate Services — Executive Tower B, Business Bay, Dubai"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=31.2500%2C29.9550%2C31.2650%2C29.9655&amp;layer=mapnik&amp;marker=29.9603%2C31.2575"
+              data-i18n-attr="title:map.title"
+              title="Map showing Nour Dental Studio on Road 9, Maadi"
               loading="lazy"
-              referrerpolicy="no-referrer"
-              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
             ></iframe>
           </div>
         </div>
@@ -228,65 +210,72 @@
       <div class="biz-footer-inner">
         <div class="biz-footer-brand">
           <div class="biz-logo">
-            <div class="biz-logo-mark" aria-hidden="true">P</div>
+            <div class="biz-logo-mark" aria-hidden="true">N</div>
             <div class="biz-logo-text">
-              <span class="biz-logo-name">Pinnacle</span>
-              <span class="biz-logo-sub">Corporate Services</span>
+              <span class="biz-logo-name" data-i18n="logo.name">Nour</span>
+              <span class="biz-logo-sub" data-i18n="logo.sub">Dental Studio</span>
             </div>
           </div>
-          <p class="biz-footer-tagline">Your gateway to UAE business success. Company formation, strategy, and compliance &mdash; all under one roof since 2011.</p>
-          <p class="biz-footer-license">DIFC License No. CL3842 &middot; Regulated by DFSA</p>
+          <p class="biz-footer-tagline" data-i18n="footer.tagline">Gentle, honest dentistry for the whole family in Maadi since 2014. Written prices before every treatment.</p>
+          <p class="biz-footer-license" data-i18n="footer.fictional">Fictional clinic created for a NileCore Solutions demo. Contact details are placeholders.</p>
         </div>
-        <nav class="biz-footer-col" aria-label="Company links">
-          <h4 class="biz-footer-col-title">Company</h4>
+        <nav class="biz-footer-col" data-i18n-attr="aria-label:footer.clinic.aria" aria-label="Clinic links">
+          <h4 class="biz-footer-col-title" data-i18n="footer.clinic">Clinic</h4>
           <ul>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="about.html">Our Team</a></li>
-            <li><a href="case-studies.html">Case Studies</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="about.html" data-i18n="footer.about">About Us</a></li>
+            <li><a href="about.html#team" data-i18n="footer.team">Our Dentists</a></li>
+            <li><a href="case-studies.html" data-i18n="nav.stories">Patient Stories</a></li>
+            <li><a href="contact.html" data-i18n="footer.book">Book a Visit</a></li>
           </ul>
         </nav>
-        <nav class="biz-footer-col" aria-label="Services links">
-          <h4 class="biz-footer-col-title">Services</h4>
+        <nav class="biz-footer-col" data-i18n-attr="aria-label:footer.tr.aria" aria-label="Treatment links">
+          <h4 class="biz-footer-col-title" data-i18n="footer.tr">Treatments</h4>
           <ul>
-            <li><a href="services.html#company-formation">Company Formation</a></li>
-            <li><a href="services.html#pro-visa">PRO &amp; Visa</a></li>
-            <li><a href="services.html#financial-advisory">Financial Advisory</a></li>
-            <li><a href="services.html#market-entry">Market Entry</a></li>
+            <li><a href="services.html#checkup" data-i18n="ft.checkup">Check-up &amp; Cleaning</a></li>
+            <li><a href="services.html#whitening" data-i18n="ft.whitening">Teeth Whitening</a></li>
+            <li><a href="services.html#orthodontics" data-i18n="ft.ortho">Braces &amp; Aligners</a></li>
+            <li><a href="services.html#implants" data-i18n="ft.implants">Dental Implants</a></li>
           </ul>
         </nav>
         <div class="biz-footer-col biz-footer-contact">
-          <h4 class="biz-footer-col-title">Contact</h4>
+          <h4 class="biz-footer-col-title" data-i18n="footer.contact">Contact</h4>
           <address>
             <p>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              Executive Tower B<br />Business Bay, Dubai, UAE
+              <span data-i18n="addr.full">14 Road 9, Maadi<br />Cairo, Egypt</span>
             </p>
             <p>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <a href="tel:+97144xxxxxxx">+971 4 xxx xxxx</a>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+201005550182" dir="ltr">+20 100 555 0182</a>
             </p>
             <p>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <a href="mailto:hello@pinnacle-corp.ae">hello@pinnacle-corp.ae</a>
+              <a href="mailto:hello@nourdental.example" dir="ltr">hello@nourdental.example</a>
             </p>
           </address>
         </div>
       </div>
       <div class="biz-footer-bottom">
-        <p>&copy; 2025 Pinnacle Corporate Services LLC. All rights reserved. &middot; Built by <a href="../index.html">NileCore Solutions</a></p>
+        <p>
+          <span data-i18n="footer.copy">&copy; 2026 Nour Dental Studio (fictional demo business).</span>
+          &middot; <span data-i18n="footer.built">Built by</span> <a href="https://nilecore.net" target="_blank" rel="noopener noreferrer" lang="en">NileCore Solutions</a>
+        </p>
         <div class="biz-footer-legal">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
+          <a href="../index.html" data-i18n="footer.gallery">All NileCore demos</a>
+          <a href="https://nilecore.net" target="_blank" rel="noopener noreferrer" lang="en">nilecore.net</a>
         </div>
       </div>
     </footer>
 
-    <a href="https://wa.me/" class="biz-wa-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    <!-- ── FLOATING WHATSAPP BUTTON ─────────────────────────── -->
+    <a href="https://wa.me/201005550182" class="biz-wa-float" target="_blank" rel="noopener noreferrer" data-i18n-attr="aria-label:wa.float" aria-label="Chat with Nour Dental on WhatsApp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.23 8.24z"/></svg>
+      <span class="biz-wa-float-label" data-i18n="wa.float.label">WhatsApp us</span>
     </a>
 
     <script src="../scripts/theme.js" defer></script>
+    <script src="i18n-ar.js" defer></script>
+    <script src="i18n.js" defer></script>
     <script src="app.js" defer></script>
   </body>
 </html>

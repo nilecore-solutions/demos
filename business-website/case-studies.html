@@ -1,64 +1,77 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" dir="ltr" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Client Success Stories — Pinnacle Corporate Services</title>
-    <meta
-      name="description"
-      content="Real companies, real challenges, real results. See how Pinnacle Corporate Services has helped 200+ businesses establish and grow in the UAE."
-    />
-    <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml" />
+    <title data-i18n="meta.stories.title">Patient Stories — Nour Dental Studio, Maadi</title>
+    <meta name="description" data-i18n-attr="content:meta.stories.desc" content="Real-world results from implants, clear aligners, kids' dentistry and whitening at Nour Dental Studio." />
+    <link rel="icon" href="../brand/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="../brand/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../brand/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../brand/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../brand/apple-touch-icon.png" />
+    <link rel="manifest" href="../brand/site.webmanifest" />
+    <meta name="theme-color" content="#081D2B" />
     <link rel="stylesheet" href="../styles/base.css" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <!-- ── STICKY WRAPPER ─────────────────────────────────── -->
+    <!-- ── STICKY WRAPPER (demo banner + nav move together) ── -->
     <div class="biz-sticky-header">
-      <div class="demo-banner">
-        NileCore Solutions demo &mdash; Business Website package &middot;
-        <a href="../index.html">&#8592; Back to gallery</a>
+      <div class="demo-banner" lang="en" dir="ltr">
+        Demo by NileCore Solutions &middot; Senior-Led &middot; Worldwide Delivery &middot;
+        <a href="https://nilecore.net" target="_blank" rel="noopener noreferrer">nilecore.net</a>
+        <span class="demo-banner-sep" aria-hidden="true">|</span>
+        <a href="../index.html">&#8592; All demos</a>
       </div>
 
+      <!-- ── NAVIGATION ── -->
       <header class="biz-nav" id="js-nav" data-scrolled="false">
         <div class="biz-nav-inner">
-          <a href="index.html" class="biz-logo" aria-label="Pinnacle Corporate Services — home">
-            <div class="biz-logo-mark" aria-hidden="true">P</div>
+          <a href="index.html" class="biz-logo" data-i18n-attr="aria-label:logo.aria" aria-label="Nour Dental Studio — home">
+            <div class="biz-logo-mark" aria-hidden="true">N</div>
             <div class="biz-logo-text">
-              <span class="biz-logo-name">Pinnacle</span>
-              <span class="biz-logo-sub">Corporate Services</span>
+              <span class="biz-logo-name" data-i18n="logo.name">Nour</span>
+              <span class="biz-logo-sub" data-i18n="logo.sub">Dental Studio</span>
             </div>
           </a>
 
-          <nav class="biz-nav-links" aria-label="Main navigation">
-            <a href="index.html" class="biz-nav-link">Home</a>
-            <a href="services.html" class="biz-nav-link">Services</a>
-            <a href="about.html" class="biz-nav-link">About</a>
-            <a href="case-studies.html" class="biz-nav-link" aria-current="page">Case Studies</a>
-            <a href="contact.html" class="biz-nav-link">Contact</a>
+          <nav class="biz-nav-links" data-i18n-attr="aria-label:nav.aria" aria-label="Main navigation">
+            <a href="index.html" class="biz-nav-link" data-i18n="nav.home">Home</a>
+            <a href="services.html" class="biz-nav-link" data-i18n="nav.services">Treatments &amp; Prices</a>
+            <a href="about.html" class="biz-nav-link" data-i18n="nav.about">About</a>
+            <a href="#" class="biz-nav-link" aria-current="page" data-i18n="nav.stories">Patient Stories</a>
+            <a href="contact.html" class="biz-nav-link" data-i18n="nav.contact">Contact</a>
           </nav>
 
           <div class="biz-nav-end">
-            <button class="theme-toggle" data-theme-toggle aria-label="Toggle light/dark mode">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-              </svg>
+            <button class="biz-lang-toggle" type="button" data-lang-toggle lang="ar" aria-label="عرض الموقع بالعربية">عربي</button>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle light/dark mode">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>
             </button>
-            <a href="contact.html" class="biz-btn biz-btn-primary biz-btn-sm">Get in Touch</a>
-            <button class="biz-hamburger" id="js-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="js-mobile-menu">
-              <span></span><span></span><span></span>
+            <a href="https://wa.me/201005550182" class="biz-btn biz-btn-whatsapp biz-btn-sm biz-nav-wa" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.23 8.24z"/></svg>
+              <span data-i18n="cta.wa.short">Book on WhatsApp</span>
+            </a>
+            <button class="biz-hamburger" type="button" id="js-hamburger" data-i18n-attr="aria-label:nav.menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="js-mobile-menu">
+              <span></span>
+              <span></span>
+              <span></span>
             </button>
           </div>
         </div>
 
-        <nav class="biz-mobile-menu" id="js-mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
-          <a href="index.html" class="biz-mobile-link">Home</a>
-          <a href="services.html" class="biz-mobile-link">Services</a>
-          <a href="about.html" class="biz-mobile-link">About</a>
-          <a href="case-studies.html" class="biz-mobile-link" aria-current="page">Case Studies</a>
-          <a href="contact.html" class="biz-mobile-link">Contact</a>
-          <a href="contact.html" class="biz-btn biz-btn-primary">Get in Touch</a>
+        <!-- Mobile menu (inside header so it's part of the sticky unit) -->
+        <nav class="biz-mobile-menu" id="js-mobile-menu" data-i18n-attr="aria-label:nav.mobile" aria-label="Mobile navigation" aria-hidden="true">
+            <a href="index.html" class="biz-mobile-link" data-i18n="nav.home">Home</a>
+            <a href="services.html" class="biz-mobile-link" data-i18n="nav.services">Treatments &amp; Prices</a>
+            <a href="about.html" class="biz-mobile-link" data-i18n="nav.about">About</a>
+            <a href="#" class="biz-mobile-link" aria-current="page" data-i18n="nav.stories">Patient Stories</a>
+            <a href="contact.html" class="biz-mobile-link" data-i18n="nav.contact">Contact</a>
+          <a href="https://wa.me/201005550182" class="biz-btn biz-btn-whatsapp" target="_blank" rel="noopener noreferrer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.23 8.24z"/></svg>
+            <span data-i18n="cta.wa.short">Book on WhatsApp</span>
+          </a>
         </nav>
       </header>
     </div>
@@ -67,201 +80,275 @@
       <!-- ── PAGE HERO ────────────────────────────────────── -->
       <div class="biz-page-hero">
         <div class="biz-page-hero-inner">
-          <span class="biz-eyebrow">Client Success Stories</span>
-          <h1 class="biz-page-hero-title">Real companies. Real challenges. Real results.</h1>
-          <p class="biz-page-hero-sub">We measure success by our clients&rsquo; outcomes &mdash; not by the number of licences issued. Here is what that looks like in practice.</p>
+          <span class="biz-eyebrow" data-i18n="stories.hero.eyebrow">Patient Stories</span>
+          <h1 class="biz-page-hero-title" data-i18n="stories.hero.title">Real patients. Real problems. Real smiles.</h1>
+          <p class="biz-page-hero-sub" data-i18n="stories.hero.sub">Four recent treatments, shared with our patients&rsquo; permission &mdash; including what they paid and how long it took.</p>
         </div>
       </div>
 
-      <!-- ── CASE STUDIES ──────────────────────────────────── -->
-      <section class="biz-cs-section" id="case-studies">
+      <!-- ── STORIES ───────────────────────────────────────── -->
+      <section class="biz-cs-section" id="stories">
         <div class="biz-inner">
           <div class="biz-cs-grid">
-
-            <!-- Case Study 1 -->
+            <!-- Story 1 -->
             <article class="biz-cs-card">
               <div class="biz-cs-header">
-                <div class="biz-cs-avatar" aria-hidden="true">AR</div>
+                <div class="biz-cs-avatar" aria-hidden="true">MA</div>
                 <div>
-                  <div class="biz-cs-client-name">Al Rashidi Holdings</div>
-                  <div class="biz-cs-client-industry">Private Equity &middot; Multi-Family Office</div>
+                  <div class="biz-cs-client-name" data-i18n="cs.0.name">Mohamed Abdelaziz, 46</div>
+                  <div class="biz-cs-client-industry" data-i18n="cs.0.ind">Accountant &middot; Heliopolis</div>
                 </div>
               </div>
-              <span class="biz-cs-tag">Company Formation &mdash; DIFC</span>
-
+              <span class="biz-cs-tag" data-i18n="cs.0.tag">Dental Implant &mdash; Lower Molar</span>
               <div>
-                <div class="biz-cs-label">The Challenge</div>
-                <p class="biz-cs-text">A complex multi-jurisdiction holding structure was needed in under three weeks to facilitate a pending acquisition. The client&rsquo;s legal counsel had warned that missing the deadline would cost them the deal.</p>
+                <div class="biz-cs-label" data-i18n="cs.lbl.ch">The Problem</div>
+                <p class="biz-cs-text" data-i18n="cs.0.ch">Mohamed had lived with a missing lower molar for three years. Two other clinics had given him verbal estimates that kept changing, so he had stopped asking.</p>
               </div>
-
               <div>
-                <div class="biz-cs-label">Our Solution</div>
-                <p class="biz-cs-text">Pinnacle expedited a DIFC Special Purpose Vehicle (SPV) formation in parallel with a UAE mainland subsidiary registration. We coordinated simultaneously across three government authorities and managed the corporate bank account introduction &mdash; all while keeping the client&rsquo;s legal team informed at every step.</p>
+                <div class="biz-cs-label" data-i18n="cs.lbl.so">What We Did</div>
+                <p class="biz-cs-text" data-i18n="cs.0.so">A 3D CBCT scan showed enough bone for a single guided implant. Dr. Karim gave him a signed plan for EGP 17,900 covering implant, abutment and crown, split over six 0% instalments.</p>
               </div>
-
-              <div class="biz-cs-results" aria-label="Key results">
+              <div class="biz-cs-results" data-i18n-attr="aria-label:cs.results" aria-label="Key results">
                 <div class="biz-cs-metric">
-                  <div class="biz-cs-metric-val">11</div>
-                  <div class="biz-cs-metric-lbl">Days to full formation</div>
+                  <div class="biz-cs-metric-val" dir="ltr">4</div>
+                  <div class="biz-cs-metric-lbl" data-i18n="cs.0.m0">Months to final crown</div>
                 </div>
                 <div class="biz-cs-metric">
-                  <div class="biz-cs-metric-val">0</div>
-                  <div class="biz-cs-metric-lbl">Document rejections</div>
+                  <div class="biz-cs-metric-val" dir="ltr">0</div>
+                  <div class="biz-cs-metric-lbl" data-i18n="cs.0.m1">EGP over the written quote</div>
                 </div>
                 <div class="biz-cs-metric">
-                  <div class="biz-cs-metric-val">On</div>
-                  <div class="biz-cs-metric-lbl">Time for acquisition close</div>
+                  <div class="biz-cs-metric-val" dir="ltr">6</div>
+                  <div class="biz-cs-metric-lbl" data-i18n="cs.0.m2">Interest-free instalments</div>
                 </div>
               </div>
-
               <blockquote class="biz-cs-quote">
-                &ldquo;Pinnacle made the impossible feel routine. They managed everything on our behalf and we never once worried about the timeline.&rdquo;
-                <span class="biz-cs-quote-author">Khalid Al Rashidi &mdash; Managing Director</span>
+                <span data-i18n="cs.0.q">&ldquo;The final bill matched the paper they gave me on day one, to the pound. That has never happened to me before.&rdquo;</span>
+                <span class="biz-cs-quote-author" data-i18n="cs.0.a">Mohamed Abdelaziz</span>
               </blockquote>
             </article>
-
-            <!-- Case Study 2 -->
+            <!-- Story 2 -->
             <article class="biz-cs-card">
               <div class="biz-cs-header">
-                <div class="biz-cs-avatar" aria-hidden="true">NT</div>
+                <div class="biz-cs-avatar" aria-hidden="true">NS</div>
                 <div>
-                  <div class="biz-cs-client-name">NovaTech ME FZCO</div>
-                  <div class="biz-cs-client-industry">Technology &middot; SaaS Platform</div>
+                  <div class="biz-cs-client-name" data-i18n="cs.1.name">Nada El-Sherif, 27</div>
+                  <div class="biz-cs-client-industry" data-i18n="cs.1.ind">Marketing executive &middot; New Cairo</div>
                 </div>
               </div>
-              <span class="biz-cs-tag">Market Entry &amp; Free Zone Formation</span>
-
+              <span class="biz-cs-tag" data-i18n="cs.1.tag">Clear Aligners</span>
               <div>
-                <div class="biz-cs-label">The Challenge</div>
-                <p class="biz-cs-text">A UK-based technology company wanted to enter the UAE market with no local knowledge, no network, and no understanding of which free zone suited their B2B SaaS model. They had a 60-day window to establish a legal entity before a key enterprise client contract expired.</p>
+                <div class="biz-cs-label" data-i18n="cs.lbl.ch">The Problem</div>
+                <p class="biz-cs-text" data-i18n="cs.1.ch">Crowded front teeth made Nada avoid smiling in photos. She wanted invisible treatment but assumed aligners were far beyond her monthly budget.</p>
               </div>
-
               <div>
-                <div class="biz-cs-label">Our Solution</div>
-                <p class="biz-cs-text">Pinnacle conducted a market feasibility assessment and produced a detailed free zone comparison (DIFC vs. IFZA vs. DMCC). We recommended IFZA for its cost efficiency and activity flexibility, then managed the formation, visa processing for two founders, and banking introduction &mdash; all within the 60-day window.</p>
+                <div class="biz-cs-label" data-i18n="cs.lbl.so">What We Did</div>
+                <p class="biz-cs-text" data-i18n="cs.1.so">Dr. Mariam showed her a digital preview of the result at the first visit. Treatment used 31 aligner sets, paid in 14 monthly instalments of EGP 2,150, with check-ins over WhatsApp between visits.</p>
               </div>
-
-              <div class="biz-cs-results" aria-label="Key results">
+              <div class="biz-cs-results" data-i18n-attr="aria-label:cs.results" aria-label="Key results">
                 <div class="biz-cs-metric">
-                  <div class="biz-cs-metric-val">7</div>
-                  <div class="biz-cs-metric-lbl">Days to IFZA licence</div>
+                  <div class="biz-cs-metric-val" dir="ltr">14</div>
+                  <div class="biz-cs-metric-lbl" data-i18n="cs.1.m0">Months of treatment</div>
                 </div>
                 <div class="biz-cs-metric">
-                  <div class="biz-cs-metric-val">6</div>
-                  <div class="biz-cs-metric-lbl">Weeks to first UAE client</div>
+                  <div class="biz-cs-metric-val" dir="ltr">31</div>
+                  <div class="biz-cs-metric-lbl" data-i18n="cs.1.m1">Aligner sets</div>
                 </div>
                 <div class="biz-cs-metric">
-                  <div class="biz-cs-metric-val">40%</div>
-                  <div class="biz-cs-metric-lbl">Below budget vs. DIFC option</div>
+                  <div class="biz-cs-metric-val" dir="ltr">9</div>
+                  <div class="biz-cs-metric-lbl" data-i18n="cs.1.m2">Clinic visits in total</div>
                 </div>
               </div>
-
               <blockquote class="biz-cs-quote">
-                &ldquo;Pinnacle saved us weeks of research and thousands in unnecessary fees. They helped us choose the right structure, not just any structure.&rdquo;
-                <span class="biz-cs-quote-author">Sarah Johnson &mdash; CEO, NovaTech ME</span>
+                <span data-i18n="cs.1.q">&ldquo;I expected to be lectured into a payment plan. Instead they found one that actually fit my salary.&rdquo;</span>
+                <span class="biz-cs-quote-author" data-i18n="cs.1.a">Nada El-Sherif</span>
               </blockquote>
             </article>
-
-            <!-- Case Study 3 -->
+            <!-- Story 3 -->
             <article class="biz-cs-card">
               <div class="biz-cs-header">
-                <div class="biz-cs-avatar" aria-hidden="true">AM</div>
+                <div class="biz-cs-avatar" aria-hidden="true">YS</div>
                 <div>
-                  <div class="biz-cs-client-name">Al Mazrouei Group</div>
-                  <div class="biz-cs-client-industry">Construction &middot; Real Estate Development</div>
+                  <div class="biz-cs-client-name" data-i18n="cs.2.name">Youssef Saleh, 7</div>
+                  <div class="biz-cs-client-industry" data-i18n="cs.2.ind">Year 2 pupil &middot; Degla, Maadi</div>
                 </div>
               </div>
-              <span class="biz-cs-tag">Financial &amp; Tax Advisory</span>
-
+              <span class="biz-cs-tag" data-i18n="cs.2.tag">Kids&rsquo; Dentistry &mdash; Fillings</span>
               <div>
-                <div class="biz-cs-label">The Challenge</div>
-                <p class="biz-cs-text">A construction group with six subsidiary companies had inconsistent VAT record-keeping across all entities following rapid expansion. An FTA audit letter arrived without warning. The group faced potential penalties of over AED 200,000 and needed both an immediate audit response and a long-term compliance structure.</p>
+                <div class="biz-cs-label" data-i18n="cs.lbl.ch">The Problem</div>
+                <p class="biz-cs-text" data-i18n="cs.2.ch">Youssef needed three fillings in his milk teeth, but had refused to open his mouth at two previous dentists. His parents were worried the decay would reach his adult teeth.</p>
               </div>
-
               <div>
-                <div class="biz-cs-label">Our Solution</div>
-                <p class="biz-cs-text">Our financial advisory team conducted a group-wide VAT reconciliation across all six entities, identified recoverable input VAT that had been missed, and managed the FTA audit response directly. We then implemented a unified bookkeeping system and took over monthly VAT filings for the entire group.</p>
+                <div class="biz-cs-label" data-i18n="cs.lbl.so">What We Did</div>
+                <p class="biz-cs-text" data-i18n="cs.2.so">Dr. Salma booked a no-treatment first visit just to play with the chair and count teeth. Fillings followed over two short visits with numbing gel, and fissure sealants protected his new molars.</p>
               </div>
-
-              <div class="biz-cs-results" aria-label="Key results">
+              <div class="biz-cs-results" data-i18n-attr="aria-label:cs.results" aria-label="Key results">
                 <div class="biz-cs-metric">
-                  <div class="biz-cs-metric-val">AED 180K</div>
-                  <div class="biz-cs-metric-lbl">VAT recovered from prior periods</div>
+                  <div class="biz-cs-metric-val" dir="ltr">3</div>
+                  <div class="biz-cs-metric-lbl" data-i18n="cs.2.m0">Fillings, zero tears</div>
                 </div>
                 <div class="biz-cs-metric">
-                  <div class="biz-cs-metric-val">0</div>
-                  <div class="biz-cs-metric-lbl">Penalties incurred</div>
+                  <div class="biz-cs-metric-val" dir="ltr">2</div>
+                  <div class="biz-cs-metric-lbl" data-i18n="cs.2.m1">Short treatment visits</div>
                 </div>
                 <div class="biz-cs-metric">
-                  <div class="biz-cs-metric-val">3 yrs</div>
-                  <div class="biz-cs-metric-lbl">Zero filing errors since</div>
+                  <div class="biz-cs-metric-val" dir="ltr">4</div>
+                  <div class="biz-cs-metric-lbl" data-i18n="cs.2.m2">Molars sealed for protection</div>
                 </div>
               </div>
-
               <blockquote class="biz-cs-quote">
-                &ldquo;The Pinnacle finance team handled our FTA audit better than our own previous accountants ever managed our routine filings. They found money we didn&rsquo;t know we had.&rdquo;
-                <span class="biz-cs-quote-author">Mariam Al Mazrouei &mdash; CFO</span>
+                <span data-i18n="cs.2.q">&ldquo;He now tells his friends that the dentist is fun. We honestly did not think that was possible.&rdquo;</span>
+                <span class="biz-cs-quote-author" data-i18n="cs.2.a">Dina Saleh, Youssef&rsquo;s mother</span>
               </blockquote>
             </article>
-
-            <!-- Case Study 4 -->
+            <!-- Story 4 -->
             <article class="biz-cs-card">
               <div class="biz-cs-header">
-                <div class="biz-cs-avatar" aria-hidden="true">GT</div>
+                <div class="biz-cs-avatar" aria-hidden="true">RF</div>
                 <div>
-                  <div class="biz-cs-client-name">Gulf Tech Solutions</div>
-                  <div class="biz-cs-client-industry">IT Services &middot; Infrastructure</div>
+                  <div class="biz-cs-client-name" data-i18n="cs.3.name">Rania Fathy, 29</div>
+                  <div class="biz-cs-client-industry" data-i18n="cs.3.ind">Architect &middot; Zamalek</div>
                 </div>
               </div>
-              <span class="biz-cs-tag">PRO &amp; Visa Services</span>
-
+              <span class="biz-cs-tag" data-i18n="cs.3.tag">Teeth Whitening</span>
               <div>
-                <div class="biz-cs-label">The Challenge</div>
-                <p class="biz-cs-text">An IT services company had won a major government contract requiring 23 new employees to be onboarded within six weeks. The scope included engineers from six different nationalities, each with different attestation and qualification requirements. Existing in-house PRO capacity could not handle the volume.</p>
+                <div class="biz-cs-label" data-i18n="cs.lbl.ch">The Problem</div>
+                <p class="biz-cs-text" data-i18n="cs.3.ch">Rania&rsquo;s wedding was five weeks away and she wanted a brighter smile, but had very sensitive teeth and was nervous after a bad experience with a home kit.</p>
               </div>
-
               <div>
-                <div class="biz-cs-label">Our Solution</div>
-                <p class="biz-cs-text">We dedicated a three-person PRO team exclusively to this project, processing all 23 employment visa files in parallel. We handled attestation in four countries simultaneously through our network of legalisation agents, managed MOHRE quota applications, and scheduled biometrics in batches to avoid appointment delays.</p>
+                <div class="biz-cs-label" data-i18n="cs.lbl.so">What We Did</div>
+                <p class="biz-cs-text" data-i18n="cs.3.so">A check-up and cleaning came first, then one 90-minute in-clinic session with a sensitivity-safe gel, timed two weeks before the wedding to leave room for a top-up with take-home trays.</p>
               </div>
-
-              <div class="biz-cs-results" aria-label="Key results">
+              <div class="biz-cs-results" data-i18n-attr="aria-label:cs.results" aria-label="Key results">
                 <div class="biz-cs-metric">
-                  <div class="biz-cs-metric-val">23</div>
-                  <div class="biz-cs-metric-lbl">Visas processed in 5 weeks</div>
+                  <div class="biz-cs-metric-val" dir="ltr">5</div>
+                  <div class="biz-cs-metric-lbl" data-i18n="cs.3.m0">Shades lighter</div>
                 </div>
                 <div class="biz-cs-metric">
-                  <div class="biz-cs-metric-val">0</div>
-                  <div class="biz-cs-metric-lbl">Contract start delays</div>
+                  <div class="biz-cs-metric-val" dir="ltr">1</div>
+                  <div class="biz-cs-metric-lbl" data-i18n="cs.3.m1">In-clinic session</div>
                 </div>
                 <div class="biz-cs-metric">
-                  <div class="biz-cs-metric-val">1</div>
-                  <div class="biz-cs-metric-lbl">Point of contact throughout</div>
+                  <div class="biz-cs-metric-val" dir="ltr">0</div>
+                  <div class="biz-cs-metric-lbl" data-i18n="cs.3.m2">Days of sensitivity</div>
                 </div>
               </div>
-
               <blockquote class="biz-cs-quote">
-                &ldquo;We needed a visa processing partner who could operate at our pace, not theirs. Pinnacle did not just meet the deadline &mdash; they beat it by a week.&rdquo;
-                <span class="biz-cs-quote-author">Omar Hassan &mdash; Operations Director</span>
+                <span data-i18n="cs.3.q">&ldquo;Booked on WhatsApp on Sunday night, whitened on Tuesday. Every wedding photo is my favourite.&rdquo;</span>
+                <span class="biz-cs-quote-author" data-i18n="cs.3.a">Rania Fathy</span>
               </blockquote>
             </article>
-
           </div>
         </div>
       </section>
 
+      <!-- ── TESTIMONIALS ─────────────────────────────────── -->
+      <section class="biz-testi" id="testimonials">
+        <div class="biz-inner">
+          <header class="biz-section-hd">
+            <span class="biz-eyebrow" data-i18n="stories.testi.eyebrow">187 Google reviews &middot; 4.9 average</span>
+            <h2 class="biz-section-title" data-i18n="stories.testi.title">What Our Patients Say</h2>
+          </header>
+
+          <section class="biz-testi-slider" data-i18n-attr="aria-label:testi.aria" aria-label="Patient testimonials">
+            <div class="biz-testi-track-wrap">
+              <div class="biz-testi-track" id="js-testi-track">
+                <article class="biz-testi-card">
+                  <div class="biz-stars" role="img" data-i18n-attr="aria-label:stars.aria" aria-label="5 out of 5 stars"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+                  <blockquote class="biz-testi-quote" data-i18n="testi.0.q">I put off replacing my molar for three years because I was scared of the cost. Dr. Karim gave me the full price on paper on day one &mdash; EGP 17,900, and that is exactly what I paid.</blockquote>
+                  <footer class="biz-testi-author">
+                    <div class="biz-testi-avatar" aria-hidden="true">MA</div>
+                    <div>
+                      <div class="biz-testi-name" data-i18n="testi.0.n">Mohamed Abdelaziz</div>
+                      <div class="biz-testi-role" data-i18n="testi.0.r">Heliopolis &middot; implant patient</div>
+                    </div>
+                  </footer>
+                </article>
+                <article class="biz-testi-card">
+                  <div class="biz-stars" role="img" data-i18n-attr="aria-label:stars.aria" aria-label="5 out of 5 stars"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+                  <blockquote class="biz-testi-quote" data-i18n="testi.1.q">The monthly instalments made aligners possible for me. Dr. Mariam answers my WhatsApp messages herself, even on a Friday. Fourteen months later I smile in every photo.</blockquote>
+                  <footer class="biz-testi-author">
+                    <div class="biz-testi-avatar" aria-hidden="true">NS</div>
+                    <div>
+                      <div class="biz-testi-name" data-i18n="testi.1.n">Nada El-Sherif</div>
+                      <div class="biz-testi-role" data-i18n="testi.1.r">New Cairo &middot; clear aligners</div>
+                    </div>
+                  </footer>
+                </article>
+                <article class="biz-testi-card">
+                  <div class="biz-stars" role="img" data-i18n-attr="aria-label:stars.aria" aria-label="5 out of 5 stars"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+                  <blockquote class="biz-testi-quote" data-i18n="testi.2.q">Youssef cried at every dentist before. Dr. Salma let him press the chair buttons and count his teeth with her. Now he asks when his next visit is.</blockquote>
+                  <footer class="biz-testi-author">
+                    <div class="biz-testi-avatar" aria-hidden="true">DS</div>
+                    <div>
+                      <div class="biz-testi-name" data-i18n="testi.2.n">Dina &amp; Omar Saleh</div>
+                      <div class="biz-testi-role" data-i18n="testi.2.r">Degla, Maadi &middot; parents of Youssef, 7</div>
+                    </div>
+                  </footer>
+                </article>
+                <article class="biz-testi-card">
+                  <div class="biz-stars" role="img" data-i18n-attr="aria-label:stars.aria" aria-label="5 out of 5 stars"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+                  <blockquote class="biz-testi-quote" data-i18n="testi.3.q">Booked on WhatsApp on a Sunday night, had my whitening on Tuesday. Five shades lighter, no sensitivity, and they planned it two weeks before the wedding so there was time for a top-up.</blockquote>
+                  <footer class="biz-testi-author">
+                    <div class="biz-testi-avatar" aria-hidden="true">RF</div>
+                    <div>
+                      <div class="biz-testi-name" data-i18n="testi.3.n">Rania Fathy</div>
+                      <div class="biz-testi-role" data-i18n="testi.3.r">Zamalek &middot; whitening before her wedding</div>
+                    </div>
+                  </footer>
+                </article>
+                <article class="biz-testi-card">
+                  <div class="biz-stars" role="img" data-i18n-attr="aria-label:stars.aria" aria-label="5 out of 5 stars"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+                  <blockquote class="biz-testi-quote" data-i18n="testi.4.q">Woke up at 2am with terrible tooth pain. I messaged at 8 and was in the chair at 7pm the same day. I honestly did not feel the root canal at all.</blockquote>
+                  <footer class="biz-testi-author">
+                    <div class="biz-testi-avatar" aria-hidden="true">HM</div>
+                    <div>
+                      <div class="biz-testi-name" data-i18n="testi.4.n">Hany Mostafa</div>
+                      <div class="biz-testi-role" data-i18n="testi.4.r">Maadi &middot; emergency root canal</div>
+                    </div>
+                  </footer>
+                </article>
+                <article class="biz-testi-card">
+                  <div class="biz-stars" role="img" data-i18n-attr="aria-label:stars.aria" aria-label="5 out of 5 stars"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+                  <blockquote class="biz-testi-quote" data-i18n="testi.5.q">We drive across Cairo for this clinic. Spotless, on time and they never push treatment you do not need. My husband, my mother and both girls all come here now.</blockquote>
+                  <footer class="biz-testi-author">
+                    <div class="biz-testi-avatar" aria-hidden="true">LK</div>
+                    <div>
+                      <div class="biz-testi-name" data-i18n="testi.5.n">Laila Kamel</div>
+                      <div class="biz-testi-role" data-i18n="testi.5.r">Sheikh Zayed &middot; family check-ups</div>
+                    </div>
+                  </footer>
+                </article>
+              </div>
+            </div>
+            <div class="biz-testi-nav">
+              <button class="biz-testi-arrow" type="button" id="js-testi-prev" data-i18n-attr="aria-label:testi.prev" aria-label="Previous testimonial">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="biz-flip"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <div class="biz-testi-dots" id="js-testi-dots" role="tablist" data-i18n-attr="aria-label:testi.dots" aria-label="Testimonials pagination"></div>
+              <button class="biz-testi-arrow" type="button" id="js-testi-next" data-i18n-attr="aria-label:testi.next" aria-label="Next testimonial">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="biz-flip"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </section>
+        </div>
+      </section>
+
       <!-- ── CTA STRIP ─────────────────────────────────────── -->
-      <section class="biz-cta-strip" id="cta">
+      <section class="biz-cta-strip" id="book">
         <div class="biz-inner">
           <div class="biz-cta-strip-inner">
             <div>
-              <span class="biz-eyebrow">Your Story Next</span>
-              <h2 class="biz-section-title">Ready to add your name to this list?</h2>
-              <p class="biz-section-sub">Every success story started with a 30-minute consultation. Book yours today &mdash; it costs nothing and could save you months.</p>
+              <span class="biz-eyebrow" data-i18n="stories.cta.eyebrow">Your Turn</span>
+              <h2 class="biz-section-title" data-i18n="stories.cta.title">Want a result like these?</h2>
+              <p class="biz-section-sub" data-i18n="stories.cta.sub">Start with a check-up from EGP 650. You will leave with a written plan and the exact price &mdash; and no obligation.</p>
             </div>
             <div class="biz-cta-strip-actions">
-              <a href="contact.html" class="biz-btn biz-btn-primary biz-btn-lg">Book Free Consultation</a>
-              <a href="services.html" class="biz-btn biz-btn-ghost-light biz-btn-lg">Explore Services</a>
+              <a href="https://wa.me/201005550182" class="biz-btn biz-btn-whatsapp biz-btn-lg" target="_blank" rel="noopener noreferrer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.23 8.24z"/></svg>
+                <span data-i18n="cta.wa">Book on WhatsApp</span>
+              </a>
+              <a href="contact.html" class="biz-btn biz-btn-primary biz-btn-lg" data-i18n="cta.book">Book Online</a>
             </div>
           </div>
         </div>
@@ -273,65 +360,72 @@
       <div class="biz-footer-inner">
         <div class="biz-footer-brand">
           <div class="biz-logo">
-            <div class="biz-logo-mark" aria-hidden="true">P</div>
+            <div class="biz-logo-mark" aria-hidden="true">N</div>
             <div class="biz-logo-text">
-              <span class="biz-logo-name">Pinnacle</span>
-              <span class="biz-logo-sub">Corporate Services</span>
+              <span class="biz-logo-name" data-i18n="logo.name">Nour</span>
+              <span class="biz-logo-sub" data-i18n="logo.sub">Dental Studio</span>
             </div>
           </div>
-          <p class="biz-footer-tagline">Your gateway to UAE business success. Company formation, strategy, and compliance &mdash; all under one roof since 2011.</p>
-          <p class="biz-footer-license">DIFC License No. CL3842 &middot; Regulated by DFSA</p>
+          <p class="biz-footer-tagline" data-i18n="footer.tagline">Gentle, honest dentistry for the whole family in Maadi since 2014. Written prices before every treatment.</p>
+          <p class="biz-footer-license" data-i18n="footer.fictional">Fictional clinic created for a NileCore Solutions demo. Contact details are placeholders.</p>
         </div>
-        <nav class="biz-footer-col" aria-label="Company links">
-          <h4 class="biz-footer-col-title">Company</h4>
+        <nav class="biz-footer-col" data-i18n-attr="aria-label:footer.clinic.aria" aria-label="Clinic links">
+          <h4 class="biz-footer-col-title" data-i18n="footer.clinic">Clinic</h4>
           <ul>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="about.html">Our Team</a></li>
-            <li><a href="case-studies.html">Case Studies</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="about.html" data-i18n="footer.about">About Us</a></li>
+            <li><a href="about.html#team" data-i18n="footer.team">Our Dentists</a></li>
+            <li><a href="case-studies.html" data-i18n="nav.stories">Patient Stories</a></li>
+            <li><a href="contact.html" data-i18n="footer.book">Book a Visit</a></li>
           </ul>
         </nav>
-        <nav class="biz-footer-col" aria-label="Services links">
-          <h4 class="biz-footer-col-title">Services</h4>
+        <nav class="biz-footer-col" data-i18n-attr="aria-label:footer.tr.aria" aria-label="Treatment links">
+          <h4 class="biz-footer-col-title" data-i18n="footer.tr">Treatments</h4>
           <ul>
-            <li><a href="services.html#company-formation">Company Formation</a></li>
-            <li><a href="services.html#pro-visa">PRO &amp; Visa</a></li>
-            <li><a href="services.html#financial-advisory">Financial Advisory</a></li>
-            <li><a href="services.html#market-entry">Market Entry</a></li>
+            <li><a href="services.html#checkup" data-i18n="ft.checkup">Check-up &amp; Cleaning</a></li>
+            <li><a href="services.html#whitening" data-i18n="ft.whitening">Teeth Whitening</a></li>
+            <li><a href="services.html#orthodontics" data-i18n="ft.ortho">Braces &amp; Aligners</a></li>
+            <li><a href="services.html#implants" data-i18n="ft.implants">Dental Implants</a></li>
           </ul>
         </nav>
         <div class="biz-footer-col biz-footer-contact">
-          <h4 class="biz-footer-col-title">Contact</h4>
+          <h4 class="biz-footer-col-title" data-i18n="footer.contact">Contact</h4>
           <address>
             <p>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              Executive Tower B<br />Business Bay, Dubai, UAE
+              <span data-i18n="addr.full">14 Road 9, Maadi<br />Cairo, Egypt</span>
             </p>
             <p>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <a href="tel:+97144xxxxxxx">+971 4 xxx xxxx</a>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+201005550182" dir="ltr">+20 100 555 0182</a>
             </p>
             <p>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <a href="mailto:hello@pinnacle-corp.ae">hello@pinnacle-corp.ae</a>
+              <a href="mailto:hello@nourdental.example" dir="ltr">hello@nourdental.example</a>
             </p>
           </address>
         </div>
       </div>
       <div class="biz-footer-bottom">
-        <p>&copy; 2025 Pinnacle Corporate Services LLC. All rights reserved. &middot; Built by <a href="../index.html">NileCore Solutions</a></p>
+        <p>
+          <span data-i18n="footer.copy">&copy; 2026 Nour Dental Studio (fictional demo business).</span>
+          &middot; <span data-i18n="footer.built">Built by</span> <a href="https://nilecore.net" target="_blank" rel="noopener noreferrer" lang="en">NileCore Solutions</a>
+        </p>
         <div class="biz-footer-legal">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
+          <a href="../index.html" data-i18n="footer.gallery">All NileCore demos</a>
+          <a href="https://nilecore.net" target="_blank" rel="noopener noreferrer" lang="en">nilecore.net</a>
         </div>
       </div>
     </footer>
 
-    <a href="https://wa.me/" class="biz-wa-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    <!-- ── FLOATING WHATSAPP BUTTON ─────────────────────────── -->
+    <a href="https://wa.me/201005550182" class="biz-wa-float" target="_blank" rel="noopener noreferrer" data-i18n-attr="aria-label:wa.float" aria-label="Chat with Nour Dental on WhatsApp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.23 8.24z"/></svg>
+      <span class="biz-wa-float-label" data-i18n="wa.float.label">WhatsApp us</span>
     </a>
 
     <script src="../scripts/theme.js" defer></script>
+    <script src="i18n-ar.js" defer></script>
+    <script src="i18n.js" defer></script>
     <script src="app.js" defer></script>
   </body>
 </html>

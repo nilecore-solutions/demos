@@ -1,64 +1,77 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" dir="ltr" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Services — Pinnacle Corporate Services</title>
-    <meta
-      name="description"
-      content="Full-spectrum UAE business services: company formation, PRO &amp; visa, strategy, financial advisory, market entry, and HR solutions."
-    />
-    <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml" />
+    <title data-i18n="meta.services.title">Treatments & Prices — Nour Dental Studio, Maadi</title>
+    <meta name="description" data-i18n-attr="content:meta.services.desc" content="Published starting prices for check-ups, whitening, aligners, implants, root canals and kids' dentistry in Maadi, Cairo." />
+    <link rel="icon" href="../brand/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="../brand/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../brand/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../brand/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../brand/apple-touch-icon.png" />
+    <link rel="manifest" href="../brand/site.webmanifest" />
+    <meta name="theme-color" content="#081D2B" />
     <link rel="stylesheet" href="../styles/base.css" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <!-- ── STICKY WRAPPER ─────────────────────────────────── -->
+    <!-- ── STICKY WRAPPER (demo banner + nav move together) ── -->
     <div class="biz-sticky-header">
-      <div class="demo-banner">
-        NileCore Solutions demo &mdash; Business Website package &middot;
-        <a href="../index.html">&#8592; Back to gallery</a>
+      <div class="demo-banner" lang="en" dir="ltr">
+        Demo by NileCore Solutions &middot; Senior-Led &middot; Worldwide Delivery &middot;
+        <a href="https://nilecore.net" target="_blank" rel="noopener noreferrer">nilecore.net</a>
+        <span class="demo-banner-sep" aria-hidden="true">|</span>
+        <a href="../index.html">&#8592; All demos</a>
       </div>
 
+      <!-- ── NAVIGATION ── -->
       <header class="biz-nav" id="js-nav" data-scrolled="false">
         <div class="biz-nav-inner">
-          <a href="index.html" class="biz-logo" aria-label="Pinnacle Corporate Services — home">
-            <div class="biz-logo-mark" aria-hidden="true">P</div>
+          <a href="index.html" class="biz-logo" data-i18n-attr="aria-label:logo.aria" aria-label="Nour Dental Studio — home">
+            <div class="biz-logo-mark" aria-hidden="true">N</div>
             <div class="biz-logo-text">
-              <span class="biz-logo-name">Pinnacle</span>
-              <span class="biz-logo-sub">Corporate Services</span>
+              <span class="biz-logo-name" data-i18n="logo.name">Nour</span>
+              <span class="biz-logo-sub" data-i18n="logo.sub">Dental Studio</span>
             </div>
           </a>
 
-          <nav class="biz-nav-links" aria-label="Main navigation">
-            <a href="index.html" class="biz-nav-link">Home</a>
-            <a href="services.html" class="biz-nav-link" aria-current="page">Services</a>
-            <a href="about.html" class="biz-nav-link">About</a>
-            <a href="case-studies.html" class="biz-nav-link">Case Studies</a>
-            <a href="contact.html" class="biz-nav-link">Contact</a>
+          <nav class="biz-nav-links" data-i18n-attr="aria-label:nav.aria" aria-label="Main navigation">
+            <a href="index.html" class="biz-nav-link" data-i18n="nav.home">Home</a>
+            <a href="#" class="biz-nav-link" aria-current="page" data-i18n="nav.services">Treatments &amp; Prices</a>
+            <a href="about.html" class="biz-nav-link" data-i18n="nav.about">About</a>
+            <a href="case-studies.html" class="biz-nav-link" data-i18n="nav.stories">Patient Stories</a>
+            <a href="contact.html" class="biz-nav-link" data-i18n="nav.contact">Contact</a>
           </nav>
 
           <div class="biz-nav-end">
-            <button class="theme-toggle" data-theme-toggle aria-label="Toggle light/dark mode">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-              </svg>
+            <button class="biz-lang-toggle" type="button" data-lang-toggle lang="ar" aria-label="عرض الموقع بالعربية">عربي</button>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle light/dark mode">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>
             </button>
-            <a href="contact.html" class="biz-btn biz-btn-primary biz-btn-sm">Get in Touch</a>
-            <button class="biz-hamburger" id="js-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="js-mobile-menu">
-              <span></span><span></span><span></span>
+            <a href="https://wa.me/201005550182" class="biz-btn biz-btn-whatsapp biz-btn-sm biz-nav-wa" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.23 8.24z"/></svg>
+              <span data-i18n="cta.wa.short">Book on WhatsApp</span>
+            </a>
+            <button class="biz-hamburger" type="button" id="js-hamburger" data-i18n-attr="aria-label:nav.menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="js-mobile-menu">
+              <span></span>
+              <span></span>
+              <span></span>
             </button>
           </div>
         </div>
 
-        <nav class="biz-mobile-menu" id="js-mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
-          <a href="index.html" class="biz-mobile-link">Home</a>
-          <a href="services.html" class="biz-mobile-link" aria-current="page">Services</a>
-          <a href="about.html" class="biz-mobile-link">About</a>
-          <a href="case-studies.html" class="biz-mobile-link">Case Studies</a>
-          <a href="contact.html" class="biz-mobile-link">Contact</a>
-          <a href="contact.html" class="biz-btn biz-btn-primary">Get in Touch</a>
+        <!-- Mobile menu (inside header so it's part of the sticky unit) -->
+        <nav class="biz-mobile-menu" id="js-mobile-menu" data-i18n-attr="aria-label:nav.mobile" aria-label="Mobile navigation" aria-hidden="true">
+            <a href="index.html" class="biz-mobile-link" data-i18n="nav.home">Home</a>
+            <a href="#" class="biz-mobile-link" aria-current="page" data-i18n="nav.services">Treatments &amp; Prices</a>
+            <a href="about.html" class="biz-mobile-link" data-i18n="nav.about">About</a>
+            <a href="case-studies.html" class="biz-mobile-link" data-i18n="nav.stories">Patient Stories</a>
+            <a href="contact.html" class="biz-mobile-link" data-i18n="nav.contact">Contact</a>
+          <a href="https://wa.me/201005550182" class="biz-btn biz-btn-whatsapp" target="_blank" rel="noopener noreferrer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.23 8.24z"/></svg>
+            <span data-i18n="cta.wa.short">Book on WhatsApp</span>
+          </a>
         </nav>
       </header>
     </div>
@@ -67,224 +80,203 @@
       <!-- ── PAGE HERO ────────────────────────────────────── -->
       <div class="biz-page-hero">
         <div class="biz-page-hero-inner">
-          <span class="biz-eyebrow">What We Do</span>
-          <h1 class="biz-page-hero-title">End-to-End Business Support</h1>
-          <p class="biz-page-hero-sub">Six specialist practices, one relationship manager, zero runaround. From licence to payroll, we own the outcome.</p>
+          <span class="biz-eyebrow" data-i18n="services.hero.eyebrow">Treatments &amp; Prices</span>
+          <h1 class="biz-page-hero-title" data-i18n="services.hero.title">Every price published. Every plan in writing.</h1>
+          <p class="biz-page-hero-sub" data-i18n="services.hero.sub">Six treatments, starting prices shown openly, and a fixed written quote after your first visit &mdash; so the bill is never a surprise.</p>
         </div>
       </div>
 
-      <!-- ── SERVICES DETAIL ──────────────────────────────── -->
-      <section class="biz-services" id="services">
+      <!-- ── TREATMENT DETAIL ──────────────────────────────── -->
+      <section class="biz-services" id="treatments">
         <div class="biz-inner">
           <div class="biz-services-grid biz-services-detail-grid">
-
-            <!-- Company Formation -->
-            <article class="biz-service-detail-card" id="company-formation">
+            <!-- Check-up &amp; Cleaning -->
+            <article class="biz-service-detail-card" id="checkup">
               <div class="biz-sdc-head">
-                <div class="biz-sdc-icon" aria-hidden="true">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                  </svg>
-                </div>
+                <div class="biz-sdc-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
                 <div>
-                  <h2 class="biz-sdc-title">Company Formation</h2>
-                  <p class="biz-sdc-tagline">Mainland, Free Zone, and Offshore &mdash; average 9-day setup</p>
+                  <h2 class="biz-sdc-title" data-i18n="svc.checkup.name">Check-up &amp; Cleaning</h2>
+                  <p class="biz-sdc-tagline" data-i18n="svc.checkup.tag">Your first visit &mdash; exam, X-ray and written plan</p>
                 </div>
               </div>
-              <p class="biz-sdc-desc">Whether you need a mainland LLC, a free zone entity, or an offshore holding structure, we handle every step from trade name reservation to bank account opening &mdash; with complete transparency on government fees.</p>
+              <p class="biz-sdc-desc" data-i18n="svc.checkup.desc">Every new patient starts here. We examine every tooth, take low-dose digital X-rays, clean away tartar and give you a written treatment plan with exact prices &mdash; before anything else is done.</p>
               <ul class="biz-sdc-list">
-                <li>Mainland LLC &amp; Branch office registration</li>
-                <li>50+ Free Zone options including IFZA, DMCC, DIFC, RAKEZ</li>
-                <li>Offshore structures (RAK ICC, JAFZA Offshore)</li>
-                <li>Trade name reservation &amp; MoA/MoI drafting</li>
-                <li>Initial approval &amp; licence issuance</li>
-                <li>Corporate bank account introduction &amp; setup</li>
+                <li data-i18n="svc.checkup.i0">Full oral exam &amp; gum check</li>
+                <li data-i18n="svc.checkup.i1">Low-dose digital X-rays</li>
+                <li data-i18n="svc.checkup.i2">Scale, polish &amp; fluoride</li>
+                <li data-i18n="svc.checkup.i3">Written plan with exact prices</li>
+                <li data-i18n="svc.checkup.i4">Fee deducted if you start treatment within 30 days</li>
+                <li data-i18n="svc.checkup.i5">Reminder on WhatsApp every 6 months</li>
               </ul>
               <span class="biz-sdc-badge">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
-                Average 9 business days
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="svc.checkup.badge">45 minutes &middot; from EGP 650</span>
               </span>
             </article>
-
-            <!-- PRO & Visa -->
-            <article class="biz-service-detail-card" id="pro-visa">
+            <!-- Teeth Whitening -->
+            <article class="biz-service-detail-card" id="whitening">
               <div class="biz-sdc-head">
-                <div class="biz-sdc-icon" aria-hidden="true">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" />
-                  </svg>
-                </div>
+                <div class="biz-sdc-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg></div>
                 <div>
-                  <h2 class="biz-sdc-title">PRO &amp; Visa Services</h2>
-                  <p class="biz-sdc-tagline">Every visa type, government liaison handled end-to-end</p>
+                  <h2 class="biz-sdc-title" data-i18n="svc.whitening.name">Teeth Whitening</h2>
+                  <p class="biz-sdc-tagline" data-i18n="svc.whitening.tag">Up to 6 shades lighter in a single visit</p>
                 </div>
               </div>
-              <p class="biz-sdc-desc">Our dedicated PRO team handles every interaction with UAE government departments &mdash; Immigration, Ministry of Labour, GDRFA, and municipal authorities &mdash; so you never need to queue at a government counter.</p>
+              <p class="biz-sdc-desc" data-i18n="svc.whitening.desc">Professional whitening under a dentist's supervision &mdash; not a beauty-salon kit. We check your teeth and gums first, protect them properly and tell you honestly what shade is realistic.</p>
               <ul class="biz-sdc-list">
-                <li>Investor, partner &amp; employment visas</li>
-                <li>Family &amp; dependent visa sponsorship</li>
-                <li>Document attestation &amp; legalisation (MoFA, embassies)</li>
-                <li>Emirates ID application &amp; biometrics appointment</li>
-                <li>Visa renewals, transfers &amp; cancellations</li>
-                <li>Ministry of Human Resources (MOHRE) applications</li>
+                <li data-i18n="svc.whitening.i0">Shade check before &amp; after</li>
+                <li data-i18n="svc.whitening.i1">Gum protection &amp; sensitivity-safe gel</li>
+                <li data-i18n="svc.whitening.i2">90-minute in-clinic session</li>
+                <li data-i18n="svc.whitening.i3">Take-home top-up trays</li>
+                <li data-i18n="svc.whitening.i4">Follow-up check after 2 weeks</li>
+                <li data-i18n="svc.whitening.i5">Wedding &amp; event scheduling</li>
               </ul>
               <span class="biz-sdc-badge">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
-                Average 5 business days
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="svc.whitening.badge">Single session &middot; from EGP 3,800</span>
               </span>
             </article>
-
-            <!-- Business Strategy -->
-            <article class="biz-service-detail-card" id="business-strategy">
+            <!-- Braces &amp; Clear Aligners -->
+            <article class="biz-service-detail-card" id="orthodontics">
               <div class="biz-sdc-head">
-                <div class="biz-sdc-icon" aria-hidden="true">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" />
-                  </svg>
-                </div>
+                <div class="biz-sdc-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4"/><line x1="8" y1="8" x2="8" y2="16"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="16" y1="8" x2="16" y2="16"/></svg></div>
                 <div>
-                  <h2 class="biz-sdc-title">Business Strategy</h2>
-                  <p class="biz-sdc-tagline">Data-backed plans that secure funding and guide growth</p>
+                  <h2 class="biz-sdc-title" data-i18n="svc.orthodontics.name">Braces &amp; Clear Aligners</h2>
+                  <p class="biz-sdc-tagline" data-i18n="svc.orthodontics.tag">Straighter teeth with a plan you can afford</p>
                 </div>
               </div>
-              <p class="biz-sdc-desc">We build the business case that gets investors and lenders to say yes &mdash; combining deep UAE market knowledge with financial modelling that stands up to scrutiny.</p>
+              <p class="biz-sdc-desc" data-i18n="svc.orthodontics.desc">Dr. Mariam plans every case herself using a digital scan, so you can see the expected result before you commit. Pay monthly over the treatment period with no interest.</p>
               <ul class="biz-sdc-list">
-                <li>UAE market feasibility studies</li>
-                <li>Competitive landscape &amp; benchmarking analysis</li>
-                <li>5-year business plan &amp; financial model</li>
-                <li>Investor pitch deck preparation &amp; coaching</li>
-                <li>Regulatory roadmap &amp; licensing strategy</li>
-                <li>Go-to-market strategy &amp; channel planning</li>
+                <li data-i18n="svc.orthodontics.i0">Digital 3D scan &mdash; no messy moulds</li>
+                <li data-i18n="svc.orthodontics.i1">Metal, ceramic or clear aligners</li>
+                <li data-i18n="svc.orthodontics.i2">Preview of the expected result</li>
+                <li data-i18n="svc.orthodontics.i3">Monthly adjustment visits</li>
+                <li data-i18n="svc.orthodontics.i4">Retainer included at the end</li>
+                <li data-i18n="svc.orthodontics.i5">0% instalments over the treatment</li>
               </ul>
               <span class="biz-sdc-badge">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
-                Starting from AED 8,500
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="svc.orthodontics.badge">12&ndash;18 months &middot; from EGP 28,500</span>
               </span>
             </article>
-
-            <!-- Financial & Tax -->
-            <article class="biz-service-detail-card" id="financial-advisory">
+            <!-- Dental Implants -->
+            <article class="biz-service-detail-card" id="implants">
               <div class="biz-sdc-head">
-                <div class="biz-sdc-icon" aria-hidden="true">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="12" y1="1" x2="12" y2="23" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-                  </svg>
-                </div>
+                <div class="biz-sdc-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-1 5H9z"/><line x1="10" y1="11" x2="14" y2="11"/><line x1="10" y1="14" x2="14" y2="14"/><line x1="10.5" y1="17" x2="13.5" y2="17"/><line x1="12" y1="8" x2="12" y2="21"/></svg></div>
                 <div>
-                  <h2 class="biz-sdc-title">Financial &amp; Tax Advisory</h2>
-                  <p class="biz-sdc-tagline">UAE VAT, corporate tax, and bookkeeping &mdash; fully compliant</p>
+                  <h2 class="biz-sdc-title" data-i18n="svc.implants.name">Dental Implants</h2>
+                  <p class="biz-sdc-tagline" data-i18n="svc.implants.tag">A fixed tooth that looks and feels like your own</p>
                 </div>
               </div>
-              <p class="biz-sdc-desc">Our DIFC-licensed finance team keeps your books clean and your filings on time &mdash; from monthly VAT returns to annual audit preparation under UAE corporate tax law.</p>
+              <p class="biz-sdc-desc" data-i18n="svc.implants.desc">Dr. Karim places implants guided by a 3D CBCT scan for accuracy and a faster recovery. The price includes the implant, abutment and crown &mdash; no surprise extras.</p>
               <ul class="biz-sdc-list">
-                <li>UAE VAT registration &amp; quarterly filing (FTA portal)</li>
-                <li>Corporate Tax registration &amp; compliance (9% CT)</li>
-                <li>Monthly bookkeeping &amp; bank reconciliation</li>
-                <li>Annual financial statements &amp; audit preparation</li>
-                <li>CFO-on-demand: strategic financial oversight</li>
-                <li>Payroll processing &amp; WPS (Wages Protection System)</li>
+                <li data-i18n="svc.implants.i0">3D CBCT scan &amp; implant plan</li>
+                <li data-i18n="svc.implants.i1">Titanium implant with lifetime warranty</li>
+                <li data-i18n="svc.implants.i2">Abutment &amp; porcelain crown included</li>
+                <li data-i18n="svc.implants.i3">Local anaesthetic or light sedation</li>
+                <li data-i18n="svc.implants.i4">Temporary tooth while you heal</li>
+                <li data-i18n="svc.implants.i5">Check-ups for the first year included</li>
               </ul>
               <span class="biz-sdc-badge">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
-                Monthly retainer from AED 3,500
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="svc.implants.badge">3&ndash;4 months &middot; from EGP 17,900 per implant</span>
               </span>
             </article>
-
-            <!-- Market Entry -->
-            <article class="biz-service-detail-card" id="market-entry">
+            <!-- Root Canal Treatment -->
+            <article class="biz-service-detail-card" id="root-canal">
               <div class="biz-sdc-head">
-                <div class="biz-sdc-icon" aria-hidden="true">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                  </svg>
-                </div>
+                <div class="biz-sdc-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3c-2.2 0-4 1.8-4 4.5 0 2.3.9 3.6 1.5 5.5.6 2 .8 4.5 1.5 6.5.4 1.1 1 1.5 1.6 1.5 1.4 0 1.6-2.4 2.2-4.4.3-1 .9-1.6 2.2-1.6s1.9.6 2.2 1.6c.6 2 .8 4.4 2.2 4.4.6 0 1.2-.4 1.6-1.5.7-2 .9-4.5 1.5-6.5.6-1.9 1.5-3.2 1.5-5.5C21 4.8 19.2 3 17 3c-1.9 0-3 1-5 1S8.9 3 7 3z"/></svg></div>
                 <div>
-                  <h2 class="biz-sdc-title">Market Entry Consulting</h2>
-                  <p class="biz-sdc-tagline">Your first 90 days in the UAE, planned and executed</p>
+                  <h2 class="biz-sdc-title" data-i18n="svc.root-canal.name">Root Canal Treatment</h2>
+                  <p class="biz-sdc-tagline" data-i18n="svc.root-canal.tag">Stop the pain and keep your natural tooth</p>
                 </div>
               </div>
-              <p class="biz-sdc-desc">Entering the UAE market without local knowledge is expensive. We give international businesses the intelligence and introductions they need to land well and grow fast.</p>
+              <p class="biz-sdc-desc" data-i18n="svc.root-canal.desc">Modern rotary instruments make root canals faster and far more comfortable than most people expect. Same-day emergency slots are kept free every evening.</p>
               <ul class="biz-sdc-list">
-                <li>UAE market sizing &amp; opportunity assessment</li>
-                <li>Legal structure selection (mainland vs. free zone)</li>
-                <li>Local partner search, vetting &amp; introduction</li>
-                <li>Soft-landing programme for international teams</li>
-                <li>Distributor &amp; channel partner identification</li>
-                <li>Office space, utilities &amp; setup support</li>
+                <li data-i18n="svc.root-canal.i0">Same-day emergency appointments</li>
+                <li data-i18n="svc.root-canal.i1">Rotary instruments &amp; apex locator</li>
+                <li data-i18n="svc.root-canal.i2">Fully numbed &mdash; you feel pressure, not pain</li>
+                <li data-i18n="svc.root-canal.i3">Front, premolar or molar teeth</li>
+                <li data-i18n="svc.root-canal.i4">Crown options quoted in writing</li>
+                <li data-i18n="svc.root-canal.i5">WhatsApp check-in the next day</li>
               </ul>
               <span class="biz-sdc-badge">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
-                Project-based from AED 12,000
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="svc.root-canal.badge">1&ndash;2 visits &middot; from EGP 2,350</span>
               </span>
             </article>
-
-            <!-- HR & Talent -->
-            <article class="biz-service-detail-card" id="hr-talent">
+            <!-- Kids' Dentistry -->
+            <article class="biz-service-detail-card" id="kids">
               <div class="biz-sdc-head">
-                <div class="biz-sdc-icon" aria-hidden="true">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                  </svg>
-                </div>
+                <div class="biz-sdc-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
                 <div>
-                  <h2 class="biz-sdc-title">HR &amp; Talent Solutions</h2>
-                  <p class="biz-sdc-tagline">Right people, right contracts, right compliance</p>
+                  <h2 class="biz-sdc-title" data-i18n="svc.kids.name">Kids' Dentistry</h2>
+                  <p class="biz-sdc-tagline" data-i18n="svc.kids.tag">A happy first visit makes a lifetime of good habits</p>
                 </div>
               </div>
-              <p class="biz-sdc-desc">From finding your next hire to building HR infrastructure that scales, our team handles everything from job ads to employment contracts &mdash; all fully compliant with UAE Labour Law.</p>
+              <p class="biz-sdc-desc" data-i18n="svc.kids.desc">Dr. Salma sees children in a dedicated room with cartoons on the ceiling. We go at your child's pace, explain everything with toys and never rush a nervous patient.</p>
               <ul class="biz-sdc-list">
-                <li>Executive &amp; specialist recruitment (retained &amp; contingency)</li>
-                <li>UAE Labour Law-compliant employment contracts</li>
-                <li>Payroll management &amp; WPS compliance</li>
-                <li>End of Service Benefits (EOSB) calculation &amp; accruals</li>
-                <li>HR policy development &amp; employee handbook</li>
-                <li>Workforce planning &amp; organisational design</li>
+                <li data-i18n="svc.kids.i0">Get-to-know-us first visit</li>
+                <li data-i18n="svc.kids.i1">Fluoride varnish &amp; fissure sealants</li>
+                <li data-i18n="svc.kids.i2">Tooth-coloured fillings for milk teeth</li>
+                <li data-i18n="svc.kids.i3">Space maintainers &amp; early ortho check</li>
+                <li data-i18n="svc.kids.i4">Parents stay in the room</li>
+                <li data-i18n="svc.kids.i5">Sticker &amp; certificate after every visit</li>
               </ul>
               <span class="biz-sdc-badge">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
-                Per-hire or monthly retainer
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="svc.kids.badge">Ages 2&ndash;14 &middot; from EGP 450</span>
               </span>
             </article>
-
           </div>
 
-          <div class="biz-services-detail-cta">
-            <a href="contact.html" class="biz-btn biz-btn-primary biz-btn-lg">Book a Free Consultation</a>
+          <div class="biz-price-note">
+            <div class="biz-price-note-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+            <div>
+              <h2 class="biz-price-note-title" data-i18n="pnote.t">Our written-quote promise</h2>
+              <p class="biz-price-note-text" data-i18n="pnote.d">Prices above are starting prices. At your first visit you receive a signed treatment plan with the exact cost of each step. That number does not go up &mdash; if your treatment needs more work than planned, the difference is on us.</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ── HOW WE WORK ───────────────────────────────────── -->
+      <!-- ── WHAT HAPPENS AFTER YOU BOOK ───────────────────── -->
       <section class="biz-process" id="process">
         <div class="biz-inner">
           <header class="biz-section-hd">
-            <span class="biz-eyebrow">Our Approach</span>
-            <h2 class="biz-section-title">How We Work</h2>
-            <p class="biz-section-sub">A clear four-step process from initial consultation to handover &mdash; with you informed at every milestone.</p>
+            <span class="biz-eyebrow" data-i18n="svc.proc.eyebrow">What Happens Next</span>
+            <h2 class="biz-section-title" data-i18n="svc.proc.title">What Happens After You Book</h2>
+            <p class="biz-section-sub" data-i18n="svc.proc.sub">Four clear steps. You always know the price before we start, and you can stop at any point.</p>
           </header>
 
           <div class="biz-process-grid">
             <div class="biz-process-step">
               <div class="biz-process-num">1</div>
-              <h3 class="biz-process-title">Free Consultation</h3>
-              <p class="biz-process-desc">We listen first. A dedicated consultant walks you through your options in a 30-minute call &mdash; no sales pitch, just straight answers tailored to your situation.</p>
+              <h3 class="biz-process-title" data-i18n="proc.0.t">Message or book online</h3>
+              <p class="biz-process-desc" data-i18n="proc.0.d">Send a WhatsApp or fill in the form. We confirm a time within 15 minutes during opening hours &mdash; usually the same week.</p>
             </div>
             <div class="biz-process-step">
               <div class="biz-process-num">2</div>
-              <h3 class="biz-process-title">Tailored Proposal</h3>
-              <p class="biz-process-desc">Within 24 hours you receive a customised scope of work with a clear timeline, transparent government fee breakdown, and fixed professional fees.</p>
+              <h3 class="biz-process-title" data-i18n="proc.1.t">First visit &amp; written plan</h3>
+              <p class="biz-process-desc" data-i18n="proc.1.d">Exam, X-rays and an honest conversation. You leave with a written plan and the exact price of every step &mdash; no pressure to start.</p>
             </div>
             <div class="biz-process-step">
               <div class="biz-process-num">3</div>
-              <h3 class="biz-process-title">Document Collection</h3>
-              <p class="biz-process-desc">We provide a complete document checklist and guide you through every requirement &mdash; chasing government authorities so you never have to follow up.</p>
+              <h3 class="biz-process-title" data-i18n="proc.2.t">Treatment, paid your way</h3>
+              <p class="biz-process-desc" data-i18n="proc.2.d">Pay per session by cash, card or Fawry, or spread larger treatments over 0% monthly instalments. The price never changes mid-treatment.</p>
             </div>
             <div class="biz-process-step">
               <div class="biz-process-num">4</div>
-              <h3 class="biz-process-title">Execution &amp; Handover</h3>
-              <p class="biz-process-desc">We manage the entire process, keep you updated at every milestone, and hand over your licence, visas, or reports with full documentation and next-step guidance.</p>
+              <h3 class="biz-process-title" data-i18n="proc.3.t">Aftercare on WhatsApp</h3>
+              <p class="biz-process-desc" data-i18n="proc.3.d">We check in the day after every procedure and remind you of your six-month check-up. Questions go straight to your dentist.</p>
             </div>
           </div>
+          <ul class="biz-pay-methods" data-i18n-attr="aria-label:pay.aria" aria-label="Accepted payment methods">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h2"/><path d="M2 10h20"/></svg> <span data-i18n="pay.cash">Cash</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h2"/><path d="M2 10h20"/></svg> <span data-i18n="pay.card">Visa &amp; Meeza cards</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h2"/><path d="M2 10h20"/></svg> <span lang="en">Fawry</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> <span data-i18n="pay.inst">0% instalments (6&ndash;18 months)</span></li>
+          </ul>
         </div>
       </section>
 
@@ -292,82 +284,76 @@
       <section class="biz-faq" id="faq">
         <div class="biz-inner">
           <header class="biz-section-hd">
-            <span class="biz-eyebrow">Common Questions</span>
-            <h2 class="biz-section-title">Frequently Asked</h2>
-            <p class="biz-section-sub">Straight answers to the questions every founder asks first.</p>
+            <span class="biz-eyebrow" data-i18n="faq.eyebrow">Common Questions</span>
+            <h2 class="biz-section-title" data-i18n="faq.title">Frequently Asked</h2>
+            <p class="biz-section-sub" data-i18n="faq.sub">Straight answers to what patients ask us most.</p>
           </header>
 
           <div class="biz-faq-list">
-
             <div class="biz-faq-item">
-              <button class="biz-faq-question" aria-expanded="false">
-                How long does company formation take?
-                <svg class="biz-faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <button class="biz-faq-question" type="button" aria-expanded="false" aria-controls="faq-a0" id="faq-q0">
+                <span data-i18n="faq.0.q">Are the prices on this page final?</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="biz-faq-chevron"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
-              <div class="biz-faq-answer">
-                <div class="biz-faq-answer-inner">Our average setup time is 9 business days. Free zone formations can be as fast as 5 days (IFZA, RAKEZ). Mainland LLC setups typically take 7&ndash;12 days depending on the business activity and MOE approvals required. We will give you an accurate timeline in your proposal before you commit.</div>
+              <div class="biz-faq-answer" id="faq-a0" role="region" aria-labelledby="faq-q0">
+                <div class="biz-faq-answer-inner" data-i18n="faq.0.a">They are starting prices for a straightforward case. After your first visit you get a written plan with the exact price of every step. That price is fixed &mdash; if the treatment turns out to need more work, we cover the difference.</div>
               </div>
             </div>
-
             <div class="biz-faq-item">
-              <button class="biz-faq-question" aria-expanded="false">
-                What documents do I need to form a company?
-                <svg class="biz-faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <button class="biz-faq-question" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">
+                <span data-i18n="faq.1.q">Can I pay in instalments?</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="biz-faq-chevron"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
-              <div class="biz-faq-answer">
-                <div class="biz-faq-answer-inner">The standard requirements are: a valid passport (all shareholders), Emirates ID if you are a UAE resident, proof of residential address, and details of your intended business activities. We provide a full, personalised document checklist after your initial consultation &mdash; requirements vary by free zone and business type.</div>
+              <div class="biz-faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1">
+                <div class="biz-faq-answer-inner" data-i18n="faq.1.a">Yes. Orthodontics, implants and any plan above EGP 10,000 can be split into 6 to 18 monthly instalments with 0% interest using Visa or Meeza cards. Smaller treatments are paid per session by cash, card or Fawry.</div>
               </div>
             </div>
-
             <div class="biz-faq-item">
-              <button class="biz-faq-question" aria-expanded="false">
-                Can I own 100% of my UAE company as a foreigner?
-                <svg class="biz-faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <button class="biz-faq-question" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+                <span data-i18n="faq.2.q">Will it hurt?</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="biz-faq-chevron"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
-              <div class="biz-faq-answer">
-                <div class="biz-faq-answer-inner">Yes. Following the UAE&rsquo;s amended Commercial Companies Law (effective June 2021), foreign investors can own 100% of most mainland companies without a UAE national partner. Free zones have always permitted full foreign ownership. Certain regulated activities &mdash; defence, oil exploration, some retail categories &mdash; still require UAE national participation. We confirm your specific activity&rsquo;s requirements before you proceed.</div>
+              <div class="biz-faq-answer" id="faq-a2" role="region" aria-labelledby="faq-q2">
+                <div class="biz-faq-answer-inner" data-i18n="faq.2.a">We use numbing gel before every injection and wait until you are fully numb. For nervous patients we offer light sedation. Raise your hand at any time and we stop immediately &mdash; no questions asked.</div>
               </div>
             </div>
-
             <div class="biz-faq-item">
-              <button class="biz-faq-question" aria-expanded="false">
-                Do I need to be in the UAE to set up a company?
-                <svg class="biz-faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <button class="biz-faq-question" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+                <span data-i18n="faq.3.q">Do you see emergencies the same day?</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="biz-faq-chevron"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
-              <div class="biz-faq-answer">
-                <div class="biz-faq-answer-inner">For many free zone formations, no &mdash; we can complete the process entirely remotely using notarised and legalised documents sent to us internationally. Mainland formations typically require a physical visit for signing. We let you know exactly what (if anything) requires your presence, and we schedule everything to minimise travel time when a visit is needed.</div>
+              <div class="biz-faq-answer" id="faq-a3" role="region" aria-labelledby="faq-q3">
+                <div class="biz-faq-answer-inner" data-i18n="faq.3.a">Yes. We keep emergency slots free every evening from Saturday to Thursday. Send a WhatsApp with a photo if you can, and we will give you a time &mdash; usually within a few hours.</div>
               </div>
             </div>
-
             <div class="biz-faq-item">
-              <button class="biz-faq-question" aria-expanded="false">
-                How much does company formation cost?
-                <svg class="biz-faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <button class="biz-faq-question" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+                <span data-i18n="faq.4.q">Do you accept insurance?</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="biz-faq-chevron"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
-              <div class="biz-faq-answer">
-                <div class="biz-faq-answer-inner">Costs depend on structure and free zone. Free zone licences start from approximately AED 6,500 (e.g., IFZA single-activity) and go to AED 35,000+ for premium free zones like DIFC or DMCC. Mainland LLCs typically incur AED 15,000&ndash;25,000 in government fees. Our professional fee is separate and fixed &mdash; quoted upfront with no surprises. We provide a complete cost breakdown in your proposal so you can make an informed decision.</div>
+              <div class="biz-faq-answer" id="faq-a4" role="region" aria-labelledby="faq-q4">
+                <div class="biz-faq-answer-inner" data-i18n="faq.4.a">We are not on insurance networks, which is part of how we keep prices low and published. We give you a stamped invoice and treatment report for every visit, so you can claim back from your insurer or employer.</div>
               </div>
             </div>
-
           </div>
         </div>
       </section>
 
       <!-- ── CTA STRIP ─────────────────────────────────────── -->
-      <section class="biz-cta-strip" id="cta">
+      <section class="biz-cta-strip" id="book">
         <div class="biz-inner">
           <div class="biz-cta-strip-inner">
             <div>
-              <span class="biz-eyebrow">Get Started</span>
-              <h2 class="biz-section-title">Ready to talk about your business?</h2>
-              <p class="biz-section-sub">Book a free 30-minute consultation. We&rsquo;ll confirm what you need and give you a clear quote &mdash; no obligations.</p>
+              <span class="biz-eyebrow" data-i18n="svc.cta.eyebrow">Get Started</span>
+              <h2 class="biz-section-title" data-i18n="svc.cta.title">Not sure which treatment you need?</h2>
+              <p class="biz-section-sub" data-i18n="svc.cta.sub">Send us a WhatsApp with a short description or a photo. A dentist &mdash; not a call centre &mdash; will reply with honest advice.</p>
             </div>
             <div class="biz-cta-strip-actions">
-              <a href="contact.html" class="biz-btn biz-btn-primary biz-btn-lg">Book Free Consultation</a>
-              <a href="https://wa.me/" class="biz-btn biz-btn-whatsapp biz-btn-lg" target="_blank" rel="noopener noreferrer">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-                Message on WhatsApp
+              <a href="https://wa.me/201005550182" class="biz-btn biz-btn-whatsapp biz-btn-lg" target="_blank" rel="noopener noreferrer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.23 8.24z"/></svg>
+                <span data-i18n="cta.wa">Book on WhatsApp</span>
               </a>
+              <a href="contact.html" class="biz-btn biz-btn-primary biz-btn-lg" data-i18n="cta.book">Book Online</a>
             </div>
           </div>
         </div>
@@ -379,65 +365,72 @@
       <div class="biz-footer-inner">
         <div class="biz-footer-brand">
           <div class="biz-logo">
-            <div class="biz-logo-mark" aria-hidden="true">P</div>
+            <div class="biz-logo-mark" aria-hidden="true">N</div>
             <div class="biz-logo-text">
-              <span class="biz-logo-name">Pinnacle</span>
-              <span class="biz-logo-sub">Corporate Services</span>
+              <span class="biz-logo-name" data-i18n="logo.name">Nour</span>
+              <span class="biz-logo-sub" data-i18n="logo.sub">Dental Studio</span>
             </div>
           </div>
-          <p class="biz-footer-tagline">Your gateway to UAE business success. Company formation, strategy, and compliance &mdash; all under one roof since 2011.</p>
-          <p class="biz-footer-license">DIFC License No. CL3842 &middot; Regulated by DFSA</p>
+          <p class="biz-footer-tagline" data-i18n="footer.tagline">Gentle, honest dentistry for the whole family in Maadi since 2014. Written prices before every treatment.</p>
+          <p class="biz-footer-license" data-i18n="footer.fictional">Fictional clinic created for a NileCore Solutions demo. Contact details are placeholders.</p>
         </div>
-        <nav class="biz-footer-col" aria-label="Company links">
-          <h4 class="biz-footer-col-title">Company</h4>
+        <nav class="biz-footer-col" data-i18n-attr="aria-label:footer.clinic.aria" aria-label="Clinic links">
+          <h4 class="biz-footer-col-title" data-i18n="footer.clinic">Clinic</h4>
           <ul>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="about.html">Our Team</a></li>
-            <li><a href="case-studies.html">Case Studies</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="about.html" data-i18n="footer.about">About Us</a></li>
+            <li><a href="about.html#team" data-i18n="footer.team">Our Dentists</a></li>
+            <li><a href="case-studies.html" data-i18n="nav.stories">Patient Stories</a></li>
+            <li><a href="contact.html" data-i18n="footer.book">Book a Visit</a></li>
           </ul>
         </nav>
-        <nav class="biz-footer-col" aria-label="Services links">
-          <h4 class="biz-footer-col-title">Services</h4>
+        <nav class="biz-footer-col" data-i18n-attr="aria-label:footer.tr.aria" aria-label="Treatment links">
+          <h4 class="biz-footer-col-title" data-i18n="footer.tr">Treatments</h4>
           <ul>
-            <li><a href="services.html#company-formation">Company Formation</a></li>
-            <li><a href="services.html#pro-visa">PRO &amp; Visa</a></li>
-            <li><a href="services.html#financial-advisory">Financial Advisory</a></li>
-            <li><a href="services.html#market-entry">Market Entry</a></li>
+            <li><a href="services.html#checkup" data-i18n="ft.checkup">Check-up &amp; Cleaning</a></li>
+            <li><a href="services.html#whitening" data-i18n="ft.whitening">Teeth Whitening</a></li>
+            <li><a href="services.html#orthodontics" data-i18n="ft.ortho">Braces &amp; Aligners</a></li>
+            <li><a href="services.html#implants" data-i18n="ft.implants">Dental Implants</a></li>
           </ul>
         </nav>
         <div class="biz-footer-col biz-footer-contact">
-          <h4 class="biz-footer-col-title">Contact</h4>
+          <h4 class="biz-footer-col-title" data-i18n="footer.contact">Contact</h4>
           <address>
             <p>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              Executive Tower B<br />Business Bay, Dubai, UAE
+              <span data-i18n="addr.full">14 Road 9, Maadi<br />Cairo, Egypt</span>
             </p>
             <p>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <a href="tel:+97144xxxxxxx">+971 4 xxx xxxx</a>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+201005550182" dir="ltr">+20 100 555 0182</a>
             </p>
             <p>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <a href="mailto:hello@pinnacle-corp.ae">hello@pinnacle-corp.ae</a>
+              <a href="mailto:hello@nourdental.example" dir="ltr">hello@nourdental.example</a>
             </p>
           </address>
         </div>
       </div>
       <div class="biz-footer-bottom">
-        <p>&copy; 2025 Pinnacle Corporate Services LLC. All rights reserved. &middot; Built by <a href="../index.html">NileCore Solutions</a></p>
+        <p>
+          <span data-i18n="footer.copy">&copy; 2026 Nour Dental Studio (fictional demo business).</span>
+          &middot; <span data-i18n="footer.built">Built by</span> <a href="https://nilecore.net" target="_blank" rel="noopener noreferrer" lang="en">NileCore Solutions</a>
+        </p>
         <div class="biz-footer-legal">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
+          <a href="../index.html" data-i18n="footer.gallery">All NileCore demos</a>
+          <a href="https://nilecore.net" target="_blank" rel="noopener noreferrer" lang="en">nilecore.net</a>
         </div>
       </div>
     </footer>
 
-    <a href="https://wa.me/" class="biz-wa-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    <!-- ── FLOATING WHATSAPP BUTTON ─────────────────────────── -->
+    <a href="https://wa.me/201005550182" class="biz-wa-float" target="_blank" rel="noopener noreferrer" data-i18n-attr="aria-label:wa.float" aria-label="Chat with Nour Dental on WhatsApp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.23 8.24z"/></svg>
+      <span class="biz-wa-float-label" data-i18n="wa.float.label">WhatsApp us</span>
     </a>
 
     <script src="../scripts/theme.js" defer></script>
+    <script src="i18n-ar.js" defer></script>
+    <script src="i18n.js" defer></script>
     <script src="app.js" defer></script>
   </body>
 </html>

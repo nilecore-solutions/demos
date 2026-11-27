@@ -1,4 +1,4 @@
-/* Business Website — Pinnacle Corporate Services
+/* Business Website — Nour Dental Studio (fictional demo client)
    Extends ../styles/base.css
    ============================================================ */
 
@@ -309,7 +309,7 @@ html {
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .biz-nav-link {
@@ -575,17 +575,17 @@ html {
 
 .biz-mc-1 {
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   animation-delay: 0s;
 }
 .biz-mc-2 {
   top: 110px;
-  right: 40px;
+  inset-inline-end: 40px;
   animation-delay: -1.2s;
 }
 .biz-mc-3 {
   top: 220px;
-  right: 10px;
+  inset-inline-end: 10px;
   animation-delay: -2.4s;
 }
 
@@ -765,14 +765,14 @@ html {
 .biz-service-list li {
   font-size: var(--text-sm);
   color: var(--text-muted);
-  padding-left: var(--space-5);
+  padding-inline-start: var(--space-5);
   position: relative;
 }
 
 .biz-service-list li::before {
   content: "";
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 50%;
   transform: translateY(-50%);
   width: 6px;
@@ -1047,13 +1047,13 @@ html {
 }
 
 .biz-contact-info .biz-section-title {
-  text-align: left;
+  text-align: start;
   margin-bottom: 0;
 }
 
 .biz-contact-info .biz-section-sub {
   font-size: var(--text-base);
-  text-align: left;
+  text-align: start;
   margin: 0;
 }
 
@@ -1193,7 +1193,7 @@ html {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right var(--space-4) center;
-  padding-right: var(--space-10);
+  padding-inline-end: var(--space-10);
 }
 
 .biz-form-group textarea {
@@ -1388,7 +1388,7 @@ html {
 .biz-wa-float {
   position: fixed;
   bottom: 1.75rem;
-  right: 1.75rem;
+  inset-inline-end: 1.75rem;
   width: 56px;
   height: 56px;
   border-radius: 50%;
@@ -1863,7 +1863,7 @@ html {
   padding: var(--space-5) var(--space-6);
   background: transparent;
   border: none;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   font-family: var(--font-heading);
   font-size: var(--text-base);
@@ -1996,7 +1996,7 @@ html {
 .biz-timeline::before {
   content: "";
   position: absolute;
-  left: 96px;
+  inset-inline-start: 96px;
   top: 8px;
   bottom: 8px;
   width: 2px;
@@ -2022,8 +2022,8 @@ html {
   font-weight: 800;
   color: var(--biz-gold-dark);
   padding-top: 4px;
-  text-align: right;
-  padding-right: var(--space-6);
+  text-align: end;
+  padding-inline-end: var(--space-6);
   transition:
     transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
     color 0.25s ease;
@@ -2033,7 +2033,7 @@ html {
 
 .biz-timeline-dot {
   position: absolute;
-  left: 89px;
+  inset-inline-start: 89px;
   top: 6px;
   width: 16px;
   height: 16px;
@@ -2047,7 +2047,7 @@ html {
 }
 
 .biz-timeline-content {
-  padding-left: var(--space-8);
+  padding-inline-start: var(--space-8);
 }
 
 .biz-timeline-content h3 {
@@ -2418,8 +2418,8 @@ html {
   color: var(--text-muted);
   line-height: 1.75;
   font-style: italic;
-  padding-left: var(--space-4);
-  border-left: 3px solid var(--biz-gold-border);
+  padding-inline-start: var(--space-4);
+  border-inline-start: 3px solid var(--biz-gold-border);
 }
 
 .biz-cs-quote-author {
@@ -2595,7 +2595,8 @@ html {
   }
 }
 
-@media (max-width: 768px) {
+/* Collapse the nav earlier: 5 links + language + theme + WhatsApp need ~1100px */
+@media (max-width: 1100px) {
   .biz-nav-links {
     display: none;
   }
@@ -2624,7 +2625,9 @@ html {
     max-height: 480px;
     padding: var(--space-4) var(--space-5) var(--space-5);
   }
+}
 
+@media (max-width: 768px) {
   .biz-testi-card {
     width: 100%;
   }
@@ -2705,7 +2708,7 @@ html {
   }
 
   .biz-timeline::before {
-    left: 64px;
+    inset-inline-start: 64px;
   }
 
   .biz-timeline-item {
@@ -2713,7 +2716,7 @@ html {
   }
 
   .biz-timeline-dot {
-    left: 57px;
+    inset-inline-start: 57px;
   }
 
   .biz-contact-info .biz-btn-whatsapp {
@@ -2723,5 +2726,395 @@ html {
 
   .biz-contact-details li {
     flex-wrap: wrap;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   Localization pass (Nov 2026) — Nour Dental Studio
+   Language toggle, RTL mirroring, Arabic type, trust-signal blocks
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Demo banner separator ───────────────────────────────── */
+.demo-banner-sep {
+  margin-inline: var(--space-2);
+  opacity: 0.4;
+}
+
+/* ── Language toggle (nav) ───────────────────────────────── */
+.biz-lang-toggle {
+  min-width: 64px;
+  height: 36px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--biz-gold-border);
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-arabic);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.biz-lang-toggle[lang="en"] {
+  font-family: var(--font-body);
+}
+
+.biz-lang-toggle:hover {
+  background: var(--biz-gold-dim);
+  border-color: var(--biz-gold);
+}
+
+.biz-lang-toggle:active {
+  transform: scale(0.95);
+}
+
+.biz-lang-toggle:focus-visible {
+  outline: 2px solid var(--biz-gold);
+  outline-offset: 2px;
+}
+
+.biz-nav[data-scrolled="true"] .biz-lang-toggle {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* ── Arabic typography ───────────────────────────────────── */
+html[lang="ar"] body,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4,
+html[lang="ar"] .biz-btn,
+html[lang="ar"] .biz-eyebrow,
+html[lang="ar"] .biz-logo-name,
+html[lang="ar"] .biz-logo-sub,
+html[lang="ar"] .biz-section-title,
+html[lang="ar"] .biz-page-hero-title,
+html[lang="ar"] .biz-hero-title,
+html[lang="ar"] input,
+html[lang="ar"] select,
+html[lang="ar"] textarea {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+/* Banner, numbers, phones and emails keep their Latin fonts */
+html[lang="ar"] .demo-banner,
+html[lang="ar"] [lang="en"] {
+  font-family: var(--font-body);
+}
+
+html[lang="ar"] .biz-stat-num,
+html[lang="ar"] .biz-about-stat-num,
+html[lang="ar"] .biz-cs-metric-val,
+html[lang="ar"] .biz-cs-pm-num,
+html[lang="ar"] .biz-timeline-year,
+html[lang="ar"] .biz-mc-val[dir="ltr"] {
+  font-family: var(--font-heading);
+}
+
+html[lang="ar"] .biz-hero-title,
+html[lang="ar"] .biz-page-hero-title,
+html[lang="ar"] .biz-section-title {
+  line-height: 1.35;
+}
+
+html[lang="ar"] body {
+  line-height: 1.8;
+}
+
+/* ── RTL mirroring ───────────────────────────────────────── */
+/* Directional icons (arrows, chevrons) point the reading way */
+[dir="rtl"] .biz-flip {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .biz-form-group select {
+  background-position: left var(--space-4) center;
+}
+
+[dir="rtl"] .biz-timeline-item.is-active .biz-timeline-year {
+  transform: scale(1.6) translateX(6px);
+}
+
+/* ── Treatment starting price (home cards) ───────────────── */
+.biz-service-price {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.biz-service-price strong {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  color: var(--biz-gold-dark);
+}
+
+/* ── About story (replaces old inline styles) ────────────── */
+.biz-about-story-text .biz-section-title {
+  margin-bottom: 0;
+}
+
+.biz-about-story-text .biz-btn {
+  align-self: flex-start;
+  margin-top: var(--space-2);
+}
+
+/* ── Founder / owner block ───────────────────────────────── */
+.biz-founder {
+  padding-block: var(--biz-section-py);
+  background: var(--bg-alt);
+}
+
+.biz-founder-card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: var(--space-10);
+  align-items: center;
+  max-width: 980px;
+  margin-inline: auto;
+  padding: var(--space-10);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-md);
+}
+
+.biz-founder-avatar {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.18), transparent 55%),
+    linear-gradient(145deg, var(--biz-navy-mid), var(--biz-navy));
+  box-shadow:
+    0 0 0 6px var(--biz-gold-dim),
+    0 0 0 7px var(--biz-gold-border),
+    var(--shadow-lg);
+}
+
+.biz-founder-avatar span {
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--biz-gold);
+  letter-spacing: 0.04em;
+}
+
+.biz-founder-name {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.biz-founder-role {
+  margin: var(--space-1) 0 var(--space-4);
+  font-weight: 600;
+  color: var(--biz-gold-dark);
+}
+
+.biz-founder-bio {
+  margin: 0 0 var(--space-5);
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+.biz-founder-creds {
+  list-style: none;
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.biz-founder-creds li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+
+.biz-founder-creds svg {
+  flex-shrink: 0;
+  color: var(--biz-gold-dark);
+}
+
+.biz-founder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ── Team card: direct WhatsApp to the owner ─────────────── */
+.biz-team-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: #0f7a6d;
+}
+
+.biz-team-wa svg {
+  width: 16px;
+  height: 16px;
+}
+
+[data-theme="dark"] .biz-team-wa {
+  color: #25d366;
+}
+
+/* ── Payment methods (process section) ───────────────────── */
+.biz-pay-methods {
+  list-style: none;
+  margin: var(--space-10) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.biz-pay-methods li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--biz-navy-border);
+  border-radius: var(--radius-full);
+  background: var(--biz-navy-mid);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: var(--text-sm);
+}
+
+.biz-pay-methods svg {
+  color: var(--biz-gold);
+}
+
+/* ── Written-quote promise (services page) ───────────────── */
+.biz-price-note {
+  display: flex;
+  gap: var(--space-5);
+  align-items: flex-start;
+  margin-top: var(--space-12);
+  padding: var(--space-8);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--biz-gold-border);
+  border-inline-start: 4px solid var(--biz-gold);
+  background: var(--biz-gold-dim);
+}
+
+.biz-price-note-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--biz-gold-dark);
+}
+
+.biz-price-note-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  color: var(--text);
+}
+
+.biz-price-note-text {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+/* ── Contact: WhatsApp first ─────────────────────────────── */
+.biz-contact-wa {
+  align-self: flex-start;
+}
+
+/* ── Floating WhatsApp — label pill on wide screens ──────── */
+.biz-wa-float-label {
+  display: none;
+}
+
+@media (min-width: 1101px) {
+  .biz-wa-float {
+    width: auto;
+    padding-inline: var(--space-5);
+    gap: var(--space-2);
+    border-radius: var(--radius-full);
+  }
+
+  .biz-wa-float-label {
+    display: inline;
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+}
+
+/* ── Responsive for the new blocks ───────────────────────── */
+@media (max-width: 768px) {
+  .biz-founder-card {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    padding: var(--space-6);
+    text-align: center;
+  }
+
+  .biz-founder-avatar {
+    width: 140px;
+    margin-inline: auto;
+  }
+
+  .biz-founder-avatar span {
+    font-size: 2.5rem;
+  }
+
+  .biz-founder-creds li,
+  .biz-founder-actions {
+    justify-content: center;
+  }
+
+  .biz-price-note {
+    flex-direction: column;
+    padding: var(--space-6);
+  }
+
+  .biz-contact-wa {
+    align-self: stretch;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .biz-founder-actions .biz-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .demo-banner-sep {
+    display: none;
+  }
+}
+
+/* ── Reduced motion for the new blocks ───────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .biz-lang-toggle,
+  .biz-wa-float {
+    transition: none;
   }
 }
