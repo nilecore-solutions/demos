@@ -36,7 +36,7 @@
 
   /* --- Text --- */
   --text: #111827;
-  --text-muted: #64748b;
+  --text-muted: #5b6b82;
   --text-subtle: #475569;
   --text-inverse: #ffffff;
 
@@ -47,6 +47,8 @@
   --accent: #e8a020;
   --accent-hover: #d4911c;
   --accent-dim: #fef3dc;
+  --accent-text: #8f5c00; /* gold for small text on light surfaces */
+  --on-primary: #07090f; /* text on Nile Electric: 7.6:1 */
 
   /* --- Sidebar (used by dashboard demos) --- */
   --sidebar-bg: #10141f;
@@ -121,14 +123,15 @@
 
   --text: #eef2ff;
   --text-muted: #94a3b8;
-  --text-subtle: #64748b;
+  --text-subtle: #8492a9;
   --text-inverse: #07090f;
 
   --primary-dim: #0a2a38;
   --accent-dim: #2a1f0a;
+  --accent-text: #e8a020;
 
   --sidebar-bg: #07090f;
-  --sidebar-text: #64748b;
+  --sidebar-text: #8492a9;
   --sidebar-active: #eef2ff;
 
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);

@@ -8,8 +8,8 @@ html {
   scrollbar-color: #c49a2c #ebe4d6;
 }
 
-[data-theme="dark"] html,
-[data-theme="dark"] {
+/* :root raises specificity so these win over the light tokens declared below */
+:root[data-theme="dark"] {
   scrollbar-color: rgba(196, 154, 44, 0.45) rgba(255, 255, 255, 0.05);
   --biz-cream: var(--bg-alt);
   --biz-cream-border: var(--border);
@@ -151,13 +151,13 @@ html {
 
 .biz-btn-outline {
   background: transparent;
-  color: var(--biz-gold);
+  color: var(--biz-gold-dark);
   border-color: var(--biz-gold-border);
 }
 .biz-btn-outline:hover {
   background: var(--biz-gold-dim);
   border-color: var(--biz-gold);
-  color: var(--biz-gold);
+  color: var(--biz-gold-dark);
 }
 
 .biz-btn-whatsapp {
@@ -846,6 +846,10 @@ html {
   background: var(--biz-gold-dark);
   border-color: var(--biz-gold-dark);
   color: #fff;
+}
+
+[data-theme="dark"] .biz-testi-arrow:hover {
+  color: var(--biz-navy);
 }
 
 .biz-testi-dots {

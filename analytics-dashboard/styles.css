@@ -9,6 +9,7 @@
   --ga-sidebar: #10141f;
   --ga-canvas: #f7f9fc;
   --ga-primary: #00aaee;
+  --ga-primary-text: #006e9c; /* blue for small text on light surfaces */
   --ga-live: #22c55e;
   --ga-chart-2: #e8a020;
   --ga-chart-3: #a855f7;
@@ -30,7 +31,8 @@
 
   --ga-panel: #15192a;
   --ga-border: #1e2535;
-  --ga-sidebar-text: #64748b;
+  --ga-sidebar-text: #8492a9;
+  --ga-primary-text: #00aaee;
 }
 
 body {
@@ -305,7 +307,7 @@ body {
   padding: 1px var(--space-2);
   border-radius: var(--radius-full);
   background: var(--primary-dim);
-  color: var(--ga-primary);
+  color: var(--ga-primary-text);
   font-size: var(--text-xs);
   font-weight: 600;
 }
@@ -496,7 +498,7 @@ body {
 }
 
 .ga-kpi-delta.is-good {
-  color: #15803d;
+  color: #166534;
   background: rgba(34, 197, 94, 0.14);
 }
 
@@ -1127,7 +1129,7 @@ html[dir="rtl"] .ga-page-path {
   padding: 2px var(--space-3);
   border-radius: var(--radius-full);
   background: rgba(34, 197, 94, 0.12);
-  color: #15803d;
+  color: #166534;
   font-size: var(--text-xs);
   font-weight: 700;
 }
@@ -1471,6 +1473,10 @@ html[lang="ar"] .ga-goal {
   color: var(--text-muted);
 }
 
+.ga-footer a {
+  color: var(--ga-primary-text);
+}
+
 /* ── Banner separator ────────────────────────────────────── */
 .demo-banner-sep {
   margin-inline: var(--space-2);
@@ -1488,7 +1494,7 @@ html[lang="ar"] .ga-goal {
   border: 0;
   border-radius: var(--radius-full);
   background: var(--ga-primary);
-  color: #fff;
+  color: var(--on-primary);
   font-family: var(--font-heading);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -1535,6 +1541,11 @@ html[lang="ar"] .ga-goal {
 }
 
 /* ── RTL ─────────────────────────────────────────────────── */
+/* Numbers stay dir="ltr", so "start" would push them to the far side */
+[dir="rtl"] .ga-kpi-value {
+  text-align: right;
+}
+
 [dir="rtl"] .ga-nav-link.is-active {
   box-shadow: inset -3px 0 0 var(--ga-primary);
 }
