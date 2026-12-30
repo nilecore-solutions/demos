@@ -116,7 +116,7 @@ Fonts (Google Fonts): **Space Grotesk** for headings, **DM Sans** for body text,
 ## Standards every demo meets
 
 - Separate HTML, CSS and JS files, with no inline styles or scripts
-- The NileCore demo banner at the top of every page: _"Demo by NileCore Solutions · Senior-Led · Worldwide Delivery · nilecore.net"_
+- The NileCore demo banner at the top of every page: _"Demo by NileCore Solutions · Senior-Led · Worldwide Delivery · All data in this demo is fictional · nilecore.net"_
 - The NileCore palette (Void Black, Carbon, Nile Electric, Pharaoh Gold, Frost White, Slate) through CSS custom properties
 - Light and dark mode, switched by `theme.js` and saved in `localStorage`
 - Mobile responsive, tested at 375 px, 768 px and 1280 px
