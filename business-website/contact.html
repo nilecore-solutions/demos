@@ -214,14 +214,38 @@
       <!-- ── MAP ───────────────────────────────────────────── -->
       <section class="biz-map-section" id="location" data-i18n-attr="aria-label:map.aria" aria-label="Clinic location">
         <div class="biz-inner">
-          <div class="biz-map-placeholder">
-            <iframe
-              src="https://www.openstreetmap.org/export/embed.html?bbox=31.2500%2C29.9550%2C31.2650%2C29.9655&amp;layer=mapnik&amp;marker=29.9603%2C31.2575"
-              data-i18n-attr="title:map.title"
-              title="Map showing Nour Dental Studio on Road 9, Maadi"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
+          <!-- Drawn map: no third-party embed, follows theme and language -->
+          <div class="biz-map-card">
+            <svg class="biz-map-art" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" data-i18n-attr="aria-label:map.title" aria-label="Illustrated map showing Nour Dental Studio on Road 9, Maadi">
+              <rect class="biz-map-land" width="800" height="400" />
+              <path class="biz-map-water" d="M0 0H92C70 90 128 170 112 262C104 318 132 362 146 400H0Z" />
+              <g class="biz-map-park">
+                <rect x="196" y="44" width="108" height="72" rx="10" />
+                <rect x="604" y="262" width="118" height="80" rx="10" />
+              </g>
+              <g class="biz-map-street">
+                <path d="M150 0L196 400M320 0L336 400M590 0V400M740 0V400" />
+                <path d="M100 136H800M124 252H800M132 354H800M96 28H800" />
+              </g>
+              <path class="biz-map-road" d="M124 316C290 292 380 226 460 190S680 96 800 84" />
+              <path class="biz-map-rail" d="M480 400C496 280 520 150 512 0" />
+              <text class="biz-map-label biz-map-label-water" x="48" y="206" text-anchor="middle" data-i18n="map.nile">Nile</text>
+              <text class="biz-map-label" x="316" y="232" text-anchor="middle" data-i18n="map.road">Road 9</text>
+              <circle class="biz-map-metro" cx="497" cy="300" r="13" />
+              <text class="biz-map-metro-letter" x="497" y="305" text-anchor="middle" aria-hidden="true">M</text>
+              <text class="biz-map-label" x="497" y="336" text-anchor="middle" data-i18n="map.metro">Maadi Metro</text>
+              <circle class="biz-map-pulse" cx="418" cy="207" r="16" />
+              <path class="biz-map-pin" d="M418 207C418 207 392 178 392 158A26 26 0 0 1 444 158C444 178 418 207 418 207Z" />
+              <circle class="biz-map-pin-dot" cx="418" cy="158" r="9" />
+              <text class="biz-map-label biz-map-label-clinic" x="418" y="118" text-anchor="middle" data-i18n="map.clinic">Nour Dental Studio</text>
+            </svg>
+            <div class="biz-map-info">
+              <h2 class="biz-map-title" data-i18n="map.heading">Find the clinic</h2>
+              <p data-i18n="ct.addr.v">14 Road 9, 2nd floor, Maadi<br />Cairo, Egypt &mdash; 3 min walk from Maadi metro</p>
+              <p data-i18n="ct.hours.v">Saturday &ndash; Thursday, 11:00 AM &ndash; 10:00 PM<br />Friday: closed (WhatsApp for emergencies)</p>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Maadi%2C%20Cairo" class="biz-btn biz-btn-primary" target="_blank" rel="noopener noreferrer" data-i18n="map.directions">Get Directions</a>
+              <p class="biz-map-note" data-i18n="map.note">Illustrated for this demo. Your real website can show a live Google Map here.</p>
+            </div>
           </div>
         </div>
       </section>
