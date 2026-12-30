@@ -8,8 +8,8 @@ html {
   scrollbar-color: #c49a2c #ebe4d6;
 }
 
-[data-theme="dark"] html,
-[data-theme="dark"] {
+/* :root raises specificity so these win over the light tokens declared below */
+:root[data-theme="dark"] {
   scrollbar-color: rgba(196, 154, 44, 0.45) rgba(255, 255, 255, 0.05);
   --biz-cream: var(--bg-alt);
   --biz-cream-border: var(--border);
@@ -151,13 +151,13 @@ html {
 
 .biz-btn-outline {
   background: transparent;
-  color: var(--biz-gold);
+  color: var(--biz-gold-dark);
   border-color: var(--biz-gold-border);
 }
 .biz-btn-outline:hover {
   background: var(--biz-gold-dim);
   border-color: var(--biz-gold);
-  color: var(--biz-gold);
+  color: var(--biz-gold-dark);
 }
 
 .biz-btn-whatsapp {
@@ -846,6 +846,10 @@ html {
   background: var(--biz-gold-dark);
   border-color: var(--biz-gold-dark);
   color: #fff;
+}
+
+[data-theme="dark"] .biz-testi-arrow:hover {
+  color: var(--biz-navy);
 }
 
 .biz-testi-dots {
@@ -2428,22 +2432,159 @@ html {
   background: var(--bg);
 }
 
-.biz-map-placeholder {
+.biz-map-card {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   border-radius: var(--radius-xl);
   overflow: hidden;
   border: 1px solid var(--border);
-  aspect-ratio: 16 / 5;
-  position: relative;
-  background: var(--biz-cream);
+  background: var(--surface);
 }
 
-.biz-map-placeholder iframe {
-  position: absolute;
-  inset: 0;
+.biz-map-art {
+  --map-land: #f3eee2;
+  --map-street: #ffffff;
+  --map-road: #e3c16a;
+  --map-water: #b9d9ea;
+  --map-park: #cfe3c4;
+  --map-label: #0c1a2e;
+  display: block;
   width: 100%;
   height: 100%;
-  border: none;
-  display: block;
+  min-height: 340px;
+}
+
+[data-theme="dark"] .biz-map-art {
+  --map-land: #152539;
+  --map-street: #22364f;
+  --map-road: #8a6c1f;
+  --map-water: #0b3a57;
+  --map-park: #1c4037;
+  --map-label: #eef2ff;
+}
+
+.biz-map-land {
+  fill: var(--map-land);
+}
+.biz-map-water {
+  fill: var(--map-water);
+}
+.biz-map-park {
+  fill: var(--map-park);
+}
+
+.biz-map-street,
+.biz-map-road,
+.biz-map-rail {
+  fill: none;
+  stroke: var(--map-street);
+  stroke-width: 9;
+}
+.biz-map-road {
+  stroke: var(--map-road);
+  stroke-width: 16;
+}
+.biz-map-rail {
+  stroke: var(--text-subtle);
+  stroke-width: 4;
+  stroke-dasharray: 12 7;
+}
+
+.biz-map-label {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  fill: var(--map-label);
+  /* Halo in the land colour keeps labels readable over streets */
+  stroke: var(--map-land);
+  stroke-width: 5px;
+  paint-order: stroke;
+}
+.biz-map-label-water {
+  stroke: var(--map-water);
+}
+.biz-map-label-clinic {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+html[lang="ar"] .biz-map-label {
+  font-family: var(--font-arabic);
+}
+
+.biz-map-metro {
+  fill: #b91c1c;
+}
+.biz-map-metro-letter {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  fill: #fff;
+}
+
+.biz-map-pin {
+  fill: var(--biz-navy);
+  stroke: var(--biz-gold);
+  stroke-width: 3;
+}
+.biz-map-pin-dot {
+  fill: var(--biz-gold);
+}
+.biz-map-pulse {
+  fill: var(--biz-gold);
+  opacity: 0.35;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: biz-map-pulse 2.4s ease-out infinite;
+}
+
+@keyframes biz-map-pulse {
+  from {
+    transform: scale(0.4);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .biz-map-pulse {
+    animation: none;
+  }
+}
+
+.biz-map-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.biz-map-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.biz-map-note {
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 860px) {
+  .biz-map-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .biz-map-art {
+    height: 280px;
+    min-height: 0;
+  }
 }
 
 /* ── Enhanced hover & motion animations ─────────────────────

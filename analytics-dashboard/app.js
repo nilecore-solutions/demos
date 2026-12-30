@@ -1,7 +1,7 @@
 /* Demo 01 — Analytics Dashboard
    Handles: collapsible sidebar groups, the date range control (switches all
    period data), KPI count-up with deltas, sessions line chart, traffic sources
-   donut, top pages / countries tables, devices, goals, the live realtime panel,
+   donut, top pages / countries tables, devices, goals, the live realtime panel, the CSV export,
    and keeping sticky offsets in line with the demo banner's real height.
    Theme: ../scripts/theme.js · Language: ../scripts/i18n.js · Drawer: ../scripts/drawer.js */
 
@@ -1062,4 +1062,102 @@
     renderPages();
     start();
   }
+
+  /* ── Export report — downloads the selected period as CSV ──
+     Built in the browser from the same data the panels show. */
+  const exportButtons = document.querySelectorAll(".ga-export");
+  let exportTimer = null;
+
+  const buildReport = function () {
+    const range = currentRange();
+    const kpi = KPI_DATA[range];
+    const value = t("csv.value", "Value");
+    const change = t("csv.change", "Change %");
+    const daily = SESSIONS[range];
+    const rows = [
+      [t("csv.title", "Analytics report"), "smileclinic.example"],
+      [t("top.range", "Date range"), range === "7" ? t("top.r7", "Last 7 days") : t("top.r30", "Last 30 days")],
+      [t("csv.note", "All data in this demo is fictional")],
+      [],
+      [t("csv.metric", "Metric"), value, change],
+      [t("kpi.users", "Users"), kpi.users.value, kpi.users.delta],
+      [t("kpi.sessions", "Sessions"), kpi.sessions.value, kpi.sessions.delta],
+      [t("kpi.bounce", "Bounce rate") + " (%)", kpi.bounce.value, kpi.bounce.delta],
+      [t("kpi.duration", "Avg. session") + " (" + t("csv.seconds", "seconds") + ")", kpi.duration.value, kpi.duration.delta],
+      [],
+      [t("csv.daily", "Daily sessions")],
+      [t("csv.date", "Date"), t("chart.current", "This period"), t("chart.previous", "Previous period")],
+    ];
+
+    daily.current.forEach(function (n, i) {
+      const d = new Date(LAST_DAY);
+      d.setDate(d.getDate() - (daily.current.length - 1 - i));
+      const iso = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+      rows.push([iso, n, daily.previous[i]]);
+    });
+
+    rows.push([], [t("src.title", "Traffic sources"), t("kpi.sessions", "Sessions")]);
+    SOURCE_META.forEach(function (m) {
+      rows.push([t("src." + m.key, m.label), SOURCES[range][m.key]]);
+    });
+
+    rows.push([], [t("pg.title", "Top pages"), t("pg.views", "Views"), t("pg.time", "Avg. time") + " (" + t("csv.seconds", "seconds") + ")"]);
+    PAGES[range].forEach(function (p) {
+      rows.push([p.path, p.views, p.time]);
+    });
+
+    rows.push([], [t("ct.title", "Top countries"), t("ct.users", "Users")]);
+    Object.keys(COUNTRIES[range]).forEach(function (code) {
+      rows.push([t("ct." + code, COUNTRY_NAMES[code]), COUNTRIES[range][code]]);
+    });
+
+    rows.push([], [t("dv.title", "Devices"), t("kpi.sessions", "Sessions")]);
+    [["mobile", "Mobile"], ["desktop", "Desktop"], ["tablet", "Tablet"]].forEach(function (d) {
+      rows.push([t("dv." + d[0], d[1]), DEVICES[range][d[0]]]);
+    });
+
+    rows.push([], [t("gl.title", "Goal completions"), value, change]);
+    GOALS[range].forEach(function (g) {
+      rows.push([t("gl." + g.key, g.label), g.value, g.delta]);
+    });
+
+    return rows
+      .map(function (row) {
+        return row
+          .map(function (cell) {
+            return '"' + String(cell).replace(/"/g, '""') + '"';
+          })
+          .join(",");
+      })
+      .join("\r\n");
+  };
+
+  const setExportLabel = function (key, fallback) {
+    document.querySelectorAll("[data-export-label]").forEach(function (label) {
+      label.textContent = t(key, fallback);
+    });
+  };
+
+  exportButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      /* The BOM makes Excel read the Arabic text as UTF-8 */
+      const blob = new Blob(["\ufeff" + buildReport()], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "smileclinic-report-" + currentRange() + "-days.csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      globalThis.setTimeout(function () {
+        URL.revokeObjectURL(url);
+      }, 1000);
+
+      setExportLabel("top.exported", "Downloaded");
+      clearTimeout(exportTimer);
+      exportTimer = globalThis.setTimeout(function () {
+        setExportLabel("top.export", "Export report");
+      }, 2000);
+    });
+  });
 })();
