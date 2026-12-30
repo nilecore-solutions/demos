@@ -25,9 +25,9 @@ const DEMOS = [
     service: "Included in Business & Professional packages",
     price: "Custom Quote",
     hours: "6–8 hrs",
-    tags: ["HTML", "CSS", "SVG"],
+    tags: ["HTML", "CSS", "SVG", "JS"],
     accent: "#00AAEE",
-    live: false,
+    live: true,
     ar: {"name": "لوحة التحليلات", "desc": "لوحة تحليلات بأسلوب GA4 — بطاقات المؤشرات، عدد الزوار المباشر، مخطط مصادر الزيارات، جدول أهم الصفحات، وتوزيع جغرافي.", "service": "مضمّنة في باقتي الأعمال والاحترافية", "hours": "6–8 ساعات", "price": "عرض سعر مخصص"},
   },
   {

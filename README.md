@@ -20,7 +20,7 @@ Most freelancers and small agencies show no demos at all, only claims and stock 
 
 | #   | Demo                                                | Service / Package                            | Price                | Status                               |
 | --- | --------------------------------------------------- | -------------------------------------------- | -------------------- | ------------------------------------ |
-| 01  | [Analytics Dashboard](analytics-dashboard/)         | Included in Business & Professional packages | Custom quote         | 🔜 Coming soon                       |
+| 01  | [Analytics Dashboard](analytics-dashboard/)         | Included in Business & Professional packages | Custom quote         | ✅ Live                               |
 | 02  | [E-Commerce Store](ecommerce-store/)                | E-Commerce add-on (20 items)                 | Price on request     | 🔜 Coming soon                       |
 | 03  | [SEO Dashboard](seo-dashboard/)                     | SEO Keyword Research add-on                  | Price on request     | 🔜 Coming soon                       |
 | 04  | [WhatsApp Business](whatsapp-business/)             | WhatsApp Business setup                      | Price on request     | 🔜 Coming soon                       |
@@ -92,7 +92,7 @@ demos/
     app.js                        ← nav scroll, slider, FAQ, form validation, animations
     i18n-ar.js                    ← Arabic dictionary
 
-  analytics-dashboard/            ← Demo 01 (in progress — page shell)
+  analytics-dashboard/            ← Demo 01 ✅ Live — analytics for a fictional Cairo dental clinic (EN / AR)
   ecommerce-store/                ← Demo 02 (redirect stub)
   seo-dashboard/                  ← Demo 03 (redirect stub)
   whatsapp-business/              ← Demo 04 (redirect stub)
