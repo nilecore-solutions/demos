@@ -167,6 +167,7 @@ const NC_AR = {
   "footer.copy": "&copy; 2026 عيادة نور لطب الأسنان (نشاط تجاري خيالي للعرض).",
   "footer.built": "تنفيذ",
   "footer.gallery": "كل نماذج NileCore",
+  "footer.privacyai": "سياسة الخصوصية والذكاء الاصطناعي",
   "wa.float": "تواصل مع عيادة نور عبر واتساب",
   "wa.float.label": "راسلنا واتساب",
   "meta.services.title": "العلاجات والأسعار — عيادة نور لطب الأسنان، المعادي",

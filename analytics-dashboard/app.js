@@ -1,7 +1,8 @@
-/* Demo 01 — Analytics Dashboard (steps 1–2: shell + KPI cards)
-   Handles: collapsible sidebar groups, the date range control (switches the
-   KPI data), KPI count-up with up/down deltas, and keeping sticky offsets in
-   line with the demo banner's real height.
+/* Demo 01 — Analytics Dashboard
+   Handles: collapsible sidebar groups, the date range control (switches all
+   period data), KPI count-up with deltas, sessions line chart, traffic sources
+   donut, top pages / countries tables, devices, goals, the live realtime panel,
+   and keeping sticky offsets in line with the demo banner's real height.
    Theme: ../scripts/theme.js · Language: ../scripts/i18n.js · Drawer: ../scripts/drawer.js */
 
 (function () {
@@ -45,7 +46,7 @@
   });
 
   /* ── KPI cards (step 2) ───────────────────────────────────
-     Fictional data for yourclient.net (a Cairo dental clinic).
+     Fictional data for smileclinic.example (a Cairo dental clinic).
      delta = % change vs the previous period of the same length.
      Bounce rate is "lower is better", so a drop is shown as good. */
   const KPI_DATA = {
@@ -502,5 +503,563 @@
       );
       chartIO.observe(chartBox);
     }
+  }
+
+  /* ── Traffic sources — SVG donut + bar list (step 4) ──────
+     Sessions by channel; each period sums to the Sessions KPI
+     (30 days: 6,173 · 7 days: 1,486). */
+  const SOURCES = {
+    30: { organic: 2692, direct: 1518, social: 1247, referral: 716 },
+    7: { organic: 641, direct: 372, social: 307, referral: 166 },
+  };
+  const SOURCE_META = [
+    { key: "organic", label: "Organic search", detail: "Google", color: "var(--ga-primary)" },
+    { key: "direct", label: "Direct", detail: "Typed URL or bookmark", color: "var(--ga-chart-2)" },
+    { key: "social", label: "Social", detail: "Facebook · Instagram", color: "var(--ga-chart-3)" },
+    { key: "referral", label: "Referral", detail: "Partner & directory sites", color: "var(--ga-live)" },
+  ];
+
+  const donutBox = document.querySelector("[data-donut]");
+  const sourceList = document.querySelector("[data-sources]");
+
+  if (donutBox && sourceList) {
+    const donutValue = donutBox.querySelector("[data-donut-value]");
+    const donutLabel = donutBox.querySelector("[data-donut-label]");
+    const sourcesSub = document.querySelector("[data-sources-sub]");
+    const SIZE = 200;
+    const STROKE = 26;
+    const R = (SIZE - STROKE) / 2;
+    const CIRC = 2 * Math.PI * R;
+    const GAP = 2.5; /* px of space between segments */
+    let segments = [];
+    let rows = [];
+    let totals = null;
+    let focusKey = null;
+
+    const sum = function (obj) {
+      return Object.keys(obj).reduce(function (a, k) {
+        return a + obj[k];
+      }, 0);
+    };
+
+    const pct = function (v, total) {
+      return ((v / total) * 100).toFixed(1) + "%";
+    };
+
+    const setCenter = function (key) {
+      if (!totals) return;
+      if (key) {
+        donutValue.textContent = Math.round(totals.data[key]).toLocaleString("en-US");
+        donutLabel.textContent = t("src." + key, SOURCE_META.find(function (m) { return m.key === key; }).label);
+      } else {
+        donutValue.textContent = totals.total.toLocaleString("en-US");
+        donutLabel.textContent = t("src.total", "Total sessions");
+      }
+    };
+
+    const highlight = function (key) {
+      focusKey = key;
+      segments.forEach(function (s) {
+        s.node.classList.toggle("is-dim", key !== null && s.key !== key);
+        s.node.classList.toggle("is-active", s.key === key);
+      });
+      rows.forEach(function (r) {
+        r.classList.toggle("is-dim", key !== null && r.dataset.source !== key);
+        r.classList.toggle("is-active", r.dataset.source === key);
+      });
+      setCenter(key);
+    };
+
+    const drawSources = function (animate) {
+      const range = currentRange();
+      const data = SOURCES[range];
+      const total = sum(data);
+      totals = { data: data, total: total };
+
+      /* Donut */
+      const svg = document.createElementNS(SVG_NS, "svg");
+      svg.setAttribute("viewBox", "0 0 " + SIZE + " " + SIZE);
+      svg.setAttribute("class", "ga-donut-svg");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("focusable", "false");
+
+      const track = document.createElementNS(SVG_NS, "circle");
+      track.setAttribute("cx", SIZE / 2);
+      track.setAttribute("cy", SIZE / 2);
+      track.setAttribute("r", R);
+      track.setAttribute("class", "ga-donut-track");
+      svg.appendChild(track);
+
+      segments = [];
+      let offset = 0;
+      SOURCE_META.forEach(function (meta) {
+        const len = (data[meta.key] / total) * CIRC;
+        const c = document.createElementNS(SVG_NS, "circle");
+        c.setAttribute("cx", SIZE / 2);
+        c.setAttribute("cy", SIZE / 2);
+        c.setAttribute("r", R);
+        c.setAttribute("class", "ga-donut-seg");
+        c.style.stroke = meta.color;
+        c.setAttribute("stroke-dasharray", Math.max(len - GAP, 0.1) + " " + CIRC);
+        c.setAttribute("stroke-dashoffset", String(-offset));
+        c.dataset.source = meta.key;
+        c.addEventListener("pointerenter", function () { highlight(meta.key); });
+        c.addEventListener("pointerdown", function () { highlight(meta.key); });
+        svg.appendChild(c);
+        segments.push({ key: meta.key, node: c, len: len });
+        offset += len;
+      });
+
+      const old = donutBox.querySelector("svg");
+      if (old) old.remove();
+      donutBox.insertBefore(svg, donutBox.firstChild);
+
+      /* Sweep in: each segment grows from 0 to its length */
+      if (animate && !reduceMotion) {
+        const start = performance.now();
+        const duration = 1000;
+        const tick = function (now) {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          let drawn = 0;
+          segments.forEach(function (s) {
+            const visible = Math.max(0, Math.min(s.len, CIRC * eased - drawn));
+            s.node.setAttribute("stroke-dasharray", Math.max(visible - GAP, 0.1) + " " + CIRC);
+            s.node.setAttribute("stroke-dashoffset", String(-drawn));
+            drawn += s.len;
+          });
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        segments.forEach(function (s) {
+          s.node.setAttribute("stroke-dasharray", "0.1 " + CIRC);
+        });
+        requestAnimationFrame(tick);
+      }
+
+      /* Bar list */
+      sourceList.innerHTML = "";
+      rows = [];
+      const max = Math.max.apply(null, SOURCE_META.map(function (m) { return data[m.key]; }));
+      SOURCE_META.forEach(function (meta) {
+        const value = data[meta.key];
+        const li = document.createElement("li");
+        li.className = "ga-source";
+        li.dataset.source = meta.key;
+        li.tabIndex = 0;
+        li.style.setProperty("--src-color", meta.color);
+        li.innerHTML =
+          '<span class="ga-source-dot" aria-hidden="true"></span>' +
+          '<span class="ga-source-name">' + t("src." + meta.key, meta.label) +
+          '<small>' + t("src." + meta.key + ".d", meta.detail) + "</small></span>" +
+          '<span class="ga-source-nums" dir="ltr"><b>' + value.toLocaleString("en-US") + "</b> " + pct(value, total) + "</span>" +
+          '<span class="ga-source-bar" aria-hidden="true"><span></span></span>';
+        const fill = li.querySelector(".ga-source-bar span");
+        fill.style.width = animate && !reduceMotion ? "0%" : (value / max) * 100 + "%";
+        li.addEventListener("pointerenter", function () { highlight(meta.key); });
+        li.addEventListener("focus", function () { highlight(meta.key); });
+        sourceList.appendChild(li);
+        rows.push(li);
+        if (animate && !reduceMotion) {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              fill.style.width = (value / max) * 100 + "%";
+            });
+          });
+        }
+      });
+
+      /* Text + accessible summary */
+      sourcesSub.textContent = range === "7"
+        ? t("src.sub7", "Sessions by channel · last 7 days")
+        : t("src.sub30", "Sessions by channel · last 30 days");
+      donutBox.setAttribute(
+        "aria-label",
+        t("src.summary", "Traffic sources:") + " " +
+          SOURCE_META.map(function (m) {
+            return t("src." + m.key, m.label) + " " + pct(data[m.key], total);
+          }).join(", "),
+      );
+
+      highlight(focusKey);
+    };
+
+    /* Clear the highlight when the pointer or focus leaves the panel */
+    const panel = donutBox.closest(".ga-sources-panel");
+    panel.addEventListener("pointerleave", function () { highlight(null); });
+    panel.addEventListener("focusout", function (e) {
+      if (!panel.contains(e.relatedTarget)) highlight(null);
+    });
+
+    rangeButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        drawSources(true);
+      });
+    });
+    document.addEventListener("nc:langchange", function () {
+      drawSources(false);
+    });
+
+    drawSources(false);
+    if ("IntersectionObserver" in globalThis && !reduceMotion) {
+      const srcIO = new IntersectionObserver(
+        function (entries) {
+          if (entries[0].isIntersecting) {
+            drawSources(true);
+            srcIO.disconnect();
+          }
+        },
+        { threshold: 0.3 },
+      );
+      srcIO.observe(donutBox);
+    }
+  }
+
+  /* ── Top pages + top countries tables (step 5) ────────────
+     Countries sum to the Users KPI (30 days: 4,286 · 7 days: 1,047).
+     time = average seconds on page. */
+  const PAGES = {
+    30: [
+      { key: "home", path: "/", title: "Home", views: 4812, time: 102 },
+      { key: "whitening", path: "/services/teeth-whitening", title: "Teeth whitening", views: 2163, time: 156 },
+      { key: "book", path: "/book", title: "Book an appointment", views: 1874, time: 78 },
+      { key: "aligners", path: "/services/clear-aligners", title: "Clear aligners", views: 1409, time: 184 },
+      { key: "prices", path: "/prices", title: "Prices", views: 1236, time: 131 },
+      { key: "about", path: "/about", title: "Meet the dentists", views: 788, time: 87 },
+    ],
+    7: [
+      { key: "home", path: "/", title: "Home", views: 1163, time: 98 },
+      { key: "whitening", path: "/services/teeth-whitening", title: "Teeth whitening", views: 538, time: 149 },
+      { key: "book", path: "/book", title: "Book an appointment", views: 471, time: 81 },
+      { key: "aligners", path: "/services/clear-aligners", title: "Clear aligners", views: 327, time: 191 },
+      { key: "prices", path: "/prices", title: "Prices", views: 302, time: 126 },
+      { key: "about", path: "/about", title: "Meet the dentists", views: 186, time: 92 },
+    ],
+  };
+  const COUNTRIES = {
+    30: { EG: 3512, SA: 287, GB: 148, DE: 96, US: 81, other: 162 },
+    7: { EG: 861, SA: 70, GB: 34, DE: 23, US: 19, other: 40 },
+  };
+  const COUNTRY_NAMES = {
+    EG: "Egypt", SA: "Saudi Arabia", GB: "United Kingdom", DE: "Germany", US: "United States", other: "Other countries",
+  };
+
+  /* Small SVG flags — flag emojis do not render on Windows */
+  const FLAGS = {
+    EG: '<rect width="21" height="5" fill="#ce1126"/><rect y="4.67" width="21" height="4.67" fill="#fff"/><rect y="9.33" width="21" height="4.67" fill="#000"/><rect x="9.3" y="5.6" width="2.4" height="2.8" rx="0.6" fill="#c09300"/>',
+    SA: '<rect width="21" height="14" fill="#006c35"/><rect x="5" y="5" width="11" height="1.2" rx="0.6" fill="#fff"/><rect x="6" y="9" width="9" height="1" rx="0.5" fill="#fff"/>',
+    GB: '<rect width="21" height="14" fill="#012169"/><path d="M0 0L21 14M21 0L0 14" stroke="#fff" stroke-width="2.8"/><path d="M0 0L21 14M21 0L0 14" stroke="#c8102e" stroke-width="1"/><path d="M10.5 0V14M0 7H21" stroke="#fff" stroke-width="4.2"/><path d="M10.5 0V14M0 7H21" stroke="#c8102e" stroke-width="2.4"/>',
+    DE: '<rect width="21" height="4.67" fill="#000"/><rect y="4.67" width="21" height="4.67" fill="#dd0000"/><rect y="9.33" width="21" height="4.67" fill="#ffce00"/>',
+    US: '<rect width="21" height="14" fill="#fff"/><path d="M0 1h21M0 3.15h21M0 5.3h21M0 7.45h21M0 9.6h21M0 11.75h21M0 13.9h21" stroke="#b22234" stroke-width="1.08"/><rect width="9" height="7.5" fill="#3c3b6e"/>',
+    other: '<circle cx="10.5" cy="7" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4.3 7h12.4M10.5 0.8c2 1.8 2.8 4 2.8 6.2s-0.8 4.4-2.8 6.2c-2-1.8-2.8-4-2.8-6.2s0.8-4.4 2.8-6.2z" fill="none" stroke="currentColor" stroke-width="1.1"/>',
+  };
+
+  const pagesBody = document.querySelector("[data-pages]");
+  const countriesBody = document.querySelector("[data-countries]");
+
+  if (pagesBody && countriesBody) {
+    const pagesSub = document.querySelector("[data-pages-sub]");
+    const countriesSub = document.querySelector("[data-countries-sub]");
+
+    const fmtTime = function (secs) {
+      return Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2, "0");
+    };
+
+    const flag = function (code) {
+      return (
+        '<svg class="ga-flag' + (code === "other" ? " ga-flag-other" : "") +
+        '" width="21" height="14" viewBox="0 0 21 14" aria-hidden="true" focusable="false">' +
+        FLAGS[code] + "</svg>"
+      );
+    };
+
+    /* Rows fade in one after another; bars fill afterwards */
+    const enter = function (rows, animate) {
+      rows.forEach(function (row, i) {
+        row.style.setProperty("--row-i", i);
+        if (animate && !reduceMotion) {
+          row.classList.add("is-entering");
+          row.addEventListener("animationend", function () {
+            row.classList.remove("is-entering");
+          }, { once: true });
+        }
+      });
+    };
+
+    const renderTables = function (animate) {
+      const range = currentRange();
+
+      /* Top pages */
+      pagesBody.innerHTML = "";
+      PAGES[range].forEach(function (p) {
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+          '<th scope="row"><span class="ga-pg-name">' + t("pg." + p.key, p.title) + "</span>" +
+          '<span class="ga-page-path" dir="ltr" title="' + p.path + '">' + p.path + "</span></th>" +
+          '<td class="ga-num" dir="ltr">' + p.views.toLocaleString("en-US") + "</td>" +
+          '<td class="ga-num ga-col-time" dir="ltr">' + fmtTime(p.time) + "</td>";
+        pagesBody.appendChild(tr);
+      });
+      enter(pagesBody.querySelectorAll("tr"), animate);
+      pagesSub.textContent = range === "7"
+        ? t("pg.sub7", "By views · last 7 days")
+        : t("pg.sub30", "By views · last 30 days");
+
+      /* Top countries */
+      const data = COUNTRIES[range];
+      const codes = Object.keys(data);
+      const total = codes.reduce(function (a, c) { return a + data[c]; }, 0);
+      const max = Math.max.apply(null, codes.map(function (c) { return data[c]; }));
+      countriesBody.innerHTML = "";
+      codes.forEach(function (code) {
+        const share = (data[code] / total) * 100;
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+          '<th scope="row"><span class="ga-country">' + flag(code) +
+          '<span class="ga-country-name" title="' + t("ct." + code, COUNTRY_NAMES[code]) + '">' + t("ct." + code, COUNTRY_NAMES[code]) + "</span></span>" +
+          '<span class="ga-bar" aria-hidden="true"><span></span></span></th>' +
+          '<td class="ga-num" dir="ltr"><b>' + data[code].toLocaleString("en-US") + "</b>" +
+          '<small>' + share.toFixed(1) + "%</small></td>";
+        const fill = tr.querySelector(".ga-bar span");
+        const target = (data[code] / max) * 100 + "%";
+        if (animate && !reduceMotion) {
+          fill.style.width = "0%";
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              fill.style.width = target;
+            });
+          });
+        } else {
+          fill.style.width = target;
+        }
+        countriesBody.appendChild(tr);
+      });
+      enter(countriesBody.querySelectorAll("tr"), animate);
+      countriesSub.textContent = range === "7"
+        ? t("ct.sub7", "Users by country · last 7 days")
+        : t("ct.sub30", "Users by country · last 30 days");
+    };
+
+    rangeButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        renderTables(true);
+      });
+    });
+    document.addEventListener("nc:langchange", function () {
+      renderTables(false);
+    });
+
+    renderTables(false);
+    if ("IntersectionObserver" in globalThis && !reduceMotion) {
+      const tableIO = new IntersectionObserver(
+        function (entries) {
+          if (entries[0].isIntersecting) {
+            renderTables(true);
+            tableIO.disconnect();
+          }
+        },
+        { threshold: 0.25 },
+      );
+      tableIO.observe(pagesBody.closest(".ga-panel"));
+    }
+  }
+
+  /* ── Device split + goal completions (step 6) ─────────────
+     Devices sum to the Sessions KPI (30 days: 6,173 · 7 days: 1,486).
+     Goals: delta = % change vs the previous period. */
+  const DEVICES = {
+    30: { mobile: 4197, desktop: 1605, tablet: 371 },
+    7: { mobile: 1025, desktop: 379, tablet: 82 },
+  };
+  const GOALS = {
+    30: [
+      { key: "form", label: "Booking form submits", value: 64, delta: 18.5 },
+      { key: "whatsapp", label: "WhatsApp clicks", value: 213, delta: 27.5 },
+      { key: "phone", label: "Phone clicks", value: 97, delta: -4.0 },
+    ],
+    7: [
+      { key: "form", label: "Booking form submits", value: 17, delta: 13.3 },
+      { key: "whatsapp", label: "WhatsApp clicks", value: 55, delta: 10.0 },
+      { key: "phone", label: "Phone clicks", value: 22, delta: -8.3 },
+    ],
+  };
+
+  const deviceRows = document.querySelectorAll("[data-device]");
+  const goalsBody = document.querySelector("[data-goals]");
+
+  if (deviceRows.length && goalsBody) {
+    const devicesSub = document.querySelector("[data-devices-sub]");
+    const goalsSub = document.querySelector("[data-goals-sub]");
+    const goalsTotal = document.querySelector("[data-goals-total]");
+
+    const growBar = function (fill, target, animate) {
+      if (animate && !reduceMotion) {
+        fill.style.width = "0%";
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            fill.style.width = target;
+          });
+        });
+      } else {
+        fill.style.width = target;
+      }
+    };
+
+    const renderSmallPanels = function (animate) {
+      const range = currentRange();
+
+      /* Devices */
+      const dev = DEVICES[range];
+      const total = dev.mobile + dev.desktop + dev.tablet;
+      deviceRows.forEach(function (row) {
+        const key = row.dataset.device;
+        row.querySelector("[data-device-value]").textContent = dev[key].toLocaleString("en-US");
+        row.querySelector("[data-device-share]").textContent = ((dev[key] / total) * 100).toFixed(1) + "%";
+        growBar(row.querySelector("[data-device-bar]"), (dev[key] / total) * 100 + "%", animate);
+      });
+      devicesSub.textContent = range === "7"
+        ? t("dv.sub7", "Sessions by device · last 7 days")
+        : t("dv.sub30", "Sessions by device · last 30 days");
+
+      /* Goals */
+      goalsBody.innerHTML = "";
+      let sumGoals = 0;
+      GOALS[range].forEach(function (g) {
+        sumGoals += g.value;
+        const up = g.delta >= 0;
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+          '<th scope="row"><span class="ga-goal ga-goal-' + g.key + '"><span class="ga-goal-dot" aria-hidden="true"></span>' +
+          t("gl." + g.key, g.label) + "</span></th>" +
+          '<td class="ga-num" dir="ltr"><b>' + g.value.toLocaleString("en-US") + "</b></td>" +
+          '<td class="ga-num" dir="ltr"><span class="ga-kpi-delta ' + (up ? "is-good" : "is-bad") + '">' +
+          (up ? ARROW_UP : ARROW_DOWN) + Math.abs(g.delta).toFixed(1) + "%</span></td>";
+        goalsBody.appendChild(tr);
+      });
+      goalsTotal.textContent = sumGoals.toLocaleString("en-US");
+      goalsSub.textContent = range === "7"
+        ? t("gl.sub7", "Actions visitors took · last 7 days")
+        : t("gl.sub30", "Actions visitors took · last 30 days");
+    };
+
+    rangeButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        renderSmallPanels(true);
+      });
+    });
+    document.addEventListener("nc:langchange", function () {
+      renderSmallPanels(false);
+    });
+
+    renderSmallPanels(false);
+    if ("IntersectionObserver" in globalThis && !reduceMotion) {
+      const smallIO = new IntersectionObserver(
+        function (entries) {
+          if (entries[0].isIntersecting) {
+            renderSmallPanels(true);
+            smallIO.disconnect();
+          }
+        },
+        { threshold: 0.3 },
+      );
+      smallIO.observe(deviceRows[0].closest(".ga-panel"));
+    }
+  }
+
+  /* ── Realtime (step 6) ────────────────────────────────────
+     A live-feeling simulation: the active-user count drifts every
+     2–3 s and a new per-minute bar slides in about every 5 s.
+     Pauses while the browser tab is hidden. */
+  const rtCount = document.querySelector("[data-rt-count]");
+  const rtBars = document.querySelector("[data-rt-bars]");
+  const rtPages = document.querySelector("[data-rt-pages]");
+
+  if (rtCount && rtBars && rtPages) {
+    const RT_PAGES = [
+      { key: "home", path: "/", title: "Home", weight: 0.38 },
+      { key: "book", path: "/book", title: "Book an appointment", weight: 0.26 },
+      { key: "whitening", path: "/services/teeth-whitening", title: "Teeth whitening", weight: 0.2 },
+    ];
+    let active = 24;
+    let minutes = [17, 19, 18, 21, 23, 20, 18, 22, 25, 24, 21, 19, 22, 26, 27, 24, 22, 25, 28, 26,
+      23, 21, 24, 27, 29, 26, 24, 22, 25, 24];
+    let countTimer = null;
+    let barTimer = null;
+
+    /* Small seeded-looking drift so the number never jumps wildly */
+    const drift = function (value, min, max, step) {
+      const change = Math.round((Math.random() * 2 - 1) * step);
+      return Math.min(max, Math.max(min, value + change));
+    };
+
+    const renderBars = function () {
+      const max = Math.max.apply(null, minutes);
+      rtBars.innerHTML = "";
+      minutes.forEach(function (m, i) {
+        const bar = document.createElement("span");
+        bar.className = "ga-rt-bar" + (i === minutes.length - 1 ? " is-now" : "");
+        bar.style.height = Math.max(8, (m / max) * 100) + "%";
+        rtBars.appendChild(bar);
+      });
+    };
+
+    const renderPages = function () {
+      rtPages.innerHTML = "";
+      let left = active;
+      RT_PAGES.forEach(function (p, i) {
+        const n = i === RT_PAGES.length - 1 ? Math.min(left, Math.round(active * p.weight)) : Math.round(active * p.weight);
+        left -= n;
+        const li = document.createElement("li");
+        li.innerHTML =
+          '<span class="ga-rt-page"><span>' + t("pg." + p.key, p.title) + '</span><small dir="ltr" title="' + p.path + '">' + p.path + "</small></span>" +
+          '<b dir="ltr">' + n + "</b>";
+        rtPages.appendChild(li);
+      });
+    };
+
+    const renderCount = function (pulse) {
+      rtCount.textContent = String(active);
+      if (pulse && !reduceMotion) {
+        rtCount.classList.remove("is-bump");
+        void rtCount.offsetWidth; /* restart the CSS animation */
+        rtCount.classList.add("is-bump");
+      }
+    };
+
+    const tickCount = function () {
+      active = drift(active, 14, 38, 3);
+      renderCount(true);
+      renderPages();
+      countTimer = globalThis.setTimeout(tickCount, 2000 + Math.random() * 1000);
+    };
+
+    const tickBars = function () {
+      minutes = minutes.slice(1).concat([drift(active, 12, 40, 2)]);
+      renderBars();
+      barTimer = globalThis.setTimeout(tickBars, 5000);
+    };
+
+    const start = function () {
+      if (countTimer || barTimer) return;
+      countTimer = globalThis.setTimeout(tickCount, 2500);
+      barTimer = globalThis.setTimeout(tickBars, 5000);
+    };
+
+    const stop = function () {
+      clearTimeout(countTimer);
+      clearTimeout(barTimer);
+      countTimer = null;
+      barTimer = null;
+    };
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop();
+      else start();
+    });
+    document.addEventListener("nc:langchange", renderPages);
+
+    renderCount(false);
+    renderBars();
+    renderPages();
+    start();
   }
 })();

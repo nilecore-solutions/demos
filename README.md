@@ -20,12 +20,12 @@ Most freelancers and small agencies show no demos at all, only claims and stock 
 
 | #   | Demo                                                | Service / Package                            | Price                | Status                               |
 | --- | --------------------------------------------------- | -------------------------------------------- | -------------------- | ------------------------------------ |
-| 01  | [Analytics Dashboard](analytics-dashboard/)         | Included in Business & Professional packages | Custom quote         | 🔜 Coming soon                       |
-| 02  | [E-Commerce Store](ecommerce-store/)                | E-Commerce add-on (20 items)                 | +EGP 35,000          | 🔜 Coming soon                       |
-| 03  | [SEO Dashboard](seo-dashboard/)                     | SEO Keyword Research add-on                  | EGP 5,000            | 🔜 Coming soon                       |
-| 04  | [WhatsApp Business](whatsapp-business/)             | WhatsApp Business setup                      | EGP 1,500            | 🔜 Coming soon                       |
-| 05  | [Google Business Profile](google-business-profile/) | Google Business Profile setup                | EGP 2,000            | 🔜 Coming soon                       |
-| 06  | [Business Website](business-website/)               | Business package (5 pages)                   | EGP 45,000           | ✅ Live                               |
+| 01  | [Analytics Dashboard](analytics-dashboard/)         | Included in Business & Professional packages | Custom quote         | ✅ Live                               |
+| 02  | [E-Commerce Store](ecommerce-store/)                | E-Commerce add-on (20 items)                 | Price on request     | 🔜 Coming soon                       |
+| 03  | [SEO Dashboard](seo-dashboard/)                     | SEO Keyword Research add-on                  | Price on request     | 🔜 Coming soon                       |
+| 04  | [WhatsApp Business](whatsapp-business/)             | WhatsApp Business setup                      | Price on request     | 🔜 Coming soon                       |
+| 05  | [Google Business Profile](google-business-profile/) | Google Business Profile setup                | Price on request     | 🔜 Coming soon                       |
+| 06  | [Business Website](business-website/)               | Business package (5 pages)                   | From EGP 18,000      | ✅ Live                               |
 | 07  | [Web App Dashboard](web-app-dashboard/)             | Custom web application                       | Quoted per project   | 🔜 Coming soon                       |
 | 08  | [API Documentation](api-documentation/)             | REST API development                         | Quoted per project   | 🔜 Coming soon                       |
 
@@ -35,15 +35,15 @@ Each new demo replaces its "Coming soon" placeholder in [the gallery](index.html
 
 ## Website packages
 
-| Package      | Price      | Founding-client price |
-| ------------ | ---------- | --------------------- |
-| Launch       | EGP 22,000 | EGP 15,500            |
-| Business     | EGP 45,000 | EGP 31,500            |
-| Professional | EGP 85,000 | EGP 59,500            |
+| Package      | Starting price  |
+| ------------ | --------------- |
+| Launch       | From EGP 9,000  |
+| Business     | From EGP 18,000 |
+| Professional | From EGP 35,000 |
 
-**Founding Client Offer:** the first 3 clients get 30% off in exchange for a testimonial and review.
+Special offer for our first clients — ask us about it when you request the price list.
 
-Add-ons, consultation services and bundles are listed with their prices on [nilecore.net](https://nilecore.net).
+What each package, add-on, consultation service and bundle includes is on [nilecore.net](https://nilecore.net), where you can request the full price list.
 
 ---
 
@@ -92,7 +92,7 @@ demos/
     app.js                        ← nav scroll, slider, FAQ, form validation, animations
     i18n-ar.js                    ← Arabic dictionary
 
-  analytics-dashboard/            ← Demo 01 (in progress — page shell)
+  analytics-dashboard/            ← Demo 01 ✅ Live — analytics for a fictional Cairo dental clinic (EN / AR)
   ecommerce-store/                ← Demo 02 (redirect stub)
   seo-dashboard/                  ← Demo 03 (redirect stub)
   whatsapp-business/              ← Demo 04 (redirect stub)
@@ -116,7 +116,7 @@ Fonts (Google Fonts): **Space Grotesk** for headings, **DM Sans** for body text,
 ## Standards every demo meets
 
 - Separate HTML, CSS and JS files, with no inline styles or scripts
-- The NileCore demo banner at the top of every page: _"Demo by NileCore Solutions · Senior-Led · Worldwide Delivery · nilecore.net"_
+- The NileCore demo banner at the top of every page: _"Demo by NileCore Solutions · Senior-Led · Worldwide Delivery · All data in this demo is fictional · nilecore.net"_
 - The NileCore palette (Void Black, Carbon, Nile Electric, Pharaoh Gold, Frost White, Slate) through CSS custom properties
 - Light and dark mode, switched by `theme.js` and saved in `localStorage`
 - Mobile responsive, tested at 375 px, 768 px and 1280 px

@@ -1,4 +1,4 @@
-/* Demo 01 — Analytics Dashboard (step 1: page shell)
+/* Demo 01 — Analytics Dashboard
    Extends ../styles/base.css (fonts, reset, shared tokens, reduced-motion guard)
    ============================================================ */
 
@@ -15,7 +15,6 @@
 
   --ga-panel: #ffffff;
   --ga-border: #e2e8f0;
-  --ga-slot-border: #cbd5e1;
   --ga-sidebar-text: #94a3b8;
   --ga-sidebar-hover: rgba(255, 255, 255, 0.06);
   --ga-sidebar-active-bg: rgba(0, 170, 238, 0.14);
@@ -31,7 +30,6 @@
 
   --ga-panel: #15192a;
   --ga-border: #1e2535;
-  --ga-slot-border: #2a3347;
   --ga-sidebar-text: #64748b;
 }
 
@@ -290,6 +288,7 @@ body {
 
 .ga-site {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
   font-size: var(--text-sm);
@@ -302,6 +301,7 @@ body {
 }
 
 .ga-site-label {
+  white-space: nowrap;
   padding: 1px var(--space-2);
   border-radius: var(--radius-full);
   background: var(--primary-dim);
@@ -371,24 +371,6 @@ body {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-5);
-}
-
-/* Empty slot — dashed outline so it reads clearly as "to be filled" */
-.ga-slot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1.5px dashed var(--ga-slot-border);
-  border-radius: var(--radius-lg);
-  background: var(--ga-panel);
-  transition: var(--transition-theme);
-}
-
-.ga-slot-label {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--text-subtle);
-  letter-spacing: 0.04em;
 }
 
 /* ── KPI cards ───────────────────────────────────────────── */
@@ -766,20 +748,715 @@ html[lang="ar"] .ga-chart-xlabels text {
   color: var(--text-subtle);
 }
 
-.ga-slot-donut {
+/* ── Traffic sources (donut + bar list) ──────────────────── */
+.ga-sources-panel {
   grid-column: span 4;
-  min-height: 320px;
+  container-type: inline-size;
 }
 
-.ga-slot-table {
-  grid-column: span 4;
-  min-height: 280px;
+/* Wide panel (full-width on tablets): donut beside the list */
+.ga-sources-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
-.ga-slot-realtime {
+@container (min-width: 520px) {
+  .ga-sources-body {
+    display: grid;
+    grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .ga-sources-body .ga-donut {
+    width: 100%;
+  }
+}
+
+.ga-donut-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.ga-donut {
+  position: relative;
+  width: min(200px, 70%);
+  aspect-ratio: 1;
+}
+
+.ga-donut-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* start at 12 o'clock */
+  overflow: visible;
+}
+
+.ga-donut-track {
+  fill: none;
+  stroke: var(--ga-border);
+  stroke-width: 26;
+}
+
+.ga-donut-seg {
+  fill: none;
+  stroke-width: 26;
+  cursor: pointer;
+  transition:
+    opacity var(--transition-fast),
+    stroke-width var(--transition-fast);
+}
+
+.ga-donut-seg.is-active {
+  stroke-width: 32;
+}
+
+.ga-donut-seg.is-dim,
+.ga-source.is-dim {
+  opacity: 0.35;
+}
+
+.ga-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.ga-donut-value {
+  font-family: var(--font-mono);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ga-donut-label {
+  max-width: 60%;
+  font-size: var(--text-xs);
+  color: var(--text-subtle);
+  line-height: 1.3;
+}
+
+.ga-sources {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ga-source {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  cursor: default;
+  transition:
+    background var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.ga-source:hover,
+.ga-source.is-active {
+  background: color-mix(in srgb, var(--src-color) 10%, transparent);
+}
+
+.ga-source:focus-visible {
+  outline: 2px solid var(--src-color);
+  outline-offset: 1px;
+}
+
+.ga-source-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--src-color);
+}
+
+.ga-source-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ga-source-name small {
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--text-subtle);
+}
+
+.ga-source-nums {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.ga-source-nums b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ga-source-bar {
+  grid-column: 2 / -1;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--ga-border);
+  overflow: hidden;
+}
+
+.ga-source-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--src-color);
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[lang="ar"] .ga-source-name,
+html[lang="ar"] .ga-donut-label {
+  font-family: var(--font-arabic);
+}
+
+/* ── Tables (top pages, top countries) ───────────────────── */
+.ga-table-panel {
   grid-column: span 4;
-  min-height: 280px;
+  container-type: inline-size;
+}
+
+.ga-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--text-sm);
+}
+
+.ga-table th,
+.ga-table td {
+  padding: var(--space-2) var(--space-2);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.ga-table thead th {
+  padding-top: 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  border-bottom: 1px solid var(--ga-border);
+}
+
+html[lang="ar"] .ga-table thead th {
+  letter-spacing: 0;
+}
+
+.ga-table tbody tr {
+  border-bottom: 1px solid var(--ga-border);
+  transition: background var(--transition-fast);
+}
+
+.ga-table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.ga-table tbody tr:hover {
+  background: color-mix(in srgb, var(--ga-primary) 7%, transparent);
+}
+
+.ga-table tbody th {
+  font-weight: 500;
+  color: var(--text);
+  min-width: 0;
+}
+
+.ga-table .ga-num {
+  width: 5.5rem;
+  text-align: end;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.ga-table thead .ga-num {
+  font-family: var(--font-body);
+  white-space: normal;
+  line-height: 1.3;
+}
+
+/* Number cells are marked dir="ltr", which flips what "end" means inside
+   them; pin them to the outer edge of the table in each direction. */
+html[dir="ltr"] .ga-table .ga-num {
+  text-align: right;
+}
+
+html[dir="rtl"] .ga-table .ga-num {
+  text-align: left;
+}
+
+html[lang="ar"] .ga-table thead .ga-num {
+  font-family: var(--font-arabic);
+}
+
+.ga-table .ga-col-time {
+  width: 4.5rem;
+  color: var(--text-muted);
+}
+
+/* Page cell: title wraps if needed; the path truncates with an ellipsis */
+.ga-pg-name {
+  display: block;
+  line-height: 1.35;
+}
+
+.ga-page-path {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ga-page-path {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-subtle);
+  text-align: start;
+}
+
+html[dir="rtl"] .ga-page-path {
+  text-align: end;
+}
+
+/* Country cell: flag + name + share bar */
+.ga-country {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.ga-flag {
+  flex-shrink: 0;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--ga-border);
+}
+
+.ga-flag-other {
+  box-shadow: none;
+  color: var(--text-subtle);
+}
+
+.ga-country-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ga-bar {
+  display: block;
+  height: 5px;
+  margin-top: 6px;
+  border-radius: var(--radius-full);
+  background: var(--ga-border);
+  overflow: hidden;
+}
+
+.ga-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ga-primary);
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ga-countries-table td small {
+  display: block;
+  font-size: 11px;
+  color: var(--text-subtle);
+}
+
+/* Rows fade in one after another */
+.ga-table tbody tr.is-entering {
+  animation: ga-row-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--row-i, 0) * 70ms);
+}
+
+@keyframes ga-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Narrow panel: drop the time column rather than scroll sideways */
+@container (max-width: 250px) {
+  .ga-table .ga-col-time {
+    display: none;
+  }
+
+  .ga-table .ga-num {
+    width: 4.25rem;
+  }
+}
+
+/* ── Realtime ────────────────────────────────────────────── */
+.ga-realtime-panel {
+  grid-column: span 4;
   scroll-margin-top: calc(var(--ga-banner-h) + var(--ga-topbar-h) + var(--space-4));
+}
+
+.ga-live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-full);
+  background: rgba(34, 197, 94, 0.12);
+  color: #15803d;
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+[data-theme="dark"] .ga-live {
+  color: #4ade80;
+}
+
+/* Pulsing live dot */
+.ga-live-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ga-live);
+}
+
+.ga-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--ga-live);
+  animation: ga-pulse 1.8s ease-out infinite;
+}
+
+@keyframes ga-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+.ga-rt-now {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ga-rt-count {
+  font-family: var(--font-mono);
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.ga-rt-count.is-bump {
+  animation: ga-bump 0.45s ease-out;
+}
+
+@keyframes ga-bump {
+  40% {
+    color: var(--ga-live);
+    transform: translateY(-2px);
+  }
+}
+
+.ga-rt-label {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* Users per minute — newest bar on the right */
+.ga-rt-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 56px;
+  direction: ltr;
+}
+
+.ga-rt-bar {
+  flex: 1;
+  min-width: 0;
+  border-radius: 2px 2px 0 0;
+  background: color-mix(in srgb, var(--ga-primary) 45%, transparent);
+  transition: height 0.4s ease;
+}
+
+.ga-rt-bar.is-now {
+  background: var(--ga-primary);
+  animation: ga-bar-in 0.5s ease-out;
+}
+
+@keyframes ga-bar-in {
+  from {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+.ga-rt-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: calc(var(--space-2) * -1);
+  font-size: 11px;
+  color: var(--text-subtle);
+  direction: ltr;
+}
+
+html[lang="ar"] .ga-rt-axis {
+  font-family: var(--font-arabic);
+}
+
+.ga-rt-heading {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+html[lang="ar"] .ga-rt-heading {
+  letter-spacing: 0;
+}
+
+.ga-rt-pages {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.ga-rt-pages li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--ga-border);
+  font-size: var(--text-sm);
+}
+
+.ga-rt-page {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ga-rt-page small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-subtle);
+}
+
+.ga-rt-pages b {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+/* ── Devices ─────────────────────────────────────────────── */
+.ga-devices-panel,
+.ga-goals-panel {
+  grid-column: span 6;
+}
+
+.ga-devices {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ga-device {
+  --dev-color: var(--ga-primary);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.ga-device-desktop {
+  --dev-color: var(--ga-chart-3);
+}
+
+.ga-device-tablet {
+  --dev-color: var(--ga-chart-2);
+}
+
+.ga-device-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  color: var(--dev-color);
+  background: color-mix(in srgb, var(--dev-color) 14%, transparent);
+}
+
+.ga-device-name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.ga-device-nums {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.ga-device-nums b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ga-device-bar {
+  grid-column: 2 / -1;
+  height: 8px;
+  margin-top: 0;
+}
+
+.ga-device-bar span {
+  background: var(--dev-color);
+}
+
+/* ── Goals ───────────────────────────────────────────────── */
+.ga-goals-total {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.ga-goals-total b {
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  color: var(--text);
+}
+
+/* Headings stay on one line in wide panels; in narrow ones "Completions"
+   breaks at its soft hyphen, and "Goal" is never split. */
+.ga-goals-table .ga-num {
+  width: 7.5rem;
+}
+
+.ga-goals-table thead .ga-num {
+  white-space: nowrap;
+}
+
+.ga-goals-table thead th:first-child {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.ga-goal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ga-goal-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ga-primary);
+}
+
+.ga-goal-whatsapp .ga-goal-dot {
+  background: #25d366;
+}
+
+.ga-goal-phone .ga-goal-dot {
+  background: var(--ga-chart-2);
+}
+
+.ga-goals-table .ga-kpi-delta {
+  justify-content: flex-end;
+}
+
+@container (max-width: 360px) {
+  .ga-goals-table .ga-num {
+    width: 6.5rem;
+  }
+
+  .ga-goals-table thead .ga-num {
+    white-space: normal;
+  }
+}
+
+/* Narrow phones: tighter cells, smaller text and no dot so "WhatsApp"
+   fits beside the numbers */
+@container (max-width: 300px) {
+  .ga-goals-table thead th,
+  .ga-goals-table thead .ga-num {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+  }
+
+  .ga-goals-table th,
+  .ga-goals-table td {
+    padding-inline: 4px;
+  }
+
+  .ga-goals-table tbody th {
+    font-size: var(--text-xs);
+  }
+
+  .ga-goal-dot {
+    display: none;
+  }
+
+  .ga-goals-table .ga-num {
+    width: 3.75rem;
+  }
+
+  .ga-goals-table .ga-kpi-delta {
+    gap: 1px;
+    padding-inline: 3px;
+    font-size: 10px;
+  }
+}
+
+.ga-goals-panel {
+  container-type: inline-size;
+}
+
+html[lang="ar"] .ga-device-name,
+html[lang="ar"] .ga-goal {
+  font-family: var(--font-arabic);
 }
 
 /* ── Footer credit ───────────────────────────────────────── */
@@ -857,34 +1534,6 @@ html[lang="ar"] .ga-chart-xlabels text {
   margin-bottom: var(--space-2);
 }
 
-/* ── Slots: Demo 06 card feel (soft shadow, spring lift) ─── */
-.ga-slot {
-  box-shadow: var(--shadow-sm);
-  transition:
-    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow var(--transition-base),
-    border-color var(--transition-base),
-    background-color 0.3s ease,
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ga-slot:hover {
-  border-color: var(--ga-primary);
-  box-shadow: var(--shadow-md);
-}
-
-.ga-slot.nc-animate {
-  transition:
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow var(--transition-base),
-    border-color var(--transition-base);
-}
-
-.ga-slot.nc-animate.is-visible:hover {
-  transform: translateY(-3px);
-}
-
 /* ── RTL ─────────────────────────────────────────────────── */
 [dir="rtl"] .ga-nav-link.is-active {
   box-shadow: inset -3px 0 0 var(--ga-primary);
@@ -899,10 +1548,6 @@ html[lang="ar"] .ga-sidebar-settings-title {
   letter-spacing: 0;
 }
 
-html[lang="ar"] .ga-slot-label {
-  font-family: var(--font-arabic);
-}
-
 /* Language toggle on the dark drawer */
 .ga-sidebar-setting .lang-toggle {
   color: var(--frost-white);
@@ -912,16 +1557,15 @@ html[lang="ar"] .ga-slot-label {
 /* ── Responsive ──────────────────────────────────────────── */
 @media (max-width: 1200px) {
   .ga-chart-panel,
-  .ga-slot-donut {
+  .ga-sources-panel {
     grid-column: 1 / -1;
   }
 
-  .ga-slot-table,
-  .ga-slot-realtime {
+  .ga-table-panel {
     grid-column: span 6;
   }
 
-  .ga-slot-realtime {
+  .ga-realtime-panel {
     grid-column: 1 / -1;
   }
 }
@@ -994,9 +1638,11 @@ html[lang="ar"] .ga-slot-label {
   }
 
   .ga-chart-panel,
-  .ga-slot-donut,
-  .ga-slot-table,
-  .ga-slot-realtime {
+  .ga-sources-panel,
+  .ga-table-panel,
+  .ga-realtime-panel,
+  .ga-devices-panel,
+  .ga-goals-panel {
     grid-column: 1 / -1;
   }
 
@@ -1029,6 +1675,24 @@ html[lang="ar"] .ga-slot-label {
 
 /* ── Reduced motion ──────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+  .ga-live-dot::after,
+  .ga-rt-count.is-bump,
+  .ga-rt-bar.is-now {
+    animation: none;
+  }
+
+  .ga-rt-bar {
+    transition: none;
+  }
+
+  .ga-table tbody tr.is-entering {
+    animation: none;
+  }
+
+  .ga-bar span,
+  .ga-donut-seg,
+  .ga-source,
+  .ga-source-bar span,
   .ga-panel,
   .ga-kpi,
   .ga-export,
@@ -1036,7 +1700,6 @@ html[lang="ar"] .ga-slot-label {
   body,
   .ga-sidebar,
   .ga-topbar,
-  .ga-slot,
   .ga-chevron {
     transition: none;
   }

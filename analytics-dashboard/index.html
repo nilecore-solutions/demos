@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title data-i18n="meta.title">Overview — yourclient.net Analytics · NileCore Demo</title>
+    <title data-i18n="meta.title">Overview — smileclinic.example Analytics · NileCore Demo</title>
     <meta
       name="description"
       data-i18n-attr="content:meta.desc"
@@ -26,7 +26,7 @@
   <body>
     <!-- ── Standard NileCore demo banner ─────────────────────── -->
     <div class="demo-banner" lang="en" dir="ltr">
-      Demo by NileCore Solutions &middot; Senior-Led &middot; Worldwide Delivery &middot;
+      Demo by NileCore Solutions &middot; Senior-Led &middot; Worldwide Delivery &middot; All data in this demo is fictional &middot;
       <a href="https://nilecore.net" target="_blank" rel="noopener noreferrer">nilecore.net</a>
       <span class="demo-banner-sep" aria-hidden="true">|</span>
       <a href="../index.html">&#8592; All demos</a>
@@ -152,7 +152,7 @@
           <div class="ga-topbar-title">
             <h1 class="ga-page-title" data-i18n="nav.overview">Overview</h1>
             <p class="ga-site">
-              <span class="ga-site-name" lang="en" dir="ltr">yourclient.net</span>
+              <span class="ga-site-name" lang="en" dir="ltr">smileclinic.example</span>
               <span class="ga-site-label" data-i18n="top.label">Dental clinic</span>
             </p>
           </div>
@@ -245,19 +245,134 @@
             </div>
             <p class="ga-chart-hint" data-i18n="chart.hint">Hover, tap or use the arrow keys to see each day.</p>
           </section>
-          <section class="ga-slot ga-slot-donut" data-reveal data-i18n-attr="aria-label:slot.donut" aria-label="Donut chart placeholder">
-            <span class="ga-slot-label" data-i18n="slot.donut">Donut slot</span>
+          <!-- ── Traffic sources: SVG donut + bar list drawn by app.js (step 4) ── -->
+          <section class="ga-panel ga-sources-panel" id="sources" data-reveal data-i18n-attr="aria-label:src.title" aria-label="Traffic sources">
+            <header class="ga-panel-head">
+              <div>
+                <h2 class="ga-panel-title" data-i18n="src.title">Traffic sources</h2>
+                <p class="ga-panel-sub" data-sources-sub></p>
+              </div>
+            </header>
+            <div class="ga-sources-body">
+            <div class="ga-donut-wrap">
+              <div class="ga-donut" data-donut role="img">
+                <div class="ga-donut-center" aria-hidden="true">
+                  <span class="ga-donut-value" dir="ltr" data-donut-value></span>
+                  <span class="ga-donut-label" data-donut-label></span>
+                </div>
+              </div>
+            </div>
+            <ul class="ga-sources" data-sources></ul>
+            </div>
           </section>
 
           <!-- Two tables + realtime -->
-          <section class="ga-slot ga-slot-table" data-reveal data-i18n-attr="aria-label:slot.table1" aria-label="Table placeholder 1">
-            <span class="ga-slot-label"><span data-i18n="slot.table">Table slot</span> <span dir="ltr">1</span></span>
+          <!-- ── Top pages table (step 5) ── -->
+          <section class="ga-panel ga-table-panel" id="pages" data-reveal data-i18n-attr="aria-label:pg.title" aria-label="Top pages">
+            <header class="ga-panel-head">
+              <div>
+                <h2 class="ga-panel-title" data-i18n="pg.title">Top pages</h2>
+                <p class="ga-panel-sub" data-pages-sub></p>
+              </div>
+            </header>
+            <table class="ga-table ga-pages-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="pg.page">Page</th>
+                  <th scope="col" class="ga-num" data-i18n="pg.views">Views</th>
+                  <th scope="col" class="ga-num ga-col-time" data-i18n="pg.time">Avg. time</th>
+                </tr>
+              </thead>
+              <tbody data-pages></tbody>
+            </table>
           </section>
-          <section class="ga-slot ga-slot-table" data-reveal data-i18n-attr="aria-label:slot.table2" aria-label="Table placeholder 2">
-            <span class="ga-slot-label"><span data-i18n="slot.table">Table slot</span> <span dir="ltr">2</span></span>
+
+          <!-- ── Top countries with flags + bars (step 5) ── -->
+          <section class="ga-panel ga-table-panel" id="countries" data-reveal data-i18n-attr="aria-label:ct.title" aria-label="Top countries">
+            <header class="ga-panel-head">
+              <div>
+                <h2 class="ga-panel-title" data-i18n="ct.title">Top countries</h2>
+                <p class="ga-panel-sub" data-countries-sub></p>
+              </div>
+            </header>
+            <table class="ga-table ga-countries-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="ct.country">Country</th>
+                  <th scope="col" class="ga-num" data-i18n="ct.users">Users</th>
+                </tr>
+              </thead>
+              <tbody data-countries></tbody>
+            </table>
           </section>
-          <section class="ga-slot ga-slot-realtime" id="realtime" data-reveal data-i18n-attr="aria-label:slot.realtime" aria-label="Realtime placeholder">
-            <span class="ga-slot-label" data-i18n="slot.realtime">Realtime slot</span>
+          <!-- ── Realtime: live count, per-minute bars, pages now (step 6) ── -->
+          <section class="ga-panel ga-realtime-panel" id="realtime" data-reveal data-i18n-attr="aria-label:rt.title" aria-label="Realtime">
+            <header class="ga-panel-head">
+              <div>
+                <h2 class="ga-panel-title" data-i18n="rt.title">Realtime</h2>
+                <p class="ga-panel-sub" data-i18n="rt.sub">Updates every few seconds</p>
+              </div>
+              <span class="ga-live"><span class="ga-live-dot" aria-hidden="true"></span><span data-i18n="rt.live">Live</span></span>
+            </header>
+            <div class="ga-rt-now">
+              <span class="ga-rt-count" dir="ltr" data-rt-count>24</span>
+              <span class="ga-rt-label" data-i18n="rt.now">active users right now</span>
+            </div>
+            <div class="ga-rt-bars" data-rt-bars aria-hidden="true"></div>
+            <p class="ga-rt-axis" aria-hidden="true"><span data-i18n="rt.ago">30 min ago</span><span data-i18n="rt.nowShort">now</span></p>
+            <h3 class="ga-rt-heading" data-i18n="rt.pages">Pages right now</h3>
+            <ul class="ga-rt-pages" data-rt-pages></ul>
+          </section>
+
+          <!-- ── Device split (step 6) ── -->
+          <section class="ga-panel ga-devices-panel" id="devices" data-reveal data-i18n-attr="aria-label:dv.title" aria-label="Devices">
+            <header class="ga-panel-head">
+              <div>
+                <h2 class="ga-panel-title" data-i18n="dv.title">Devices</h2>
+                <p class="ga-panel-sub" data-devices-sub></p>
+              </div>
+            </header>
+            <ul class="ga-devices" data-devices>
+              <li class="ga-device ga-device-mobile" data-device="mobile">
+                <span class="ga-device-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2" /><line x1="12" y1="18" x2="12.01" y2="18" /></svg></span>
+                <span class="ga-device-name" data-i18n="dv.mobile">Mobile</span>
+                <span class="ga-device-nums" dir="ltr"><b data-device-value></b> <span data-device-share></span></span>
+                <span class="ga-bar ga-device-bar" aria-hidden="true"><span data-device-bar></span></span>
+              </li>
+              <li class="ga-device ga-device-desktop" data-device="desktop">
+                <span class="ga-device-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg></span>
+                <span class="ga-device-name" data-i18n="dv.desktop">Desktop</span>
+                <span class="ga-device-nums" dir="ltr"><b data-device-value></b> <span data-device-share></span></span>
+                <span class="ga-bar ga-device-bar" aria-hidden="true"><span data-device-bar></span></span>
+              </li>
+              <li class="ga-device ga-device-tablet" data-device="tablet">
+                <span class="ga-device-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" /><line x1="12" y1="18" x2="12.01" y2="18" /></svg></span>
+                <span class="ga-device-name" data-i18n="dv.tablet">Tablet</span>
+                <span class="ga-device-nums" dir="ltr"><b data-device-value></b> <span data-device-share></span></span>
+                <span class="ga-bar ga-device-bar" aria-hidden="true"><span data-device-bar></span></span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- ── Goal completions (step 6) ── -->
+          <section class="ga-panel ga-goals-panel" id="goals" data-reveal data-i18n-attr="aria-label:gl.title" aria-label="Goal completions">
+            <header class="ga-panel-head">
+              <div>
+                <h2 class="ga-panel-title" data-i18n="gl.title">Goal completions</h2>
+                <p class="ga-panel-sub" data-goals-sub></p>
+              </div>
+              <p class="ga-goals-total"><b dir="ltr" data-goals-total></b> <span data-i18n="gl.total">conversions</span></p>
+            </header>
+            <table class="ga-table ga-goals-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="gl.goal">Goal</th>
+                  <th scope="col" class="ga-num" data-i18n="gl.done">Comple&shy;tions</th>
+                  <th scope="col" class="ga-num" data-i18n="gl.change">Change</th>
+                </tr>
+              </thead>
+              <tbody data-goals></tbody>
+            </table>
           </section>
         </main>
 
